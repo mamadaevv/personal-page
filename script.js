@@ -37,10 +37,11 @@
     if (link) {
       link.href = 'mailto:' + email;
       link.textContent = email;
-      // remove loading placeholders
       var spans = link.querySelectorAll('span');
       spans.forEach(function (s) { s.remove(); });
     }
+    var social = document.getElementById('emailSocial');
+    if (social) social.href = 'mailto:' + email;
   }
 
   document.addEventListener('DOMContentLoaded', function () {

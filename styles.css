@@ -211,12 +211,38 @@ h2 {
 }
 .contacts a { font-weight: 500; }
 
-footer {
-  border-top: 1px solid var(--border);
-  padding: 24px 0;
+.socials {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 16px;
+}
+.socials a {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-soft);
   color: var(--muted);
-  font-size: 14px;
-  text-align: center;
+  transition: border-color 0.2s, transform 0.2s, color 0.2s;
+}
+.socials a:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.socials svg { display: block; }
+
+.contacts .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  flex-shrink: 0;
 }
 
 @media (max-width: 600px) {
