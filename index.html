@@ -1,71 +1,164 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nik Mamadaev — Personal Page</title>
-  <meta name="description" content="UX/UI designer. About me and my projects." />
+  <meta name="description" content="AI Product Engineer (ex UX/UI designer). Russia." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <header class="hero">
+<body data-lang="ru">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">NM</a>
+      <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">
+        <span class="lang-ru">EN</span>
+        <span class="lang-en">RU</span>
+      </button>
+    </div>
+  </header>
+
+  <header class="hero" id="top">
     <div class="container">
-      <div class="avatar">NM</div>
-      <h1>Nik Mamadaev</h1>
-      <p class="subtitle">UX/UI Designer · Russia</p>
+      <img class="avatar" src="avatar.png" alt="Nik Mamadaev" width="112" height="112" />
+      <h1>
+        <span class="lang-ru">Николай Мамадаев</span>
+        <span class="lang-en">Nik Mamadaev</span>
+      </h1>
+      <p class="subtitle">
+        <span class="lang-ru">AI Product Engineer (ex UX/UI designer) · Россия</span>
+        <span class="lang-en">AI Product Engineer (ex UX/UI designer) · Russia</span>
+      </p>
       <div class="links">
-        <a href="https://github.com/mamadaevv" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://mamadaevv.site/en/" target="_blank" rel="noopener">Blog</a>
+        <a href="https://github.com/mamadaevv" target="_blank" rel="noopener">
+          <span class="lang-ru">GitHub</span>
+          <span class="lang-en">GitHub</span>
+        </a>
+        <a href="https://mamadaevv.site/en/" target="_blank" rel="noopener">
+          <span class="lang-ru">Блог</span>
+          <span class="lang-en">Blog</span>
+        </a>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section class="about">
-      <h2>About</h2>
+      <h2>
+        <span class="lang-ru">Обо мне</span>
+        <span class="lang-en">About</span>
+      </h2>
       <p>
-        I'm a UX/UI designer who loves building clean, thoughtful digital
-        experiences. This page is a small corner of the web where I collect
-        things I've made and things I'm working on.
+        <span class="lang-ru">
+          Бывший UX/UI дизайнер, сейчас AI Product Engineer. Строю цифровые продукты
+          с упором на чистый интерфейс и осмысленный опыт. Здесь собраны мои проекты
+          и опыт.
+        </span>
+        <span class="lang-en">
+          Former UX/UI designer, now AI Product Engineer. I build digital products
+          with a focus on clean interfaces and meaningful experiences. This page
+          collects my projects and experience.
+        </span>
       </p>
     </section>
 
-    <section class="projects">
-      <h2>Projects</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Card Columns</h3>
-          <p>A web app exploring card-based column layouts and responsive grids.</p>
-          <a href="https://github.com/mamadaevv/card-columns" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
-        <article class="card">
-          <h3>Personal Page</h3>
-          <p>This site — a static personal page built with plain HTML &amp; CSS.</p>
-          <a href="https://github.com/mamadaevv/personal-page" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
+    <section class="stack">
+      <h2>
+        <span class="lang-ru">Стек</span>
+        <span class="lang-en">Stack</span>
+      </h2>
+      <div class="stack-groups">
+        <div class="stack-group">
+          <h3>
+            <span class="lang-ru">Фронтенд</span>
+            <span class="lang-en">Frontend</span>
+          </h3>
+          <div class="chips">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>TypeScript</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <h3>
+            <span class="lang-ru">Дизайн</span>
+            <span class="lang-en">Design</span>
+          </h3>
+          <div class="chips">
+            <span>Figma</span><span>Lunacy</span><span>UX/UI</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <h3>
+            <span class="lang-ru">AI / Продукт</span>
+            <span class="lang-en">AI / Product</span>
+          </h3>
+          <div class="chips">
+            <span>AI Product</span><span>Prompting</span><span>RPA</span>
+          </div>
+        </div>
       </div>
     </section>
 
+    <section class="projects">
+      <h2>
+        <span class="lang-ru">Проекты и опыт</span>
+        <span class="lang-en">Projects &amp; Experience</span>
+      </h2>
+      <ul class="list">
+        <li>Card Columns</li>
+        <li>Personal Page</li>
+        <li>Prime RPA</li>
+        <li>Lunacy</li>
+        <li>MANU</li>
+        <li>AEGEES</li>
+        <li>Orion Innovation</li>
+        <li>SpaceshipApps</li>
+      </ul>
+    </section>
+
     <section class="contact">
-      <h2>Contact</h2>
-      <p>
-        Say hi on <a href="https://github.com/mamadaevv" target="_blank" rel="noopener">GitHub</a>
-        or read my notes on <a href="https://mamadaevv.site/en/" target="_blank" rel="noopener">my blog</a>.
-      </p>
+      <h2>
+        <span class="lang-ru">Контакты</span>
+        <span class="lang-en">Contacts</span>
+      </h2>
+      <ul class="contacts">
+        <li>
+          <span class="label">Telegram</span>
+          <a href="https://t.me/mamadaevv" target="_blank" rel="noopener">@mamadaevv</a>
+        </li>
+        <li>
+          <span class="label">VK</span>
+          <a href="https://vk.com/mamadaevv" target="_blank" rel="noopener">@mamadaevv</a>
+        </li>
+        <li>
+          <span class="label">GitHub</span>
+          <a href="https://github.com/mamadaevv" target="_blank" rel="noopener">mamadaevv</a>
+        </li>
+        <li>
+          <span class="label">
+            <span class="lang-ru">Почта</span>
+            <span class="lang-en">Email</span>
+          </span>
+          <a id="emailLink" href="#" rel="noopener">
+            <span class="lang-ru">Загрузка…</span>
+            <span class="lang-en">Loading…</span>
+          </a>
+        </li>
+      </ul>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <p>© <span id="year"></span> Nik Mamadaev</p>
+      <p>© <span id="year"></span>
+        <span class="lang-ru">Николай Мамадаев</span>
+        <span class="lang-en">Nik Mamadaev</span>
+      </p>
     </div>
   </footer>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
