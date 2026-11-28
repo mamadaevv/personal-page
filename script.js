@@ -1,12 +1,13 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'lang';
+  var LANG_KEY = 'lang';
+  var THEME_KEY = 'theme';
   var DEFAULT_LANG = 'ru';
 
   function getLang() {
     try {
-      var stored = localStorage.getItem(STORAGE_KEY);
+      var stored = localStorage.getItem(LANG_KEY);
       if (stored === 'ru' || stored === 'en') return stored;
     } catch (e) {}
     return DEFAULT_LANG;
@@ -15,12 +16,7 @@
   function applyLang(lang) {
     document.body.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('lang', lang);
-    var btn = document.getElementById('langToggle');
-    if (btn) {
-      // show the language we will switch TO
-      btn.textContent = lang === 'ru' ? 'EN' : 'RU';
-    }
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
   }
 
   function toggleLang() {
@@ -28,26 +24,52 @@
     applyLang(current === 'ru' ? 'en' : 'ru');
   }
 
+  // Theme: auto | light | dark
+  function getTheme() {
+    try {
+      var stored = localStorage.getItem(THEME_KEY);
+      if (stored === 'auto' || stored === 'light' || stored === 'dark') return stored;
+    } catch (e) {}
+    return 'auto';
+  }
+
+  function applyTheme(theme) {
+    if (theme !== 'auto' && theme !== 'light' && theme !== 'dark') theme = 'auto';
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    updateThemeIcon(theme);
+  }
+
+  function cycleTheme() {
+    var current = getTheme();
+    var next = current === 'auto' ? 'dark' : current === 'dark' ? 'light' : 'auto';
+    applyTheme(next);
+  }
+
+  function updateThemeIcon(theme) {
+    var btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    btn.setAttribute('data-theme', theme);
+  }
+
   // Email anti-spam assembly
   function assembleEmail() {
-    var user = 'mikola_foto';
-    var domain = 'mail.ru';
+    var user = 'nik';
+    var domain = 'mamadaevv.ru';
     var email = user + '@' + domain;
     var link = document.getElementById('emailLink');
-    if (link) {
-      link.href = 'mailto:' + email;
-      link.textContent = email;
-      var spans = link.querySelectorAll('span');
-      spans.forEach(function (s) { s.remove(); });
-    }
+    if (link) link.href = 'mailto:' + email;
     var social = document.getElementById('emailSocial');
     if (social) social.href = 'mailto:' + email;
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     applyLang(getLang());
-    var btn = document.getElementById('langToggle');
-    if (btn) btn.addEventListener('click', toggleLang);
+    applyTheme(getTheme());
+    var langBtn = document.getElementById('langToggle');
+    if (langBtn) langBtn.addEventListener('click', toggleLang);
+    var themeBtn = document.getElementById('themeToggle');
+    if (themeBtn) themeBtn.addEventListener('click', cycleTheme);
     assembleEmail();
     var yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
