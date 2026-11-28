@@ -55,7 +55,7 @@
   // Email anti-spam assembly
   function assembleEmail() {
     var user = 'nik';
-    var domain = 'mamadaevv.ru';
+    var domain = 'mamadaevv.site';
     var email = user + '@' + domain;
     var link = document.getElementById('emailLink');
     if (link) link.href = 'mailto:' + email;
