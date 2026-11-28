@@ -1,20 +1,45 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nik Mamadaev — Personal Page</title>
-  <meta name="description" content="AI Product Engineer (ex UX/UI designer). Russia." />
+  <title>Nik Mamadaev - AI Product Engineer</title>
+  <meta name="description" content="AI Product Engineer with 10+ years in product design. I turn model capabilities into products people actually use." />
   <meta name="color-scheme" content="light dark" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var lang = null;
+      try {
+        var p = new URLSearchParams(location.search);
+        lang = p.get('lang') || p.get('l');
+      } catch (e) {}
+      if (lang !== 'ru' && lang !== 'en') {
+        try { lang = localStorage.getItem('lang'); } catch (e) {}
+      }
+      if (lang !== 'ru' && lang !== 'en') lang = 'en';
+      document.documentElement.lang = lang;
+      document.addEventListener('DOMContentLoaded', function () {
+        document.body.setAttribute('data-lang', lang);
+      });
+      if (document.body) document.body.setAttribute('data-lang', lang);
+    })();
+  </script>
 </head>
-<body data-lang="ru">
+<body data-lang="en">
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top">NM</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#work"><span class="lang-ru">Проекты</span><span class="lang-en">Work</span></a>
+        <a href="#capabilities"><span class="lang-ru">Навыки</span><span class="lang-en">Skills</span></a>
+        <a href="#stack"><span class="lang-ru">Стек</span><span class="lang-en">Stack</span></a>
+        <a href="#about"><span class="lang-ru">Обо мне</span><span class="lang-en">About</span></a>
+        <a href="#contact"><span class="lang-ru">Контакты</span><span class="lang-en">Contact</span></a>
+      </nav>
       <div class="topbar-actions">
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">
           <span class="theme-icon theme-auto">AUTO</span>
@@ -31,88 +56,175 @@
 
   <header class="hero" id="top">
     <div class="container">
-      <div class="hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow">
-            <span class="lang-ru">AI Product Engineer · ex UX/UI designer</span>
-            <span class="lang-en">AI Product Engineer · ex UX/UI designer</span>
+      <div class="hero-top">
+        <img class="avatar" src="avatar.png" alt="Nik Mamadaev" width="96" height="96" loading="eager" decoding="async" />
+        <div class="hero-identity">
+          <p class="hero-role">
+            <span class="lang-ru">AI Product Engineer</span>
+            <span class="lang-en">AI Product Engineer</span>
           </p>
           <h1 class="hero-title">
-            <span class="lang-ru">Николай<br /><span class="accent-word">Мамадаев</span></span>
-            <span class="lang-en">Nik<br /><span class="accent-word">Mamadaev</span></span>
+            <span class="lang-ru">Коля Мамадаев</span>
+            <span class="lang-en">Nik Mamadaev</span>
           </h1>
-          <p class="hero-lead">
-            <span class="lang-ru">Делаю интерфейсы для продуктов: от первых гипотез до зрелых систем. Сочетаю продуктовое мышление, UX/UI и AI-инструменты.</span>
-            <span class="lang-en">I design product interfaces — from early hypotheses to mature systems. Combining product thinking, UX/UI and AI tooling.</span>
-          </p>
-          <ul class="hero-tags">
-            <li>UX/UI</li>
-            <li>10+ <span class="lang-ru">лет опыта</span><span class="lang-en">years exp</span></li>
-            <li><span class="lang-ru">Продуктовое мышление</span><span class="lang-en">Product thinking</span></li>
-            <li><span class="lang-ru">Дизайн-системы</span><span class="lang-en">Design systems</span></li>
-            <li>AI <span class="lang-ru">инструменты</span><span class="lang-en">tooling</span></li>
-          </ul>
-          <div class="hero-actions">
-            <a class="btn btn--primary" href="#contact">
-              <span class="lang-ru">Написать мне</span>
-              <span class="lang-en">Get in touch</span>
-            </a>
-            <a class="btn" href="#projects">
-              <span class="lang-ru">Портфолио</span>
-              <span class="lang-en">Portfolio</span>
-            </a>
-          </div>
         </div>
-        <div class="hero-visual">
-          <div class="portrait">
-            <img src="avatar.png" alt="Nik Mamadaev" width="320" height="400" loading="eager" decoding="async" />
-            <span class="portrait-caption">
-              <span class="lang-ru">Ник · 2026</span>
-              <span class="lang-en">Nik · 2026</span>
-            </span>
-          </div>
-        </div>
+      </div>
+      <p class="hero-lead">
+        <span class="lang-ru">Превращаю возможности моделей в продукты, которыми пользуются. За этим 10+ лет в продуктовом дизайне.</span>
+        <span class="lang-en">I turn model capabilities into products people actually use. Backed by 10+ years in product design.</span>
+      </p>
+      <p class="hero-meta">
+        <span class="lang-ru">Россия &middot; удалённо &middot; открыт к предложениям</span>
+        <span class="lang-en">Russia &middot; remote &middot; open to work</span>
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="#work">
+          <span class="lang-ru">Смотреть проекты</span>
+          <span class="lang-en">See the work</span>
+        </a>
+        <a class="btn" href="#contact">
+          <span class="lang-ru">Связаться</span>
+          <span class="lang-en">Get in touch</span>
+        </a>
       </div>
     </div>
   </header>
 
   <main>
     <div class="container">
-      <section class="section" id="about">
+      <section class="section" id="work">
         <div class="section-head">
           <span class="section-num">01</span>
           <h2 class="section-title">
-            <span class="lang-ru">Обо мне</span>
-            <span class="lang-en">About</span>
+            <span class="lang-ru">Проекты</span>
+            <span class="lang-en">Selected work</span>
           </h2>
         </div>
-        <div class="about-grid">
-          <div class="about-text">
-            <p>
-              <span class="lang-ru">Бывший UX/UI дизайнер, сейчас AI Product Engineer. Строю цифровые продукты с упором на чистый интерфейс и осмысленный опыт. Здесь собраны мои проекты и опыт.</span>
-              <span class="lang-en">Former UX/UI designer, now AI Product Engineer. I build digital products with a focus on clean interfaces and meaningful experiences. This page collects my projects and experience.</span>
+        <ul class="work-list">
+          <li class="work-item">
+            <div class="work-head">
+              <h3 class="work-name">AI Server</h3>
+              <p class="work-meta">Primo RPA &middot; 2023-2025</p>
+            </div>
+            <p class="work-desc">
+              <span class="lang-ru">OCR корпоративных документов, дообучение моделей и skills. Проектировал сценарии, где AI встроен в рабочий процесс, а не приделан сверху.</span>
+              <span class="lang-en">OCR on corporate documents, model fine-tuning and skills. Designed flows where AI sits inside the workflow instead of being bolted on top.</span>
             </p>
-          </div>
-          <dl class="about-side">
-            <dt><span class="lang-ru">Роль</span><span class="lang-en">Role</span></dt>
-            <dd>AI Product Engineer</dd>
-            <dt><span class="lang-ru">База</span><span class="lang-en">Base</span></dt>
-            <dd><span class="lang-ru">Россия</span><span class="lang-en">Russia</span></dd>
-            <dt><span class="lang-ru">Сайт</span><span class="lang-en">Site</span></dt>
-            <dd><a href="https://mamadaevv.site" target="_blank" rel="noopener">mamadaevv.site</a></dd>
-          </dl>
+          </li>
+          <li class="work-item">
+            <div class="work-head">
+              <h3 class="work-name">Primo RPA Platform</h3>
+              <p class="work-meta">Primo RPA &middot; 2023-2025</p>
+            </div>
+            <p class="work-desc">
+              <span class="lang-ru">Studio, Orchestrator, Idea Hub и AI Server: единая дизайн-система и целостный опыт между продуктами.</span>
+              <span class="lang-en">Studio, Orchestrator, Idea Hub and AI Server: one design system and a coherent experience across products.</span>
+            </p>
+          </li>
+          <li class="work-item">
+            <div class="work-head">
+              <h3 class="work-name">Card Columns</h3>
+              <p class="work-meta">
+                <span class="lang-ru">Open source &middot; 2025</span>
+                <span class="lang-en">Open source &middot; 2025</span>
+              </p>
+            </div>
+            <p class="work-desc">
+              <span class="lang-ru">Плагин для Obsidian: Kanban-доски прямо в Markdown. От идеи и кода до релизов.</span>
+              <span class="lang-en">An Obsidian plugin: Kanban boards right inside Markdown. From idea and code to releases.</span>
+            </p>
+          </li>
+          <li class="work-item">
+            <div class="work-head">
+              <h3 class="work-name">Lunacy</h3>
+              <p class="work-meta">Icons8 &middot; 2022-2023</p>
+            </div>
+            <p class="work-desc">
+              <span class="lang-ru">Интерфейс редактора: user flows, сложные прототипы и иконки для десктопного дизайн-инструмента.</span>
+              <span class="lang-en">Editor interface: user flows, complex prototypes and icons for a desktop design tool.</span>
+            </p>
+          </li>
+          <li class="work-item">
+            <div class="work-head">
+              <h3 class="work-name">MANU Video Game Maker</h3>
+              <p class="work-meta">MANU &middot; 2019-2021</p>
+            </div>
+            <p class="work-desc">
+              <span class="lang-ru">Редизайн продукта и дизайн-система для 100+ пользовательских сценариев сложного редактора.</span>
+              <span class="lang-en">Product redesign and a design system covering 100+ scenarios in a complex editor.</span>
+            </p>
+          </li>
+          <li class="work-item">
+            <div class="work-head">
+              <h3 class="work-name">Personal Page</h3>
+              <p class="work-meta">
+                <span class="lang-ru">Личный проект &middot; 2025</span>
+                <span class="lang-en">Personal &middot; 2025</span>
+              </p>
+            </div>
+            <p class="work-desc">
+              <span class="lang-ru">Этот сайт. Статический, двуязычный, без сборки: от дизайна до деплоя.</span>
+              <span class="lang-en">This site. Static, bilingual, no build step: from design to deploy.</span>
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="capabilities">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2 class="section-title">
+            <span class="lang-ru">Что я делаю</span>
+            <span class="lang-en">What I do</span>
+          </h2>
         </div>
+        <ul class="cap-list">
+          <li>
+            <h3><span class="lang-ru">AI-продукт</span><span class="lang-en">AI product</span></h3>
+            <p>
+              <span class="lang-ru">Перевожу возможности модели в пользовательскую ценность и понятный сценарий.</span>
+              <span class="lang-en">Turning model capability into user value and a flow that makes sense.</span>
+            </p>
+          </li>
+          <li>
+            <h3><span class="lang-ru">Промпты и агенты</span><span class="lang-en">Prompts and agents</span></h3>
+            <p>
+              <span class="lang-ru">Проектирую промпты и цепочки шагов, которые остаются предсказуемыми в реальной работе.</span>
+              <span class="lang-en">Designing prompts and step chains that stay predictable in real use.</span>
+            </p>
+          </li>
+          <li>
+            <h3><span class="lang-ru">Быстрые прототипы</span><span class="lang-en">Rapid prototypes</span></h3>
+            <p>
+              <span class="lang-ru">Проверяю гипотезы кодом, no-code и автоматизациями до полной разработки.</span>
+              <span class="lang-en">Validating ideas with code, no-code and automations before full development.</span>
+            </p>
+          </li>
+          <li>
+            <h3><span class="lang-ru">Интерфейсы и системы</span><span class="lang-en">Interfaces and systems</span></h3>
+            <p>
+              <span class="lang-ru">Собираю интерфейсы и дизайн-системы, которые держат консистентность при росте.</span>
+              <span class="lang-en">Building interfaces and design systems that hold consistency as a product grows.</span>
+            </p>
+          </li>
+        </ul>
       </section>
 
       <section class="section" id="stack">
         <div class="section-head">
-          <span class="section-num">02</span>
+          <span class="section-num">03</span>
           <h2 class="section-title">
             <span class="lang-ru">Стек</span>
             <span class="lang-en">Stack</span>
           </h2>
         </div>
         <div class="stack-grid">
+          <div class="stack-col">
+            <h3>AI &amp; <span class="lang-ru">Продукт</span><span class="lang-en">Product</span></h3>
+            <ul>
+              <li>LLM APIs</li><li><span class="lang-ru">Промпт-инжиниринг</span><span class="lang-en">Prompt engineering</span></li><li>RAG</li><li>n8n</li><li>REST API</li>
+            </ul>
+          </div>
           <div class="stack-col">
             <h3><span class="lang-ru">Фронтенд</span><span class="lang-en">Frontend</span></h3>
             <ul>
@@ -122,74 +234,68 @@
           <div class="stack-col">
             <h3><span class="lang-ru">Дизайн</span><span class="lang-en">Design</span></h3>
             <ul>
-              <li>Figma</li><li>Lunacy</li><li>UX/UI</li>
-            </ul>
-          </div>
-          <div class="stack-col">
-            <h3>AI / <span class="lang-ru">Продукт</span><span class="lang-en">Product</span></h3>
-            <ul>
-              <li>AI Product</li><li>Prompting</li><li>RPA</li>
+              <li>Figma</li><li>Lunacy</li><li>UX/UI</li><li><span class="lang-ru">Дизайн-системы</span><span class="lang-en">Design systems</span></li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section class="section" id="projects">
+      <section class="section" id="about">
         <div class="section-head">
-          <span class="section-num">03</span>
+          <span class="section-num">04</span>
           <h2 class="section-title">
-            <span class="lang-ru">Проекты и опыт</span>
-            <span class="lang-en">Projects &amp; Experience</span>
+            <span class="lang-ru">Обо мне</span>
+            <span class="lang-en">About</span>
           </h2>
         </div>
-        <div class="projects-list">
-          <article class="project-item" data-idx="01"><h3 class="project-name">Card Columns</h3></article>
-          <article class="project-item" data-idx="02"><h3 class="project-name">Personal Page</h3></article>
-          <article class="project-item" data-idx="03"><h3 class="project-name">Prime RPA</h3></article>
-          <article class="project-item" data-idx="04"><h3 class="project-name">Lunacy</h3></article>
-          <article class="project-item" data-idx="05"><h3 class="project-name">MANU</h3></article>
-          <article class="project-item" data-idx="06"><h3 class="project-name">AEGEES</h3></article>
-          <article class="project-item" data-idx="07"><h3 class="project-name">Orion Innovation</h3></article>
-          <article class="project-item" data-idx="08"><h3 class="project-name">SpaceshipApps</h3></article>
+        <div class="prose">
+          <p>
+            <span class="lang-ru">Больше 10 лет в продуктовом дизайне: мобильные приложения, десктопные редакторы, платформы автоматизации. Последние годы работал с AI-продуктами в Primo RPA: OCR документов, дообучение моделей, AI Server.</span>
+            <span class="lang-en">More than 10 years in product design: mobile apps, desktop editors, automation platforms. Recent years spent on AI products at Primo RPA: document OCR, model fine-tuning, AI Server.</span>
+          </p>
+          <p>
+            <span class="lang-ru">Теперь мой фокус - AI Product Engineering. Та же продуктовая дисциплина, но ближе к моделям, данным и коду.</span>
+            <span class="lang-en">Now the focus is AI product engineering. Same product discipline, closer to models, data and code.</span>
+          </p>
         </div>
       </section>
 
       <section class="section" id="contact">
         <div class="section-head">
-          <span class="section-num">04</span>
+          <span class="section-num">05</span>
           <h2 class="section-title">
             <span class="lang-ru">Контакты</span>
-            <span class="lang-en">Contacts</span>
+            <span class="lang-en">Contact</span>
           </h2>
         </div>
         <p class="section-lead">
-          <span class="lang-ru">Напиши в любой удобный канал — отвечу.</span>
-          <span class="lang-en">Reach out through any channel — I'll reply.</span>
+          <span class="lang-ru">Открыт к разговорам о продуктах с AI и о ролях AI Product Engineer.</span>
+          <span class="lang-en">Open to conversations about AI products and AI Product Engineer roles.</span>
         </p>
         <div class="socials">
           <a href="https://t.me/mamadaevv" target="_blank" rel="noopener" aria-label="Telegram">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#tg)"><path d="M4.88412 11.8635C8.67362 10.2125 11.201 9.12375 12.4664 8.59725C16.0755 7.09575 16.8279 6.83413 17.3154 6.826C17.4949 6.82262 17.6711 6.87546 17.8191 6.97713C17.9226 7.06755 17.9886 7.19327 18.0044 7.32975C18.0307 7.49904 18.0378 7.67075 18.0255 7.84163C17.8305 9.89725 16.9839 14.8844 16.5532 17.187C16.3712 18.162 16.0121 18.487 15.6644 18.5195C15.068 18.5748 14.5821 18.2303 14.0442 17.8468C13.9034 17.7438 13.7572 17.6425 13.6055 17.5429C13.0075 17.1496 12.546 16.836 12.0845 16.5208C11.6604 16.2315 11.2346 15.9439 10.7032 15.5929C9.59987 14.8649 10.0614 14.4196 10.6789 13.8249C10.7824 13.7258 10.8842 13.6251 10.9844 13.5226C11.0299 13.4755 11.2525 13.2691 11.5661 12.9766L11.6194 12.9271C12.639 11.9783 14.518 10.23 14.5659 10.024C14.574 9.98988 14.5805 9.86313 14.5057 9.79488C14.431 9.72663 14.3173 9.74938 14.236 9.76888C14.1222 9.79488 12.2947 11.0028 8.75325 13.3926C8.23542 13.7501 7.76525 13.9235 7.34275 13.9126C6.87962 13.9029 5.98587 13.651 5.32287 13.4349L5.0385 13.3455L5.03629 13.3448C4.36304 13.1323 3.86855 12.9762 3.91725 12.5818C3.94758 12.3467 4.26987 12.1073 4.88412 11.8635Z" fill="#0088CC"/></g><defs><clipPath id="tg"><rect width="24" height="24" fill="white"/></clipPath></defs></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.88412 11.8635C8.67362 10.2125 11.201 9.12375 12.4664 8.59725C16.0755 7.09575 16.8279 6.83413 17.3154 6.826C17.4949 6.82262 17.6711 6.87546 17.8191 6.97713C17.9226 7.06755 17.9886 7.19327 18.0044 7.32975C18.0307 7.49904 18.0378 7.67075 18.0255 7.84163C17.8305 9.89725 16.9839 14.8844 16.5532 17.187C16.3712 18.162 16.0121 18.487 15.6644 18.5195C15.068 18.5748 14.5821 18.2303 14.0442 17.8468C13.9034 17.7438 13.7572 17.6425 13.6055 17.5429C13.0075 17.1496 12.546 16.836 12.0845 16.5208C11.6604 16.2315 11.2346 15.9439 10.7032 15.5929C9.59987 14.8649 10.0614 14.4196 10.6789 13.8249C10.9844 13.5226 11.0299 13.4755 11.2525 13.2691C11.5661 12.9766 11.6194 12.9271 11.7744 12.7747C12.639 11.9783 14.518 10.23 14.5659 10.024C14.574 9.98988 14.5805 9.86313 14.5057 9.79488C14.431 9.72663 14.3173 9.74938 14.236 9.76888C14.1222 9.79488 12.2947 11.0028 8.75325 13.3926C8.23542 13.7501 7.76525 13.9235 7.34275 13.9126C6.87962 13.9029 5.98587 13.651 5.32287 13.4349L5.0385 13.3455C4.36304 13.1323 3.86855 12.9762 3.91725 12.5818C3.94758 12.3467 4.26987 12.1073 4.88412 11.8635Z" fill="currentColor"/></svg>
             <span>Telegram</span>
           </a>
           <span class="lang-ru">
           <a href="https://vk.com/mamadaevv" target="_blank" rel="noopener" aria-label="VK">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#vk)"><path d="M4.0498 7.2998C4.1798 13.5398 7.30051 17.29 12.7705 17.29H13.0801V13.7197C15.0901 13.9197 16.6097 15.3901 17.2197 17.29H20.0596C19.2796 14.4503 17.2302 12.8803 15.9502 12.2803C17.2302 11.5403 19.03 9.7398 19.46 7.2998H16.8799C16.3199 9.27979 14.6601 11.08 13.0801 11.25V7.2998H10.5V14.2197C8.90002 13.8197 6.88004 11.8797 6.79004 7.2998H4.0498Z" fill="#0077FF"/></g><defs><clipPath id="vk"><rect width="24" height="24" fill="white"/></clipPath></defs></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.0498 7.2998C4.1798 13.5398 7.30051 17.29 12.7705 17.29H13.0801V13.7197C15.0901 13.9197 16.6097 15.3901 17.2197 17.29H20.0596C19.2796 14.4503 17.2302 12.8803 15.9502 12.2803C17.2302 11.5403 19.03 9.7398 19.46 7.2998H16.8799C16.3199 9.27979 14.6601 11.08 13.0801 11.25V7.2998H10.5V14.2197C8.90002 13.8197 6.88004 11.8797 6.79004 7.2998H4.0498Z" fill="currentColor"/></svg>
             <span>VK</span>
           </a>
           </span>
           <a href="https://github.com/mamadaevv" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.004.07 1.532 1.03 1.532 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.481C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z" fill="currentColor"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.004.07 1.532 1.03 1.532 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.481C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z" fill="currentColor"/></svg>
             <span>GitHub</span>
           </a>
           <a id="emailSocial" href="#" aria-label="Email">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#em)"><path d="M12.5743 4.02149C11.4297 3.9381 10.2806 4.10167 9.20513 4.50196C8.12953 4.90229 7.1524 5.52929 6.34087 6.34082C5.52933 7.15236 4.90234 8.12948 4.502 9.20508C4.10171 10.2806 3.93815 11.4297 4.02153 12.5742C4.30958 16.807 8.00636 20 12.2471 20H15.1993C15.6392 20 15.9989 19.6401 15.9991 19.2002C15.9991 18.7601 15.6393 18.3995 15.1993 18.3994H12.2627C9.27835 18.3994 6.54218 16.4635 5.7979 13.5752C4.60572 8.9345 8.92577 4.60579 13.5665 5.80567C16.463 6.5418 18.3995 9.27817 18.3995 12.2627V13.1426C18.3995 13.7747 17.8314 14.3994 17.1993 14.3994C16.5673 14.3992 15.9991 13.7746 15.9991 13.1426V12.1426C15.9991 10.1343 14.5751 8.32601 12.5909 8.0459C11.9595 7.95202 11.3143 8.0102 10.71 8.21582C10.1061 8.42139 9.5601 8.7684 9.11724 9.22754C8.6742 9.68702 8.34662 10.2461 8.16313 10.8574C7.97965 11.4688 7.94476 12.1157 8.06157 12.7432C8.20231 13.4989 8.55831 14.1979 9.08599 14.7568C9.61381 15.3159 10.2916 15.7116 11.0381 15.8955C12.5104 16.2396 13.9109 15.7672 14.8311 14.8311C15.5432 15.8072 16.9673 16.3189 18.2715 15.7988C19.3437 15.3748 20 14.2791 20 13.127V12.2549C20 8.00613 16.807 4.30954 12.5743 4.02149ZM11.9991 9.59863C13.3271 9.59887 14.3995 10.6709 14.3995 11.999C14.3992 13.3269 13.327 14.3992 11.9991 14.3994C10.671 14.3994 9.59892 13.3271 9.59868 11.999C9.59868 10.6708 10.6708 9.59863 11.9991 9.59863Z" fill="#FF0000"/></g><defs><clipPath id="em"><rect width="24" height="24" fill="white"/></clipPath></defs></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5743 4.02149C11.4297 3.9381 10.2806 4.10167 9.20513 4.50196C8.12953 4.90229 7.1524 5.52929 6.34087 6.34082C5.52933 7.15236 4.90234 8.12948 4.502 9.20508C4.10171 10.2806 3.93815 11.4297 4.02153 12.5742C4.30958 16.807 8.00636 20 12.2471 20H15.1993C15.6392 20 15.9989 19.6401 15.9991 19.2002C15.9991 18.7601 15.6393 18.3995 15.1993 18.3994H12.2627C9.27835 18.3994 6.54218 16.4635 5.7979 13.5752C4.60572 8.9345 8.92577 4.60579 13.5665 5.80567C16.463 6.5418 18.3995 9.27817 18.3995 12.2627V13.1426C18.3995 13.7747 17.8314 14.3994 17.1993 14.3994C16.5673 14.3992 15.9991 13.7746 15.9991 13.1426V12.1426C15.9991 10.1343 14.5751 8.32601 12.5909 8.0459C11.9595 7.95202 11.3143 8.0102 10.71 8.21582C10.1061 8.42139 9.5601 8.7684 9.11724 9.22754C8.6742 9.68702 8.34662 10.2461 8.16313 10.8574C7.97965 11.4688 7.94476 12.1157 8.06157 12.7432C8.20231 13.4989 8.55831 14.1979 9.08599 14.7568C9.61381 15.3159 10.2916 15.7116 11.0381 15.8955C12.5104 16.2396 13.9109 15.7672 14.8311 14.8311C15.5432 15.8072 16.9673 16.3189 18.2715 15.7988C19.3437 15.3748 20 14.2791 20 13.127V12.2549C20 8.00613 16.807 4.30954 12.5743 4.02149ZM11.9991 9.59863C13.3271 9.59887 14.3995 10.6709 14.3995 11.999C14.3992 13.3269 13.327 14.3992 11.9991 14.3994C10.671 14.3994 9.59892 13.3271 9.59868 11.999C9.59868 10.6708 10.6708 9.59863 11.9991 9.59863Z" fill="currentColor"/></svg>
             <span class="lang-ru">Почта</span><span class="lang-en">Email</span>
           </a>
           <span class="lang-en">
-            <a href="https://wa.me/qr/E2AWW5ZHE3ANJ1" target="_blank" rel="noopener" aria-label="WhatsApp">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="#25D366"/></svg>
-              <span>WhatsApp</span>
-            </a>
+          <a href="https://wa.me/qr/E2AWW5ZHE3ANJ1" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="currentColor"/></svg>
+            <span>WhatsApp</span>
+          </a>
           </span>
         </div>
       </section>
@@ -198,8 +304,8 @@
 
   <footer>
     <div class="container">
-      <p>© <span id="year"></span> ·
-        <span class="lang-ru">Николай Мамадаев</span>
+      <p>&copy; <span id="year"></span> &middot;
+        <span class="lang-ru">Коля Мамадаев</span>
         <span class="lang-en">Nik Mamadaev</span>
       </p>
     </div>

@@ -3,9 +3,14 @@
 
   var LANG_KEY = 'lang';
   var THEME_KEY = 'theme';
-  var DEFAULT_LANG = 'ru';
+  var DEFAULT_LANG = 'en';
 
   function getLang() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var fromUrl = params.get('lang') || params.get('l');
+      if (fromUrl === 'ru' || fromUrl === 'en') return fromUrl;
+    } catch (e) {}
     try {
       var stored = localStorage.getItem(LANG_KEY);
       if (stored === 'ru' || stored === 'en') return stored;
@@ -17,6 +22,13 @@
     document.body.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('lang', lang);
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    try {
+      var url = new URL(window.location.href);
+      if (url.searchParams.get('lang') !== lang) {
+        url.searchParams.set('lang', lang);
+        window.history.replaceState({}, '', url.toString());
+      }
+    } catch (e) {}
   }
 
   function toggleLang() {
