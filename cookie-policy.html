@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-radius="medium">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Как на сайте-портфолио Николая Мамадаева используются cookie, localStorage и связанные технологии браузера."
+    />
+    <title>Политика cookie — Николай Мамадаев</title>
+    <script>
+      (function () {
+        var FONT_CSS = {
+          merriweather: "assets/fonts/merriweather.css",
+          geologica: "assets/fonts/geologica.css",
+          mono: "assets/fonts/mono.css",
+        };
+        try {
+          var t = JSON.parse(localStorage.getItem("siteThemeV1") || "{}");
+          var d = document.documentElement;
+          var m = t.mode;
+          if (m !== "light" && m !== "dark" && m !== "system") m = "system";
+          var eff =
+            m === "system"
+              ? window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+              : m;
+          d.dataset.theme = eff;
+          var h = typeof t.h === "number" ? t.h : typeof t.hue === "number" ? t.hue : null;
+          var s = typeof t.s === "number" ? t.s : typeof t.sat === "number" ? t.sat : null;
+          var l = typeof t.l === "number" ? t.l : typeof t.light === "number" ? t.light : null;
+          if (h !== null) d.style.setProperty("--theme-h", String(h));
+          if (s !== null) d.style.setProperty("--theme-s", String(s));
+          if (l !== null) {
+            var L = Number(l);
+            if (Number.isFinite(L)) d.style.setProperty("--theme-l", String(Math.min(70, Math.max(20, L))));
+          }
+          var rad = t.radius;
+          if (rad === "soft" || rad === "medium" || rad === "strong") {
+            d.dataset.radius = rad;
+          } else {
+            d.dataset.radius = "medium";
+          }
+          var f = t.font;
+          if (f === "onest") f = "geologica";
+          if (f === "anonymous") f = "mono";
+          if (f !== "merriweather" && f !== "mono" && f !== "geologica") f = "merriweather";
+          d.dataset.font = f;
+          var mb = t.meshBg;
+          if (mb === "off") {
+            d.dataset.meshBg = "off";
+          } else {
+            d.dataset.meshBg = "on";
+          }
+          var href = FONT_CSS[f];
+          if (href && !document.querySelector('link[data-theme-font="' + f + '"]')) {
+            var link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.href = href;
+            link.setAttribute("data-theme-font", f);
+            document.head.appendChild(link);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/favicon/site.webmanifest" />
+    <link rel="preload" href="assets/fonts/merriweather.css" as="style" />
+    <link rel="preload" href="css/main.css" as="style" />
+    <link rel="preload" href="js/skill-connectors.js" as="script" />
+    <link rel="modulepreload" href="js/main.js" />
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="js/skill-connectors.js" defer></script>
+    <script type="module" src="js/main.js"></script>
+
+
+    <style>
+      .cookie-policy-doc {
+        max-width: 48rem;
+        margin: 0 auto;
+      }
+      .cookie-policy-doc h2 {
+        margin: 2rem 0 0.75rem;
+        font-size: clamp(1.15rem, 2vw, 1.35rem);
+        font-weight: 700;
+        color: var(--text);
+      }
+      .cookie-policy-doc .section__prose + .section__prose {
+        margin-top: 0.75rem;
+      }
+      .cookie-policy-doc table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0.75rem 0 1rem;
+        font-size: 0.92rem;
+        color: var(--text-muted);
+      }
+      .cookie-policy-doc th,
+      .cookie-policy-doc td {
+        border: 1px solid var(--border);
+        padding: 0.5rem 0.65rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      .cookie-policy-doc th {
+        color: var(--text);
+        font-weight: 600;
+        background: color-mix(in srgb, var(--surface-elevated) 80%, transparent);
+      }
+      .cookie-policy-doc code {
+        font-family: var(--font);
+        font-size: 0.88em;
+        color: var(--text);
+      }
+      .cookie-policy-doc .section__prose a {
+        color: var(--accent);
+      }
+    </style>
+
+  </head>
+  <body>
+    <a class="skip-link" href="#main">К основному содержимому</a>
+
+    <header class="header" data-theme-picker>
+      <div class="header__inner">
+        <a class="logo" href="index.html" aria-label="На главную">НМ</a>
+        <div class="header__cluster">
+          <nav class="nav" aria-label="Навигация">
+            <a href="index.html">На главную</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+<div class="fab-stack" aria-label="Быстрые действия">
+      <div class="theme-panel-fab-wrap">
+        <button type="button" class="fab fab--secondary glass-neutral" data-theme-panel-btn aria-expanded="false" aria-controls="theme-panel" aria-label="Настройки стиля">
+          <span class="theme-panel-fab__icon theme-panel-fab__icon--open-hide" aria-hidden="true"></span>
+          <svg class="theme-panel-fab__icon theme-panel-fab__icon--close" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <div id="theme-panel" class="theme-picker__panel glass-neutral" role="dialog" aria-label="Тема и оформление" hidden data-theme-panel>
+          <div class="theme-picker__stack">
+            <section class="theme-picker__section" aria-labelledby="theme-accent-title">
+              <h3 id="theme-accent-title" class="theme-picker__section-title">Акцентный цвет</h3>
+              <div class="colorpicker" data-colorpicker>
+                <div class="colorpicker__plane-box">
+                  <canvas class="colorpicker__plane" width="320" height="180" data-sl-canvas aria-label="Насыщенность и светлость акцента"></canvas>
+                  <div class="colorpicker__knob" data-sl-knob></div>
+                </div>
+                <div class="colorpicker__hue-wrap">
+                  <label class="colorpicker__hue-sr" for="theme-hue-slider">Оттенок акцента</label>
+                  <input id="theme-hue-slider" class="colorpicker__hue" type="range" min="0" max="360" value="210" data-hue-slider aria-valuemin="0" aria-valuemax="360" />
+                </div>
+              </div>
+            </section>
+            <section class="theme-picker__section" aria-labelledby="theme-mode-title">
+              <h3 id="theme-mode-title" class="theme-picker__section-title">Тема</h3>
+              <div class="radius-seg theme-mode-seg" role="radiogroup" aria-labelledby="theme-mode-title">
+                <button type="button" class="radius-seg__btn" role="radio" aria-checked="false" data-theme-mode="system" aria-label="Как в системе"><span class="radius-seg__viz" aria-hidden="true"><span class="theme-mode-seg__ico theme-mode-seg__ico--system"></span></span></button>
+                <button type="button" class="radius-seg__btn" role="radio" aria-checked="false" data-theme-mode="light" aria-label="Светлая тема"><span class="radius-seg__viz" aria-hidden="true"><span class="theme-mode-seg__ico theme-mode-seg__ico--light"></span></span></button>
+                <button type="button" class="radius-seg__btn" role="radio" aria-checked="false" data-theme-mode="dark" aria-label="Тёмная тема"><span class="radius-seg__viz" aria-hidden="true"><span class="theme-mode-seg__ico theme-mode-seg__ico--dark"></span></span></button>
+              </div>
+            </section>
+            <section class="theme-picker__section" aria-labelledby="theme-radius-title">
+              <h3 id="theme-radius-title" class="theme-picker__section-title">Скругление углов</h3>
+              <div class="radius-seg" role="radiogroup" aria-labelledby="theme-radius-title">
+                <button type="button" class="radius-seg__btn" role="radio" aria-checked="false" data-radius-option="soft" aria-label="Слабое скругление"><span class="radius-seg__viz" aria-hidden="true"><span class="radius-seg__arc radius-seg__arc--soft"></span></span></button>
+                <button type="button" class="radius-seg__btn" role="radio" aria-checked="false" data-radius-option="medium" aria-label="Среднее скругление"><span class="radius-seg__viz" aria-hidden="true"><span class="radius-seg__arc radius-seg__arc--medium"></span></span></button>
+                <button type="button" class="radius-seg__btn" role="radio" aria-checked="false" data-radius-option="strong" aria-label="Сильное скругление"><span class="radius-seg__viz" aria-hidden="true"><span class="radius-seg__arc radius-seg__arc--strong"></span></span></button>
+              </div>
+            </section>
+            <section class="theme-picker__section" aria-labelledby="theme-typography-title">
+              <h3 id="theme-typography-title" class="theme-picker__section-title">Типографика</h3>
+              <div class="radius-seg" role="radiogroup" aria-labelledby="theme-typography-title">
+                <button type="button" class="radius-seg__btn theme-font-seg__btn" role="radio" aria-checked="false" data-font-option="geologica" aria-label="Sans"><span class="theme-font-seg__label">Sans</span></button>
+                <button type="button" class="radius-seg__btn theme-font-seg__btn" role="radio" aria-checked="false" data-font-option="merriweather" aria-label="Sans Serif"><span class="theme-font-seg__label">Sans Serif</span></button>
+                <button type="button" class="radius-seg__btn theme-font-seg__btn" role="radio" aria-checked="false" data-font-option="mono" aria-label="Mono"><span class="theme-font-seg__label">Mono</span></button>
+              </div>
+            </section>
+            <section class="theme-picker__section" aria-labelledby="theme-mesh-bg-title">
+              <h3 id="theme-mesh-bg-title" class="theme-picker__section-title">Фон страницы</h3>
+              <div class="radius-seg radius-seg--two" role="radiogroup" aria-labelledby="theme-mesh-bg-title">
+                <button type="button" class="radius-seg__btn theme-mesh-bg-seg__btn" role="radio" aria-checked="false" data-mesh-bg-option="on" aria-label="Показать фоновый градиент"><span class="theme-mesh-bg-seg__label">Вкл</span></button>
+                <button type="button" class="radius-seg__btn theme-mesh-bg-seg__btn" role="radio" aria-checked="false" data-mesh-bg-option="off" aria-label="Скрыть фоновый градиент"><span class="theme-mesh-bg-seg__label">Выкл</span></button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <a class="fab fab--primary" href="index.html#contact" aria-label="Связаться">
+        <span class="fab-primary__ico" aria-hidden="true"></span>
+      </a>
+    </div>
+<div class="content-edit-fab-stack" aria-label="Правки контента" data-content-edit-ui>
+  <button
+    type="button"
+    class="fab fab--secondary glass-neutral content-edit-fab"
+    data-content-edit-mode-toggle
+    hidden
+    aria-pressed="false"
+    aria-label="Режим правок контента"
+    title="Режим правок"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M4 20h4l10.5-10.5a2.12 2.12 0 0 0 0-3L16.5 4.5a2.12 2.12 0 0 0-3 0L3 15v5z"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <span class="content-edit-fab__badge" hidden aria-hidden="true">0</span>
+  </button>
+</div>
+
+
+<main id="main" class="section section--tight">
+      <div class="section__inner cookie-policy-doc">
+        <p class="hero__eyebrow">Юридическая информация</p>
+        <h1 class="case-page__h1">Политика использования файлов cookie и локального хранилища</h1>
+        <p class="section__prose"><strong>Дата последнего обновления:</strong> 9 мая 2026 г.</p>
+        <p class="section__prose">
+          Настоящий документ описывает, как на личном сайте-портфолио Николая Мамадаева (далее — «сайт») используются технологии хранения данных в браузере.
+        </p>
+
+        <h2 id="operator">Кто отвечает за сайт</h2>
+        <p class="section__prose">
+          Оператором сайта является <strong>Николай Мамадаев</strong>. По вопросам обработки данных используйте контакты в блоке «Контакты» на
+          <a href="index.html#contact">главной странице</a>
+          (Telegram, ВКонтакте, Яндекс и почта через копирование адреса кнопкой).
+        </p>
+
+        <h2 id="http-cookie">Используются ли HTTP cookie</h2>
+        <p class="section__prose">
+          В текущей версии сайта <strong>сторонние рекламные или аналитические HTTP cookie не подключаются</strong>. В разметке страниц нет счётчиков аналитики (например, Яндекс.Метрики или Google Analytics), которые обычно устанавливают собственные cookie.
+        </p>
+        <p class="section__prose">
+          При размещении сайта на хостинге или за прокси технические записи (например, журналы сервера с IP-адресом и временем запроса) могут обрабатываться хостинг-провайдером по его документам — это не настраивается кодом данного сайта.
+        </p>
+
+        <h2 id="local-storage">Local Storage и аналогичные технологии браузера</h2>
+        <p class="section__prose">
+          Для удобства работы сайт сохраняет на вашем устройстве небольшие объёмы данных через <strong>механизм localStorage</strong> в браузере (это не HTTP cookie, но по смыслу близко к ним и также относится к хранению на стороне клиента).
+        </p>
+        <p class="section__prose">Используются следующие ключи:</p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Ключ</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>siteThemeV1</code></td>
+              <td>
+                Настройки оформления: тема (светлая/тёмная/системная), оттенок, скругления, шрифт, фон и связанные параметры панели темы.
+              </td>
+            </tr>
+            <tr>
+              <td><code>siteCookieConsentV1</code></td>
+              <td>Значение <code>accepted</code>, если вы нажали «Принять» в уведомлении о cookie; после этого баннер скрывается.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="section__prose">
+          Эти данные <strong>не передаются на сервер сайта</strong> автоматически: они остаются только в вашем браузере.
+        </p>
+
+        <h2 id="retention">Срок хранения</h2>
+        <p class="section__prose">
+          Данные в localStorage сохраняются до тех пор, пока вы <strong>не удалите их вручную</strong> (очистка данных сайта / полное удаление данных браузера) или пока браузер не сбросит хранилище по своим правилам.
+        </p>
+
+        <h2 id="consent">Согласие и отказ</h2>
+        <p class="section__prose">
+          Нажимая «Принять» в баннере, вы подтверждаете, что ознакомились с настоящей политикой. Если вы не нажимаете «Принять», баннер остаётся доступным; функциональность сайта при этом по возможности сохраняется, но запись о согласии не создаётся.
+        </p>
+        <p class="section__prose">
+          Вы можете в любой момент <strong>очистить localStorage</strong> для этого сайта в настройках браузера — при этом сбросятся сохранённые тема и отметка о принятии уведомления, и баннер может снова отобразиться.
+        </p>
+
+        <h2 id="changes">Изменения</h2>
+        <p class="section__prose">
+          Текст политики может обновляться при изменении технологий на сайте. Актуальная версия публикуется на странице «Политика cookie» по адресу <a href="cookie-policy.html">/cookie-policy.html</a> относительно корня сайта.
+        </p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <span class="footer__chunk footer__chunk--date">© 2026<span class="footer__sep" aria-hidden="true"> · </span></span>
+        <span class="footer__chunk footer__chunk--main">Дизайн и разработка сайта — Николай Мамадаев</span>
+        <span class="footer__chunk footer__chunk--meta footer__attr"><span class="footer__sep" aria-hidden="true"> · </span><a href="cases/design-system.html">Design System</a><span class="footer__sep" aria-hidden="true"> · </span><a href="cookie-policy.html">Политика cookie</a><span class="footer__sep" aria-hidden="true"> · </span><a href="old-site/">Старая версия сайта</a></span>
+      </div>
+    </footer>
+
+<aside class="cookie-notice glass-neutral" hidden data-cookie-notice>
+      <p class="cookie-notice__text">
+        Сайт использует cookie для комфортной работы. Подробнее — в
+        <a href="cookie-policy.html" data-cookie-policy-link>политике cookie</a>.
+      </p>
+      <button type="button" class="btn btn--secondary btn--flat cookie-notice__accept" data-cookie-accept>
+        <span>Принять</span>
+        <span class="cookie-notice__accept-icon" aria-hidden="true">
+          <img src="assets/shared/icons/сookie.svg" alt="" width="20" height="20" loading="eager" decoding="async" />
+        </span>
+      </button>
+    </aside>
+
+
+
+  </body>
+</html>
