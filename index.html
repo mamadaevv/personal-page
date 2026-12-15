@@ -1,1246 +1,309 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark" data-radius="medium">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta
-      name="description"
-      content="Продуктовый дизайнер и вайбкодер с опытом более 10 лет. Проектирую цифровые продукты, интерфейсы и дизайн‑системы, совмещая UX, no-code и код для аккуратных рабочих решений."
-    />
-    <title>Николай Мамадаев — продуктовый дизайнер</title>
-    <script>
-      (function () {
-        var FONT_CSS = {
-          merriweather: "assets/fonts/merriweather.css",
-          geologica: "assets/fonts/geologica.css",
-          mono: "assets/fonts/mono.css",
-        };
-        try {
-          var t = JSON.parse(localStorage.getItem("siteThemeV1") || "{}");
-          var d = document.documentElement;
-          var m = t.mode;
-          if (m !== "light" && m !== "dark" && m !== "system") m = "system";
-          var eff =
-            m === "system"
-              ? window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light"
-              : m;
-          d.dataset.theme = eff;
-          var h = typeof t.h === "number" ? t.h : typeof t.hue === "number" ? t.hue : null;
-          var s = typeof t.s === "number" ? t.s : typeof t.sat === "number" ? t.sat : null;
-          var l = typeof t.l === "number" ? t.l : typeof t.light === "number" ? t.light : null;
-          if (h !== null) d.style.setProperty("--theme-h", String(h));
-          if (s !== null) d.style.setProperty("--theme-s", String(s));
-          if (l !== null) {
-            var L = Number(l);
-            if (Number.isFinite(L)) d.style.setProperty("--theme-l", String(Math.min(70, Math.max(20, L))));
-          }
-          var rad = t.radius;
-          if (rad === "soft" || rad === "medium" || rad === "strong") {
-            d.dataset.radius = rad;
-          } else {
-            d.dataset.radius = "medium";
-          }
-          var f = t.font;
-          if (f === "onest") f = "geologica";
-          if (f === "anonymous") f = "mono";
-          if (f !== "merriweather" && f !== "mono" && f !== "geologica") f = "merriweather";
-          d.dataset.font = f;
-          var mb = t.meshBg;
-          if (mb === "off") {
-            d.dataset.meshBg = "off";
-          } else {
-            d.dataset.meshBg = "on";
-          }
-          var href = FONT_CSS[f];
-          if (href && !document.querySelector('link[data-theme-font="' + f + '"]')) {
-            var link = document.createElement("link");
-            link.rel = "stylesheet";
-            link.href = href;
-            link.setAttribute("data-theme-font", f);
-            document.head.appendChild(link);
-          }
-        } catch (e) {}
-      })();
-    </script>
-
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
-    <link rel="manifest" href="assets/favicon/site.webmanifest" />
-    <link rel="preload" href="assets/fonts/merriweather.css" as="style" />
-    <link rel="preload" href="css/main.css" as="style" />
-    <link rel="preload" href="js/skill-connectors.js" as="script" />
-    <link rel="modulepreload" href="js/main.js" />
-    <link rel="stylesheet" href="css/main.css" />
-    <script src="js/skill-connectors.js" defer></script>
-    <script type="module" src="js/main.js"></script>
-
-
-
-  </head>
-  <body>
-    <div class="page-mesh-bg" aria-hidden="true"></div>
-    <a class="skip-link" href="#main">К основному содержимому</a>
-
-    <header class="header" data-theme-picker>
-      <div class="header__inner">
-        <a class="logo" href="#" aria-label="На главную">НМ</a>
-        <div class="header__cluster">
-          <nav class="nav" aria-label="Разделы страницы" data-top-nav>
-            <a href="#skills">Навыки</a>
-            <a href="#experience">Опыт работы</a>
-            <a href="#projects">Портфолио</a>
-            <a href="#mini-projects">Активность</a>
-            <a href="#contact">Контакты</a>
-          </nav>
-          <div class="nav-more" hidden data-nav-more>
-            <button type="button" class="nav-more__btn" data-nav-more-btn aria-expanded="false" aria-controls="nav-more-menu-dock nav-more-menu-floating" aria-label="Ещё разделы">
-              <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-            <div id="nav-more-menu-dock" class="nav-more__dock" hidden data-nav-more-menu></div>
-          </div>
-        </div>
-      </div>
-    </header>
-
-<div class="fab-stack" aria-label="Быстрые действия">
-      <div class="theme-panel-fab-wrap">
-        <button type="button" class="fab fab--secondary glass-neutral" data-theme-panel-btn aria-expanded="false" aria-controls="theme-panel" aria-label="Настройки стиля">
-          <span class="theme-panel-fab__icon theme-panel-fab__icon--open-hide" aria-hidden="true"></span>
-          <svg class="theme-panel-fab__icon theme-panel-fab__icon--close" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nik Mamadaev — Personal Page</title>
+  <meta name="description" content="AI Product Engineer (ex UX/UI designer). Russia." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-lang="en">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">NM</a>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">
+          <span class="theme-icon theme-auto">AUTO</span>
+          <span class="theme-icon theme-dark">DARK</span>
+          <span class="theme-icon theme-light">LIGHT</span>
         </button>
-        <div id="theme-panel" class="theme-picker__panel glass-neutral" role="dialog" aria-label="Тема и оформление" hidden data-theme-panel>
-          <div class="theme-picker__stack">
-            <section class="theme-picker__section" aria-labelledby="theme-accent-title">
-              <h3 id="theme-accent-title" class="theme-picker__section-title">Акцентный цвет</h3>
-              <div class="colorpicker" data-colorpicker>
-                <div class="colorpicker__plane-box">
-                  <canvas class="colorpicker__plane" width="320" height="180" data-sl-canvas aria-label="Насыщенность и светлость акцента"></canvas>
-                  <div class="colorpicker__knob" data-sl-knob></div>
-                </div>
-                <div class="colorpicker__hue-wrap">
-                  <label class="colorpicker__hue-sr" for="theme-hue-slider">Оттенок акцента</label>
-                  <input id="theme-hue-slider" class="colorpicker__hue" type="range" min="0" max="360" value="210" data-hue-slider aria-valuemin="0" aria-valuemax="360" />
-                </div>
-              </div>
-            </section>
-            <section class="theme-picker__section" aria-labelledby="theme-mode-title">
-              <h3 id="theme-mode-title" class="theme-picker__section-title">Тема</h3>
-              <div class="radius-seg theme-mode-seg" role="radiogroup" aria-labelledby="theme-mode-title">
-                <button type="button" class="radius-seg__btn" role="radio" aria-checked="false" data-theme-mode="system" aria-label="Как в системе"><span class="radius-seg__viz" aria-hidden="true"><span class="theme-mode-seg__ico theme-mode-seg__ico--system"></span></span></button>
-                <button type="button" class="radius-seg__btn" role="radio" aria-checked="false" data-theme-mode="light" aria-label="Светлая тема"><span class="radius-seg__viz" aria-hidden="true"><span class="theme-mode-seg__ico theme-mode-seg__ico--light"></span></span></button>
-                <button type="button" class="radius-seg__btn" role="radio" aria-checked="false" data-theme-mode="dark" aria-label="Тёмная тема"><span class="radius-seg__viz" aria-hidden="true"><span class="theme-mode-seg__ico theme-mode-seg__ico--dark"></span></span></button>
-              </div>
-            </section>
-            <section class="theme-picker__section" aria-labelledby="theme-radius-title">
-              <h3 id="theme-radius-title" class="theme-picker__section-title">Скругление углов</h3>
-              <div class="radius-seg" role="radiogroup" aria-labelledby="theme-radius-title">
-                <button type="button" class="radius-seg__btn" role="radio" aria-checked="false" data-radius-option="soft" aria-label="Слабое скругление"><span class="radius-seg__viz" aria-hidden="true"><span class="radius-seg__arc radius-seg__arc--soft"></span></span></button>
-                <button type="button" class="radius-seg__btn" role="radio" aria-checked="false" data-radius-option="medium" aria-label="Среднее скругление"><span class="radius-seg__viz" aria-hidden="true"><span class="radius-seg__arc radius-seg__arc--medium"></span></span></button>
-                <button type="button" class="radius-seg__btn" role="radio" aria-checked="false" data-radius-option="strong" aria-label="Сильное скругление"><span class="radius-seg__viz" aria-hidden="true"><span class="radius-seg__arc radius-seg__arc--strong"></span></span></button>
-              </div>
-            </section>
-            <section class="theme-picker__section" aria-labelledby="theme-typography-title">
-              <h3 id="theme-typography-title" class="theme-picker__section-title">Типографика</h3>
-              <div class="radius-seg" role="radiogroup" aria-labelledby="theme-typography-title">
-                <button type="button" class="radius-seg__btn theme-font-seg__btn" role="radio" aria-checked="false" data-font-option="geologica" aria-label="Sans"><span class="theme-font-seg__label">Sans</span></button>
-                <button type="button" class="radius-seg__btn theme-font-seg__btn" role="radio" aria-checked="false" data-font-option="merriweather" aria-label="Sans Serif"><span class="theme-font-seg__label">Sans Serif</span></button>
-                <button type="button" class="radius-seg__btn theme-font-seg__btn" role="radio" aria-checked="false" data-font-option="mono" aria-label="Mono"><span class="theme-font-seg__label">Mono</span></button>
-              </div>
-            </section>
-            <section class="theme-picker__section" aria-labelledby="theme-mesh-bg-title">
-              <h3 id="theme-mesh-bg-title" class="theme-picker__section-title">Фон страницы</h3>
-              <div class="radius-seg radius-seg--two" role="radiogroup" aria-labelledby="theme-mesh-bg-title">
-                <button type="button" class="radius-seg__btn theme-mesh-bg-seg__btn" role="radio" aria-checked="false" data-mesh-bg-option="on" aria-label="Показать фоновый градиент"><span class="theme-mesh-bg-seg__label">Вкл</span></button>
-                <button type="button" class="radius-seg__btn theme-mesh-bg-seg__btn" role="radio" aria-checked="false" data-mesh-bg-option="off" aria-label="Скрыть фоновый градиент"><span class="theme-mesh-bg-seg__label">Выкл</span></button>
-              </div>
-            </section>
-          </div>
-        </div>
+        <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">
+          <span class="lang-ru">EN</span>
+          <span class="lang-en">RU</span>
+        </button>
       </div>
-      <a class="fab fab--primary" href="#contact" aria-label="Связаться">
-        <span class="fab-primary__ico" aria-hidden="true"></span>
-      </a>
     </div>
-<div class="content-edit-fab-stack" aria-label="Правки контента" data-content-edit-ui>
-  <button
-    type="button"
-    class="fab fab--secondary glass-neutral content-edit-fab"
-    data-content-edit-mode-toggle
-    hidden
-    aria-pressed="false"
-    aria-label="Режим правок контента"
-    title="Режим правок"
-  >
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M4 20h4l10.5-10.5a2.12 2.12 0 0 0 0-3L16.5 4.5a2.12 2.12 0 0 0-3 0L3 15v5z"
-        stroke="currentColor"
-        stroke-width="1.75"
-        stroke-linejoin="round"
-      />
-    </svg>
-    <span class="content-edit-fab__badge" hidden aria-hidden="true">0</span>
-  </button>
-</div>
+  </header>
 
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">
+            <span class="lang-ru">AI Product Engineer · опыт UX/UI-дизайна</span>
+            <span class="lang-en">AI Product Engineer · UX/UI design background</span>
+          </p>
+          <h1 class="hero-title">
+            <span class="lang-ru">Коля<br /><span class="accent-word">Мамадаев</span></span>
+            <span class="lang-en">Nik<br /><span class="accent-word">Mamadaev</span></span>
+          </h1>
+          <p class="hero-lead">
+            <span class="lang-ru">Делаю интерфейсы для продуктов: от первых гипотез до зрелых систем. Сочетаю продуктовое мышление, UX/UI и AI-инструменты.</span>
+            <span class="lang-en">I design product interfaces — from early hypotheses to mature systems. Combining product thinking, UX/UI and AI tooling.</span>
+          </p>
+          <ul class="hero-tags">
+            <li>UX/UI</li>
+            <li>10+ <span class="lang-ru">лет опыта</span><span class="lang-en">years exp</span></li>
+            <li><span class="lang-ru">Продуктовое мышление</span><span class="lang-en">Product thinking</span></li>
+            <li><span class="lang-ru">Дизайн-системы</span><span class="lang-en">Design systems</span></li>
+            <li>AI <span class="lang-ru">инструменты</span><span class="lang-en">tooling</span></li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#contact">
+              <span class="lang-ru">Написать мне</span>
+              <span class="lang-en">Get in touch</span>
+            </a>
+            <a class="btn" href="#projects">
+              <span class="lang-ru">Портфолио</span>
+              <span class="lang-en">Portfolio</span>
+            </a>
+            <a class="btn" href="Mamadaev_Nik__CV__Product_Designer_UX-UI.pdf" download>
+              <span class="lang-ru">Скачать резюме</span>
+              <span class="lang-en">Download CV</span>
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="portrait">
+            <img src="avatar.png" alt="Nik Mamadaev" width="320" height="400" loading="eager" decoding="async" />
+            <span class="portrait-caption">
+              <span class="lang-ru">Коля · 2026</span>
+              <span class="lang-en">Nik · 2026</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero__grid">
-          <div class="hero__text">
-            <p class="hero__eyebrow">Николай Мамадаев</p>
-            <h1 id="hero-title" class="hero__title">
-              Создаю интерфейсы для продуктов
-              <span class="hero-rotator" data-hero-rotator aria-label="web, mobile, desktop">
-                <span class="hero-rotator__word" data-hero-rotator-word>web</span>
-              </span>
-            </h1>
-            <ul class="hero__tags" aria-label="Ключевые компетенции">
-              <li class="hero__tag">UX/UI</li>
-              <li class="hero__tag">10+ лет опыта</li>
-              <li class="hero__tag">Продуктовое мышление</li>
-              <li class="hero__tag">Дизайн-системы</li>
-              <li class="hero__tag">Менторство и наставничество</li>
-              <li class="hero__tag">AI инструменты и вайбкодинг</li>
+  <main>
+    <div class="container">
+      <section class="section" id="about">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2 class="section-title">
+            <span class="lang-ru">Обо мне</span>
+            <span class="lang-en">About</span>
+          </h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              <span class="lang-ru">AI Product Engineer с бэкграундом UX/UI-дизайна. 10+ лет строю цифровые продукты: от исследований и гипотез до интерфейсов и их реализации. Сочетаю продуктовое мышление, дизайн-системы и AI-инструменты — от прототипа до продакшена.</span>
+              <span class="lang-en">AI Product Engineer with a UX/UI design background. 10+ years building digital products — from research and hypotheses to interfaces and their implementation. Combining product thinking, design systems and AI tooling — from prototype to production.</span>
+            </p>
+          </div>
+          <dl class="about-side">
+            <dt><span class="lang-ru">Роль</span><span class="lang-en">Role</span></dt>
+            <dd>AI Product Engineer</dd>
+            <dt><span class="lang-ru">Фокус</span><span class="lang-en">Focus</span></dt>
+            <dd><span class="lang-ru">AI-продукты и интерфейсы</span><span class="lang-en">AI products &amp; interfaces</span></dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="stack">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2 class="section-title">
+            <span class="lang-ru">Стек</span>
+            <span class="lang-en">Stack</span>
+          </h2>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-col">
+            <h3><span class="lang-ru">Фронтенд</span><span class="lang-en">Frontend</span></h3>
+            <ul>
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li>
             </ul>
-            <div class="hero__actions">
-              <a class="btn btn--primary btn--flat" href="#contact"><span class="btn__icon" aria-hidden="true"></span><span>Написать мне</span></a>
-              <a class="btn btn--secondary btn--flat" href="#projects"><span class="btn__icon" aria-hidden="true"></span><span>Смотреть портфолио</span></a>
-              <a class="btn btn--secondary btn--flat btn--resume" href="assets/mamadaevv_resume.pdf" download><span class="btn__icon" aria-hidden="true"></span><span>Резюме</span></a>
-            </div>
           </div>
-          <div class="hero__visual" aria-hidden="true">
-            <div class="hero__portrait-shell">
-              <div class="hero__portrait">
-                <div class="hero__portrait-inner">
-                  <div class="hero__portrait-layers">
-                    <div class="hero__portrait-layer hero__portrait-layer--bg">
-                      <img
-                        class="hero__photo-bg"
-                        src="assets/index/me_static.webp"
-                        alt=""
-                        width="320"
-                        height="320"
-                        loading="eager"
-                        decoding="async"
-                      />
-                    </div>
-                    <div class="hero__portrait-layer hero__portrait-layer--motion" data-hero-motion-layer>
-                      <video
-                        class="hero__photo-motion"
-                        data-hero-motion-video
-                        data-src="assets/index/me_motion.webm"
-                        poster="assets/index/me_motion.webp"
-                        muted
-                        loop
-                        playsinline
-                        preload="none"
-                        aria-hidden="true"
-                      ></video>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div class="stack-col">
+            <h3><span class="lang-ru">Дизайн</span><span class="lang-en">Design</span></h3>
+            <ul>
+              <li>Figma</li><li>Lunacy</li><li>UX/UI</li>
+            </ul>
+          </div>
+          <div class="stack-col">
+            <h3>AI / <span class="lang-ru">Продукт</span><span class="lang-en">Product</span></h3>
+            <ul>
+              <li>AI Product</li><li>Prompting</li><li>RPA</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section id="projects" class="section section--surface">
-        <div class="section__inner">
-          <h2 class="section__title">Портфолио</h2>
-          <ol class="mini-projects-grid" data-mini-projects-list>
-            <li class="mini-projects-grid__item" data-mp-cells="3">
-              <a class="mp-card mp-card--link mp-card--stack" href="cases/ai-platform-primo-rpa.html" aria-label="Платформа для работы с AI — открыть кейс">
-                <div class="mp-card__media" aria-hidden="true">
-                  <img
-                    class="mp-card__image"
-                    src="assets/ai-platform-primo-rpa/cover.webp"
-                    alt=""
-                    width="400"
-                    height="225"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="mp-card__body">
-                  <h3 class="mp-card__title">Платформа для работы с AI</h3>
-                  <ul class="mp-card__tags" aria-label="Тип проекта">
-                    <li class="mp-card__tag">UX/UI</li>
-                    <li class="mp-card__tag">Web App</li>
-                  </ul>
-                  <p class="mp-card__desc">Интерфейс для обучения и использования AI‑моделей в бизнес‑процессах: работа с данными, сценариями автоматизации и Smart OCR.</p>
-                </div>
-              </a>
-            </li>
-            <li class="mini-projects-grid__item" data-mp-cells="3">
-              <a class="mp-card mp-card--link mp-card--stack" href="cases/lunacy.html" aria-label="Графический редактор Lunacy — открыть кейс">
-                <div class="mp-card__media" aria-hidden="true">
-                  <img
-                    class="mp-card__image"
-                    src="assets/lunacy/cover.webp"
-                    alt=""
-                    width="400"
-                    height="225"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="mp-card__body">
-                  <h3 class="mp-card__title">Графический редактор Lunacy</h3>
-                  <ul class="mp-card__tags" aria-label="Тип проекта">
-                    <li class="mp-card__tag">UX/UI</li>
-                    <li class="mp-card__tag">Desktop App</li>
-                  </ul>
-                  <p class="mp-card__desc">Работа над интерфейсом Lunacy в команде Icons8: user flow, сложные прототипы, улучшение функциональности и интерфейсной логики.</p>
-                </div>
-              </a>
-            </li>
-            <li class="mini-projects-grid__item" data-mp-cells="2">
-              <a class="mp-card mp-card--link mp-card--stack" href="cases/manu-game-maker.html" aria-label="Игровой движок MANU — открыть кейс">
-                <div class="mp-card__media" aria-hidden="true">
-                  <img
-                    class="mp-card__image"
-                    src="assets/manu-game-maker/cover.webp"
-                    alt=""
-                    width="400"
-                    height="225"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="mp-card__body">
-                  <h3 class="mp-card__title">Игровой движок MANU</h3>
-                  <ul class="mp-card__tags" aria-label="Тип проекта">
-                    <li class="mp-card__tag">Product Design</li>
-                    <li class="mp-card__tag">Desktop App</li>
-                  </ul>
-                  <p class="mp-card__desc">Редизайн и развитие интерфейса игрового движка: новая концепция работы, обновлённая визуальная система и проработка сотен сложных пользовательских сценариев.</p>
-                </div>
-              </a>
-            </li>
-            <li class="mini-projects-grid__item" data-mp-cells="2">
-              <a class="mp-card mp-card--link mp-card--stack" href="cases/mobile-clinic-app.html" aria-label="Мобильное приложение для сети клиник — открыть кейс">
-                <div class="mp-card__media" aria-hidden="true">
-                  <img
-                    class="mp-card__image"
-                    src="assets/mobile-clinic-app/cover.webp"
-                    alt=""
-                    width="400"
-                    height="225"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="mp-card__body">
-                  <h3 class="mp-card__title">Мобильное приложение для сети клиник</h3>
-                  <ul class="mp-card__tags" aria-label="Тип проекта">
-                    <li class="mp-card__tag">UX/UI</li>
-                    <li class="mp-card__tag">Mobile App</li>
-                  </ul>
-                  <p class="mp-card__desc">Дизайн мобильного приложения для записи к врачам и работы с медицинскими услугами. Фокус на простом пользовательском пути, понятной навигации и быстром доступе к нужным действиям.</p>
-                </div>
-              </a>
-            </li>
-            <li class="mini-projects-grid__item" data-mp-cells="2">
-              <a class="mp-card mp-card--link mp-card--compact" href="cases/orc-automation-panel.html" aria-label="Веб-панель для оркестрации автоматизаций — открыть кейс">
-                <div class="mp-card__body">
-                  <h3 class="mp-card__title">Веб-панель для оркестрации автоматизаций</h3>
-                  <ul class="mp-card__tags" aria-label="Тип проекта">
-                    <li class="mp-card__tag">UX/UI</li>
-                    <li class="mp-card__tag">Web App</li>
-                  </ul>
-                  <p class="mp-card__desc">Веб-кабинет оркестратора Primo RPA: проекты, запуск и контроль RPA-роботов. Редизайн ключевых экранов под продакшен без остановки релизов.</p>
-                </div>
-              </a>
-            </li>
-            <li class="mini-projects-grid__item" data-mp-cells="2">
-              <a class="mp-card mp-card--link mp-card--compact" href="cases/task-distribution-concept.html" aria-label="Концепт сервиса распределения задач — открыть кейс">
-                <div class="mp-card__body">
-                  <h3 class="mp-card__title">Концепт сервиса распределения задач</h3>
-                  <ul class="mp-card__tags" aria-label="Тип проекта">
-                    <li class="mp-card__tag">UX/UI</li>
-                    <li class="mp-card__tag">Analytics</li>
-                  </ul>
-                  <p class="mp-card__desc">Продуктовый концепт сервиса для постановки, распределения и отслеживания задач, с акцентом на прозрачность процессов и удобство командной работы.</p>
-                </div>
-              </a>
-            </li>
-            <li class="mini-projects-grid__item" data-mp-cells="2">
-              <a class="mp-card mp-card--link mp-card--compact" href="cases/task-tracker.html" aria-label="Таск-трекер для бек-офис системы — открыть кейс">
-                <div class="mp-card__body">
-                  <h3 class="mp-card__title">Таск-трекер для бек-офис системы</h3>
-                  <ul class="mp-card__tags" aria-label="Тип проекта">
-                    <li class="mp-card__tag">Product Design</li>
-                    <li class="mp-card__tag">Web App</li>
-                  </ul>
-                  <p class="mp-card__desc">Интерфейс для планирования и распределения задач в операционном отделе: общий пул, личный ToDo, обзор по исполнителям; вкладки, фильтры, доска / список / таблица, Drag&amp;Drop.</p>
-                </div>
-              </a>
-            </li>
-          </ol>
+      <section class="section" id="projects">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2 class="section-title">
+            <span class="lang-ru">Проекты и опыт</span>
+            <span class="lang-en">Projects &amp; Experience</span>
+          </h2>
         </div>
-      </section><section hidden class="section section--surface" aria-hidden="true">
-        <div class="section__inner">
-          <div class="projects__heading">
-            <h2 class="section__title projects__title">Портфолио</h2>
-            <div class="projects__controls" aria-label="Навигация по карточкам портфолио">
-              <button type="button" class="projects__nav-btn" data-projects-prev aria-label="Прокрутить влево" aria-controls="projects-viewport">
-                <span class="projects__nav-ico projects__nav-ico--left" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="projects__nav-btn" data-projects-next aria-label="Прокрутить вправо" aria-controls="projects-viewport">
-                <span class="projects__nav-ico projects__nav-ico--right" aria-hidden="true"></span>
-              </button>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-card-head">
+              <span class="project-idx">01</span>
+              <h3 class="project-name">Card Columns</h3>
             </div>
-          </div>
-          <div class="projects-carousel">
-            <div id="projects-viewport" class="projects-carousel__viewport" data-projects-viewport>
-              <div class="projects-carousel__track">
-                <div class="projects-carousel__spacer" aria-hidden="true"></div>
-                <article class="projects-carousel__item">
-                  <a class="portfolio-card" href="cases/orc-automation-panel.html">
-                    <div class="portfolio-card__body">
-                      <h3 class="portfolio-card__title">Веб-панель для оркестрации автоматизаций</h3>
-                      <p class="portfolio-card__summary">
-                        Веб-кабинет оркестратора Primo RPA: проекты, запуск и контроль RPA-роботов. Редизайн ключевых экранов под
-                        продакшен без остановки релизов.
-                      </p>
-                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
-                        <li class="portfolio-card__tag">UX/UI</li>
-                        <li class="portfolio-card__tag">Web App</li>
-                      </ul>
-                    </div>
-                    <div class="portfolio-card__cover" aria-hidden="true">
-                      <img
-                        class="portfolio-card__image"
-                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                        data-defer-src="assets/orc-primo-rpa/cover.webp"
-                        alt=""
-                        width="400"
-                        height="225"
-                        decoding="async"
-                      />
-                    </div>
-                  </a>
-                </article>
-                <article class="projects-carousel__item">
-                  <a class="portfolio-card" href="cases/ai-platform-primo-rpa.html">
-                    <div class="portfolio-card__body">
-                      <h3 class="portfolio-card__title">Платформа для работы с AI</h3>
-                      <p class="portfolio-card__summary">
-                        Интерфейс для обучения и использования AI‑моделей в бизнес‑процессах: работа с данными, сценариями
-                        автоматизации и Smart OCR.
-                      </p>
-                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
-                        <li class="portfolio-card__tag">UX/UI</li>
-                        <li class="portfolio-card__tag">Web App</li>
-                      </ul>
-                    </div>
-                    <div class="portfolio-card__cover" aria-hidden="true">
-                      <img
-                        class="portfolio-card__image"
-                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                        data-defer-src="assets/ai-platform-primo-rpa/cover.webp"
-                        alt=""
-                        width="400"
-                        height="225"
-                        decoding="async"
-                      />
-                    </div>
-                  </a>
-                </article>
-                <article class="projects-carousel__item">
-                  <a class="portfolio-card" href="cases/task-tracker.html">
-                    <div class="portfolio-card__body">
-                      <h3 class="portfolio-card__title">Таск-трекер для бек-офис системы</h3>
-                      <p class="portfolio-card__summary">
-                        Интерфейс для планирования и распределения задач в операционном отделе: общий пул, личный ToDo, обзор по
-                        исполнителям; вкладки, фильтры, виды доска / список / таблица, Drag&amp;Drop.
-                      </p>
-                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
-                        <li class="portfolio-card__tag">Product Design</li>
-                        <li class="portfolio-card__tag">Web App</li>
-                      </ul>
-                    </div>
-                    <div class="portfolio-card__cover" aria-hidden="true">
-                      <img
-                        class="portfolio-card__image"
-                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                        data-defer-src="assets/task-tracker/cover.webp"
-                        alt=""
-                        width="400"
-                        height="225"
-                        decoding="async"
-                      />
-                    </div>
-                  </a>
-                </article>
-                <article class="projects-carousel__item">
-                  <a class="portfolio-card" href="cases/manu-game-maker.html">
-                    <div class="portfolio-card__body">
-                      <h3 class="portfolio-card__title">Игровой движок MANU</h3>
-                      <p class="portfolio-card__summary">
-                        Редизайн и развитие интерфейса игрового движка: новая концепция работы, обновлённая визуальная система и
-                        проработка сотен сложных пользовательских сценариев.
-                      </p>
-                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
-                        <li class="portfolio-card__tag">Product Design</li>
-                        <li class="portfolio-card__tag">Desktop App</li>
-                      </ul>
-                    </div>
-                    <div class="portfolio-card__cover" aria-hidden="true">
-                      <img
-                        class="portfolio-card__image"
-                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                        data-defer-src="assets/manu-game-maker/cover.webp"
-                        alt=""
-                        width="400"
-                        height="225"
-                        decoding="async"
-                      />
-                    </div>
-                  </a>
-                </article>
-                <article class="projects-carousel__item">
-                  <a class="portfolio-card" href="cases/lunacy.html">
-                    <div class="portfolio-card__body">
-                      <h3 class="portfolio-card__title">Графический редактор Lunacy</h3>
-                      <p class="portfolio-card__summary">
-                        Работа над интерфейсом Lunacy в команде Icons8: user flow, сложные прототипы, улучшение функциональности и
-                        интерфейсной логики.
-                      </p>
-                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
-                        <li class="portfolio-card__tag">UX/UI</li>
-                        <li class="portfolio-card__tag">Desktop App</li>
-                      </ul>
-                    </div>
-                    <div class="portfolio-card__cover" aria-hidden="true">
-                      <img
-                        class="portfolio-card__image"
-                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                        data-defer-src="assets/lunacy/cover.webp"
-                        alt=""
-                        width="400"
-                        height="225"
-                        decoding="async"
-                      />
-                    </div>
-                  </a>
-                </article>
-                <article class="projects-carousel__item">
-                  <a class="portfolio-card" href="cases/mobile-clinic-app.html">
-                    <div class="portfolio-card__body">
-                      <h3 class="portfolio-card__title">Мобильное приложение для сети клиник</h3>
-                      <p class="portfolio-card__summary">
-                        Дизайн мобильного приложения для записи к врачам и работы с медицинскими услугами. Фокус на простом
-                        пользовательском пути, понятной навигации и быстром доступе к нужным действиям.
-                      </p>
-                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
-                        <li class="portfolio-card__tag">UX/UI</li>
-                        <li class="portfolio-card__tag">Mobile App</li>
-                      </ul>
-                    </div>
-                    <div class="portfolio-card__cover" aria-hidden="true">
-                      <img
-                        class="portfolio-card__image"
-                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                        data-defer-src="assets/mobile-clinic-app/cover.webp"
-                        alt=""
-                        width="400"
-                        height="225"
-                        decoding="async"
-                      />
-                    </div>
-                  </a>
-                </article>
-                <article class="projects-carousel__item">
-                  <a class="portfolio-card" href="cases/task-distribution-concept.html">
-                    <div class="portfolio-card__body">
-                      <h3 class="portfolio-card__title">Концепт сервиса распределения задач</h3>
-                      <p class="portfolio-card__summary">
-                        Продуктовый концепт сервиса для постановки, распределения и отслеживания задач, с акцентом на прозрачность
-                        процессов и удобство командной работы.
-                      </p>
-                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
-                        <li class="portfolio-card__tag">UX/UI</li>
-                        <li class="portfolio-card__tag">Analytics</li>
-                      </ul>
-                    </div>
-                    <div class="portfolio-card__cover" aria-hidden="true">
-                      <img
-                        class="portfolio-card__image"
-                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                        data-defer-src="assets/task-distribution-concept/cover.webp"
-                        alt=""
-                        width="400"
-                        height="225"
-                        decoding="async"
-                      />
-                    </div>
-                  </a>
-                </article>
-                <article class="projects-carousel__item">
-                  <a class="portfolio-card" href="cases/obsidian-plugin-columns-view.html">
-                    <div class="portfolio-card__body">
-                      <h3 class="portfolio-card__title">Колоночный вид — плагин для Obsidian</h3>
-                      <p class="portfolio-card__summary">
-                        Интерфейс для многоколоночной работы с заметками: удобная навигация, фильтрация и настройка
-                        колончатого отображения прямо в редакторе Obsidian.
-                      </p>
-                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
-                        <li class="portfolio-card__tag">UX/UI</li>
-                        <li class="portfolio-card__tag">Plugin</li>
-                      </ul>
-                    </div>
-                    <div class="portfolio-card__cover" aria-hidden="true">
-                      <img
-                        class="portfolio-card__image"
-                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                        data-defer-src="assets/obsidian-plugin-columns-view/filter use.webp"
-                        alt=""
-                        width="400"
-                        height="225"
-                        decoding="async"
-                      />
-                    </div>
-                  </a>
-                </article>
-                <div class="projects-carousel__spacer" aria-hidden="true"></div>
-              </div>
+            <p class="project-desc">
+              <span class="lang-ru">Колоночная верстка карточек: адаптивная сетка и аккуратная типографика.</span>
+              <span class="lang-en">Column-based card layout: responsive grid and clean typography.</span>
+            </p>
+            <ul class="project-stack">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+          </article>
+          <article class="project-card">
+            <div class="project-card-head">
+              <span class="project-idx">02</span>
+              <h3 class="project-name">Personal Page</h3>
             </div>
-            <button
-              type="button"
-              class="projects-carousel__edge-hit projects-carousel__edge-hit--left"
-              data-projects-edge-prev
-              aria-label="Прокрутить портфолио влево"
-            ></button>
-            <button
-              type="button"
-              class="projects-carousel__edge-hit projects-carousel__edge-hit--right"
-              data-projects-edge-next
-              aria-label="Прокрутить портфолио вправо"
-            ></button>
-          </div>
+            <p class="project-desc">
+              <span class="lang-ru">Этот сайт: двуязычная визитка AI Product Engineer на GitHub Pages.</span>
+              <span class="lang-en">This site: bilingual AI Product Engineer landing on GitHub Pages.</span>
+            </p>
+            <ul class="project-stack">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+          </article>
+          <article class="project-card">
+            <div class="project-card-head">
+              <span class="project-idx">03</span>
+              <h3 class="project-name">Prime RPA</h3>
+            </div>
+            <p class="project-desc">
+              <span class="lang-ru">Автоматизация бизнес-процессов: RPA-сценарии и интеграции.</span>
+              <span class="lang-en">Business process automation: RPA scenarios and integrations.</span>
+            </p>
+            <ul class="project-stack">
+              <li>RPA</li><li>AI</li><li>Automation</li>
+            </ul>
+          </article>
+          <article class="project-card">
+            <div class="project-card-head">
+              <span class="project-idx">04</span>
+              <h3 class="project-name">Lunacy</h3>
+            </div>
+            <p class="project-desc">
+              <span class="lang-ru">Работа в Lunacy: UI-макеты и дизайн-системы.</span>
+              <span class="lang-en">Design work in Lunacy: UI layouts and design systems.</span>
+            </p>
+            <ul class="project-stack">
+              <li>Lunacy</li><li>UI</li><li>Design systems</li>
+            </ul>
+          </article>
+          <article class="project-card">
+            <div class="project-card-head">
+              <span class="project-idx">05</span>
+              <h3 class="project-name">MANU</h3>
+            </div>
+            <p class="project-desc">
+              <span class="lang-ru">Продуктовый интерфейс и UX-потоки для digital-сервиса.</span>
+              <span class="lang-en">Product interface and UX flows for a digital service.</span>
+            </p>
+            <ul class="project-stack">
+              <li>UX/UI</li><li>Product</li>
+            </ul>
+          </article>
+          <article class="project-card">
+            <div class="project-card-head">
+              <span class="project-idx">06</span>
+              <h3 class="project-name">AEGEES</h3>
+            </div>
+            <p class="project-desc">
+              <span class="lang-ru">Интерфейс и визуальная система для клиентского продукта.</span>
+              <span class="lang-en">Interface and visual system for a client product.</span>
+            </p>
+            <ul class="project-stack">
+              <li>UX/UI</li><li>Visual</li>
+            </ul>
+          </article>
+          <article class="project-card">
+            <div class="project-card-head">
+              <span class="project-idx">07</span>
+              <h3 class="project-name">Orion Innovation</h3>
+            </div>
+            <p class="project-desc">
+              <span class="lang-ru">Корпоративные интерфейсы и дизайн-система для enterprise.</span>
+              <span class="lang-en">Corporate interfaces and design system for enterprise.</span>
+            </p>
+            <ul class="project-stack">
+              <li>UX/UI</li><li>Enterprise</li>
+            </ul>
+          </article>
+          <article class="project-card">
+            <div class="project-card-head">
+              <span class="project-idx">08</span>
+              <h3 class="project-name">SpaceshipApps</h3>
+            </div>
+            <p class="project-desc">
+              <span class="lang-ru">Мобильные и веб-интерфейсы для приложений.</span>
+              <span class="lang-en">Mobile and web interfaces for apps.</span>
+            </p>
+            <ul class="project-stack">
+              <li>UX/UI</li><li>Mobile</li><li>Web</li>
+            </ul>
+          </article>
         </div>
       </section>
 
-            <section id="mini-projects" class="section section--surface" aria-labelledby="mini-projects-title">
-        <div class="section__inner">
-          <h2 id="mini-projects-title" class="section__title">Активность</h2>
-          <div
-            class="skills-intro skills-intro--chat section__prose"
-            data-skills-intro
-            role="region"
-            aria-labelledby="mini-projects-title"
-          >
-            <div class="skills-msg" data-skills-msg>
-              <div class="skills-msg__body">
-                <p class="skills-msg__author">Николай М:</p>
-                <p class="skills-msg__text">
-                  Люблю делать разные мини-проекты или делиться чем-то полезным с миром.
-                </p>
-                <time class="skills-msg__time" datetime="" data-skills-msg-time></time>
-              </div>
-            </div>
-          </div>
-          <ol id="mini-projects-list" class="mini-projects-grid" data-mini-projects-list>
-            <li class="mini-projects-grid__item" data-mp-cells="2">
-              <a
-                class="mp-card mp-card--link mp-card--horizontal mp-card--hor-image"
-                href="https://www.figma.com/@mamadaevv"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Figma Community — открыть профиль"
-              >
-                <div class="mp-card__media" aria-hidden="true">
-                  <img
-                    class="mp-card__image"
-                    src="assets/misc/figma_logo.webp"
-                    alt=""
-                    width="800"
-                    height="800"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="mp-card__body">
-                  <h3 class="mp-card__title">
-                    Figma Community
-                    <span class="mp-card__ext" aria-hidden="true"></span>
-                  </h3>
-                  <p class="mp-card__desc">
-                    Выкладываю полезные файлы и плагины для сообщества.
-                  </p>
-                </div>
-              </a>
-            </li>
-            <li class="mini-projects-grid__item" data-mp-cells="2">
-              <a
-                class="mp-card mp-card--link mp-card--horizontal mp-card--hor-image"
-                href="https://dribbble.com/mamadaevv"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Dribbble — открыть профиль"
-              >
-                <div class="mp-card__media" aria-hidden="true">
-                  <img
-                    class="mp-card__image"
-                    src="assets/misc/dribbble_logo.webp"
-                    alt=""
-                    width="1024"
-                    height="1024"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="mp-card__body">
-                  <h3 class="mp-card__title">
-                    Dribbble
-                    <span class="mp-card__ext" aria-hidden="true"></span>
-                  </h3>
-                  <p class="mp-card__desc">
-                    Красивые картинки с элементами интерфейсов.
-                  </p>
-                </div>
-              </a>
-            </li>
-            <li class="mini-projects-grid__item" data-mp-cells="2">
-              <a
-                class="mp-card mp-card--link mp-card--horizontal mp-card--hor-image"
-                href="https://t.me/designnotpizza"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Дизайн не пицца — открыть канал в Telegram"
-              >
-                <div class="mp-card__media" aria-hidden="true">
-                  <img
-                    class="mp-card__image"
-                    src="assets/misc/tg-channel-logo-design_not_pizza.webp"
-                    alt=""
-                    width="640"
-                    height="640"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="mp-card__body">
-                  <h3 class="mp-card__title">
-                    Дизайн не пицца
-                    <span class="mp-card__ext" aria-hidden="true"></span>
-                  </h3>
-                  <p class="mp-card__desc">
-                    Мой канал про дизайн. Посты на тему продуктового дизайна и полезные ссылки.
-                  </p>
-                </div>
-              </a>
-            </li>
-          </ol>
+      <section class="section" id="contact">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2 class="section-title">
+            <span class="lang-ru">Контакты</span>
+            <span class="lang-en">Contacts</span>
+          </h2>
+        </div>
+        <p class="section-lead">
+          <span class="lang-ru">Напиши в любой удобный канал — отвечу.</span>
+          <span class="lang-en">Reach out through any channel — I'll reply.</span>
+        </p>
+        <div class="socials">
+          <a href="https://t.me/mamadaevv" target="_blank" rel="noopener" aria-label="Telegram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#tg)"><path d="M4.88412 11.8635C8.67362 10.2125 11.201 9.12375 12.4664 8.59725C16.0755 7.09575 16.8279 6.83413 17.3154 6.826C17.4949 6.82262 17.6711 6.87546 17.8191 6.97713C17.9226 7.06755 17.9886 7.19327 18.0044 7.32975C18.0307 7.49904 18.0378 7.67075 18.0255 7.84163C17.8305 9.89725 16.9839 14.8844 16.5532 17.187C16.3712 18.162 16.0121 18.487 15.6644 18.5195C15.068 18.5748 14.5821 18.2303 14.0442 17.8468C13.9034 17.7438 13.7572 17.6425 13.6055 17.5429C13.0075 17.1496 12.546 16.836 12.0845 16.5208C11.6604 16.2315 11.2346 15.9439 10.7032 15.5929C9.59987 14.8649 10.0614 14.4196 10.6789 13.8249C10.7824 13.7258 10.8842 13.6251 10.9844 13.5226C11.0299 13.4755 11.2525 13.2691 11.5661 12.9766L11.6194 12.9271C12.639 11.9783 14.518 10.23 14.5659 10.024C14.574 9.98988 14.5805 9.86313 14.5057 9.79488C14.431 9.72663 14.3173 9.74938 14.236 9.76888C14.1222 9.79488 12.2947 11.0028 8.75325 13.3926C8.23542 13.7501 7.76525 13.9235 7.34275 13.9126C6.87962 13.9029 5.98587 13.651 5.32287 13.4349L5.0385 13.3455L5.03629 13.3448C4.36304 13.1323 3.86855 12.9762 3.91725 12.5818C3.94758 12.3467 4.26987 12.1073 4.88412 11.8635Z" fill="#0088CC"/></g><defs><clipPath id="tg"><rect width="24" height="24" fill="white"/></clipPath></defs></svg>
+            <span>Telegram</span>
+          </a>
+          <span class="lang-ru">
+          <a href="https://vk.com/mamadaevv" target="_blank" rel="noopener" aria-label="VK">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#vk)"><path d="M4.0498 7.2998C4.1798 13.5398 7.30051 17.29 12.7705 17.29H13.0801V13.7197C15.0901 13.9197 16.6097 15.3901 17.2197 17.29H20.0596C19.2796 14.4503 17.2302 12.8803 15.9502 12.2803C17.2302 11.5403 19.03 9.7398 19.46 7.2998H16.8799C16.3199 9.27979 14.6601 11.08 13.0801 11.25V7.2998H10.5V14.2197C8.90002 13.8197 6.88004 11.8797 6.79004 7.2998H4.0498Z" fill="#0077FF"/></g><defs><clipPath id="vk"><rect width="24" height="24" fill="white"/></clipPath></defs></svg>
+            <span>VK</span>
+          </a>
+          </span>
+          <a href="https://github.com/mamadaevv" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.004.07 1.532 1.03 1.532 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.481C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z" fill="currentColor"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a id="emailSocial" href="#" aria-label="Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#em)"><path d="M12.5743 4.02149C11.4297 3.9381 10.2806 4.10167 9.20513 4.50196C8.12953 4.90229 7.1524 5.52929 6.34087 6.34082C5.52933 7.15236 4.90234 8.12948 4.502 9.20508C4.10171 10.2806 3.93815 11.4297 4.02153 12.5742C4.30958 16.807 8.00636 20 12.2471 20H15.1993C15.6392 20 15.9989 19.6401 15.9991 19.2002C15.9991 18.7601 15.6393 18.3995 15.1993 18.3994H12.2627C9.27835 18.3994 6.54218 16.4635 5.7979 13.5752C4.60572 8.9345 8.92577 4.60579 13.5665 5.80567C16.463 6.5418 18.3995 9.27817 18.3995 12.2627V13.1426C18.3995 13.7747 17.8314 14.3994 17.1993 14.3994C16.5673 14.3992 15.9991 13.7746 15.9991 13.1426V12.1426C15.9991 10.1343 14.5751 8.32601 12.5909 8.0459C11.9595 7.95202 11.3143 8.0102 10.71 8.21582C10.1061 8.42139 9.5601 8.7684 9.11724 9.22754C8.6742 9.68702 8.34662 10.2461 8.16313 10.8574C7.97965 11.4688 7.94476 12.1157 8.06157 12.7432C8.20231 13.4989 8.55831 14.1979 9.08599 14.7568C9.61381 15.3159 10.2916 15.7116 11.0381 15.8955C12.5104 16.2396 13.9109 15.7672 14.8311 14.8311C15.5432 15.8072 16.9673 16.3189 18.2715 15.7988C19.3437 15.3748 20 14.2791 20 13.127V12.2549C20 8.00613 16.807 4.30954 12.5743 4.02149ZM11.9991 9.59863C13.3271 9.59887 14.3995 10.6709 14.3995 11.999C14.3992 13.3269 13.327 14.3992 11.9991 14.3994C10.671 14.3994 9.59892 13.3271 9.59868 11.999C9.59868 10.6708 10.6708 9.59863 11.9991 9.59863Z" fill="#FF0000"/></g><defs><clipPath id="em"><rect width="24" height="24" fill="white"/></clipPath></defs></svg>
+            <span class="lang-ru">Почта</span><span class="lang-en">Email</span>
+          </a>
+          <span class="lang-en">
+            <a href="https://wa.me/qr/E2AWW5ZHE3ANJ1" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="#25D366"/></svg>
+              <span>WhatsApp</span>
+            </a>
+          </span>
         </div>
       </section>
+    </div>
+  </main>
 
-
-      <section id="skills" class="section section--tight" aria-labelledby="skills-title">
-        <div class="section__inner">
-          <h2 id="skills-title" class="section__title">Навыки</h2>
-          <div
-            class="skills-intro skills-intro--chat section__prose"
-            data-skills-intro
-            role="region"
-            aria-labelledby="skills-title"
-          >
-            <div class="skills-msg" data-skills-msg>
-              <div class="skills-msg__body">
-                <p class="skills-msg__author">Николай М:</p>
-                <p class="skills-msg__text">
-                  В моём опыте есть и запуск первых версий продукта с нуля, и развитие уже зрелых решений, где важно не
-                  сломать привычный сценарий, а аккуратно улучшить его.
-                </p>
-                <time class="skills-msg__time" datetime="" data-skills-msg-time></time>
-              </div>
-            </div>
-            <div class="skills-msg" data-skills-msg>
-              <div class="skills-msg__body">
-                <p class="skills-msg__text">
-                  Ниже я собрал примеры задач от бизнеса и то, как я их решал
-                </p>
-                <time class="skills-msg__time" datetime="" data-skills-msg-time></time>
-              </div>
-            </div>
-          </div>
-
-          <div class="skills-categories">
-            <section class="skills-category" aria-labelledby="skills-cat-1-heading">
-              <div class="skills-category__layout">
-              <h3 id="skills-cat-1-heading" class="skills-category__title">
-                <button
-                  class="skills-category__toggle"
-                  type="button"
-                  aria-expanded="false"
-                  aria-controls="skills-cat-1"
-                  data-skills-accordion-toggle
-                >
-                  <span class="skills-category__title-text">Продуктовый подход и логика в интерфейсах</span>
-                  <span class="skills-category__chevron" aria-hidden="true"></span>
-                </button>
-              </h3>
-              <div id="skills-cat-1" class="skills-category__grid skills-category__panel" data-skills-accordion-panel hidden>
-                <article class="skill-task-card">
-                  <p class="skill-task-card__task">
-                    Сделать сложный продукт понятнее, чтобы пользователи доходили до ключевых действий.
-                  </p>
-                  <div class="skill-task-card__solutions">
-                    <p class="skill-task-card__solution">
-                      Анализирую путь пользователя и убираю шаги, которые не помогают ему продвинуться к цели.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Проектирую флоу так, чтобы в каждом шаге было понятно, что происходит и что делать дальше.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Делаю так, чтобы даже сложный функционал выглядел естественно, использовал знакомые паттерны и привычные
-                      элементы интерфейса.
-                    </p>
-                  </div>
-                </article>
-                <article class="skill-task-card">
-                  <p class="skill-task-card__task">Улучшить первые шаги в продукте и подвести человека к первой ценности.</p>
-                  <div class="skill-task-card__solutions">
-                    <p class="skill-task-card__solution">
-                      Убираю всё, что отвлекает от первого результата: лишние шаги, необязательные поля, второстепенные детали.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Заменяю длинные объяснения небольшими подсказками в момент, когда они действительно нужны без
-                      длинных туров и сложных инструкций.
-                    </p>
-                  </div>
-                </article>
-                <article class="skill-task-card">
-                  <p class="skill-task-card__task">Снизить нагрузку на техподдержку за счёт интерфейса.</p>
-                  <div class="skill-task-card__solutions">
-                    <p class="skill-task-card__solution">
-                      Собираю частые обращения и на их основе упрощаю сценарий и интерфейс так, чтобы человек мог решить
-                      вопрос самостоятельно.
-                    </p>
-                  </div>
-                </article>
-                <article class="skill-task-card">
-                  <p class="skill-task-card__task">Связать интерфейс с целями продукта, а не только с набором фич.</p>
-                  <div class="skill-task-card__solutions">
-                    <p class="skill-task-card__solution">
-                      Начинаю с того, какую задачу бизнеса и пользователя мы решаем, и уже под это собираю сценарии и
-                      интерфейс.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Перевожу проблемы в сценариях в понятные гипотезы и помогаю продакту выбрать, что действительно даёт
-                      эффект.
-                    </p>
-                  </div>
-                </article>
-              </div>
-              </div>
-            </section>
-
-            <section class="skills-category" aria-labelledby="skills-cat-2-heading">
-              <div class="skills-category__layout">
-              <h3 id="skills-cat-2-heading" class="skills-category__title">
-                <button
-                  class="skills-category__toggle"
-                  type="button"
-                  aria-expanded="false"
-                  aria-controls="skills-cat-2"
-                  data-skills-accordion-toggle
-                >
-                  <span class="skills-category__title-text">Дизайн‑системы и консистентность</span>
-                  <span class="skills-category__chevron" aria-hidden="true"></span>
-                </button>
-              </h3>
-              <div id="skills-cat-2" class="skills-category__grid skills-category__panel" data-skills-accordion-panel hidden>
-                <article class="skill-task-card">
-                  <p class="skill-task-card__task">
-                    Привести несколько продуктов или модулей к единому виду и логике.
-                  </p>
-                  <div class="skill-task-card__solutions">
-                    <p class="skill-task-card__solution">
-                      Собираю общий UI‑kit и базовые принципы, которые можно использовать во всех продуктах.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Выделяю повторяющиеся паттерны и свожу их к одной системе, вместо десятка похожих решений.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Перевожу разрозненные решения в общую дизайн‑систему, чтобы ей было удобно пользоваться и дизайнерам,
-                      и разработчикам.
-                    </p>
-                  </div>
-                </article>
-                <article class="skill-task-card">
-                  <p class="skill-task-card__task">Сделать интерфейс так, чтобы его можно было спокойно расширять и не городить костыли.</p>
-                  <div class="skill-task-card__solutions">
-                    <p class="skill-task-card__solution">
-                      Формулирую простые дизайн‑принципы и правила использования компонентов.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Настраиваю структуру дизайн‑системы так, чтобы её было реально поддерживать и дополнять новыми паттернами.
-                    </p>
-                  </div>
-                </article>
-                <article class="skill-task-card">
-                  <p class="skill-task-card__task">Навести порядок в интерфейсах, которые долго росли кусками.</p>
-                  <div class="skill-task-card__solutions">
-                    <p class="skill-task-card__solution">
-                      Объединяю похожие решения в общие компоненты и паттерны, убираю дубли и случайные отличия.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Слежу за тем, чтобы интерфейс выглядел аккуратно и современно: читаемая типографика, иерархия, акценты
-                      без визуального шума.
-                    </p>
-                  </div>
-                </article>
-                <article class="skill-task-card">
-                  <p class="skill-task-card__task">Обновить внешний вид продукта, чтобы он не выглядел устаревшим на фоне конкурентов.</p>
-                  <div class="skill-task-card__solutions">
-                    <p class="skill-task-card__solution">
-                      Начинаю с часто используемых экранов и элементов, чтобы эффект был заметен и для пользователей, и для
-                      бизнеса.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Подстраиваю этапы обновления под текущую дорожную карту и работу разработки, чтобы не ломать привычные
-                      сценарии и релизы.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Настраиваю базовый стиль: типографика, цвет, отступы — чтобы интерфейс выглядел аккуратно и современно.
-                    </p>
-                  </div>
-                </article>
-              </div>
-              </div>
-            </section>
-
-            <section class="skills-category" aria-labelledby="skills-cat-3-heading">
-              <div class="skills-category__layout">
-              <h3 id="skills-cat-3-heading" class="skills-category__title">
-                <button
-                  class="skills-category__toggle"
-                  type="button"
-                  aria-expanded="false"
-                  aria-controls="skills-cat-3"
-                  data-skills-accordion-toggle
-                >
-                  <span class="skills-category__title-text">Исследования, метрики и аналитика</span>
-                  <span class="skills-category__chevron" aria-hidden="true"></span>
-                </button>
-              </h3>
-              <div id="skills-cat-3" class="skills-category__grid skills-category__panel" data-skills-accordion-panel hidden>
-                <article class="skill-task-card">
-                  <p class="skill-task-card__task">
-                    Получить реальную картину поведения пользователей, а не полагаться на догадки команды.
-                  </p>
-                  <div class="skill-task-card__solutions">
-                    <p class="skill-task-card__solution">
-                      Общаюсь с пользователями: смотрю, как они решают свои задачи в продукте и что делают на каждом шаге.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Перевожу выводы из исследований в конкретные изменения в интерфейсе и сценариях.
-                    </p>
-                  </div>
-                </article>
-                <article class="skill-task-card">
-                  <p class="skill-task-card__task">Убедиться, что ключевые сценарии работают, прежде чем выкатывать их в прод.</p>
-                  <div class="skill-task-card__solutions">
-                    <p class="skill-task-card__solution">
-                      Готовлю простые сценарии юзабилити‑тестов под реальные задачи пользователей.
-                    </p>
-                  </div>
-                </article>
-                <article class="skill-task-card">
-                  <p class="skill-task-card__task">Понимать, как изменения в интерфейсе влияют на ключевые метрики продукта.</p>
-                  <div class="skill-task-card__solutions">
-                    <p class="skill-task-card__solution">
-                      Помогаю описать ключевые события и воронки, которые отражают реальные шаги пользователя.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Смотрю на метрики вместе с реальными сценариями использования и предлагаю, что в интерфейсе поменять,
-                      чтобы людям было проще и продукт работал лучше.
-                    </p>
-                  </div>
-                </article>
-              </div>
-              </div>
-            </section>
-
-            <section class="skills-category" aria-labelledby="skills-cat-4-heading">
-              <div class="skills-category__layout">
-              <h3 id="skills-cat-4-heading" class="skills-category__title">
-                <button
-                  class="skills-category__toggle"
-                  type="button"
-                  aria-expanded="false"
-                  aria-controls="skills-cat-4"
-                  data-skills-accordion-toggle
-                >
-                  <span class="skills-category__title-text">Развитие команды дизайнеров и наставничество</span>
-                  <span class="skills-category__chevron" aria-hidden="true"></span>
-                </button>
-              </h3>
-              <div id="skills-cat-4" class="skills-category__grid skills-category__panel" data-skills-accordion-panel hidden>
-                <article class="skill-task-card">
-                  <p class="skill-task-card__task">Выстроить понятные процессы внутри дизайн-команды.</p>
-                  <div class="skill-task-card__solutions">
-                    <p class="skill-task-card__solution">
-                      Ввожу регулярные дизайн‑ревью с разбором реализованных задач, где каждый может получить полезную
-                      экологичную обратную связь.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Договариваюсь о шаблоне постановки задачи и прозрачных критериях приёмки, чтобы всем было ясно,
-                      когда задачу считать действительно законченой.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Настраиваю порядок работ, который позволяет выполнять как плановые задачи, так и "горящие".
-                    </p>
-                  </div>
-                </article>
-                <article class="skill-task-card">
-                  <p class="skill-task-card__task">
-                    Сделать так, чтобы дизайн, продукт и разработка работали как одна команда, а не три отдельных лагеря.
-                  </p>
-                  <div class="skill-task-card__solutions">
-                    <p class="skill-task-card__solution">
-                      Беру на себя роль связующего: обсуждаю сценарии с продактом, ограничения — с разработкой и фиксирую
-                      решения в интерфейсе.
-                    </p>
-                  </div>
-                </article>
-                <article class="skill-task-card">
-                  <p class="skill-task-card__task">Нанять и вырастить продуктовых дизайнеров для работы над сложным продуктом.</p>
-                  <div class="skill-task-card__solutions">
-                    <p class="skill-task-card__solution">
-                      Помогаю сформировать необходимые требования к кандидату.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Участвую в отборе: проверяю, как кандидат работает со сценариями, ограничениями и сложными кейсами.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Выстраиваиваю интервью так, чтобы можно было оценить ход мысли и используемые инструменты.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Настраиваю онбординг через реальные задачи и регулярные разборы, чтобы дизайнер быстрее разобрался в
-                      продукте и начал приносить пользу.
-                    </p>
-                    <p class="skill-task-card__solution">
-                      Провожу регулярные созвоны один на один с дизайнерами: разбираем решения, точки роста и следующие шаги.
-                    </p>
-                  </div>
-                </article>
-              </div>
-              </div>
-            </section>
-
-          </div>
-        </div>
-      </section>
-
-      <section id="experience" class="section section--surface" aria-labelledby="experience-title">
-        <div class="section__inner">
-          <h2 id="experience-title" class="section__title">Опыт работы</h2>
-          <ol id="experience-list" class="experience-grid">
-            <li class="experience-grid__item">
-              <a
-                class="exp-card exp-card--link"
-                href="https://primo-rpa.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-exp-order="1"
-                aria-label="Primo RPA — открыть сайт компании"
-              >
-                <div class="exp-card__time-row">
-                  <span class="exp-card__period">Февраль 2023 — Ноябрь 2025</span>
-                  <span class="exp-card__sep" aria-hidden="true">·</span>
-                  <span class="exp-card__duration">2 года 10 месяцев</span>
-                </div>
-                <h3 class="exp-card__company">
-                  Primo RPA
-                  <span class="exp-card__ext" aria-hidden="true"></span>
-                </h3>
-                <p class="exp-card__desc">
-                  Платформа для автоматизации бизнес‑процессов с комплексом продуктов: студией для создания роботов, оркестратором для их управления, Idea Hub для отбора процессов и AI‑серверами для работы с моделями и распознаванием данных.
-                </p>
-              </a>
-            </li>
-            <li class="experience-grid__item">
-              <a
-                class="exp-card exp-card--link"
-                href="https://icons8.com/lunacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-exp-order="2"
-                aria-label="Icons8 (Lunacy) — открыть сайт компании"
-              >
-                <div class="exp-card__time-row">
-                  <span class="exp-card__period">Июль 2022 — Январь 2023</span>
-                  <span class="exp-card__sep" aria-hidden="true">·</span>
-                  <span class="exp-card__duration">7 месяцев</span>
-                </div>
-                <h3 class="exp-card__company">
-                  Icons8 (Lunacy)
-                  <span class="exp-card__ext" aria-hidden="true"></span>
-                </h3>
-                <p class="exp-card__desc">
-                  Векторный редактор для UI/UX и веб‑дизайна с поддержкой Sketch‑файлов, встроенной библиотекой иконок/фото/иллюстраций и набором AI‑инструментов для ускорения рутинных задач.
-                </p>
-              </a>
-            </li>
-            <li class="experience-grid__item">
-              <a
-                class="exp-card exp-card--link"
-                href="https://manu.co/"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-exp-order="3"
-                aria-label="MANU Video Game Maker — открыть сайт компании"
-              >
-                <div class="exp-card__time-row">
-                  <span class="exp-card__period">Январь 2019 — Декабрь 2021</span>
-                  <span class="exp-card__sep" aria-hidden="true">·</span>
-                  <span class="exp-card__duration">3 года</span>
-                </div>
-                <h3 class="exp-card__company">
-                  MANU Video Game Maker
-                  <span class="exp-card__ext" aria-hidden="true"></span>
-                </h3>
-                <p class="exp-card__desc">
-                  No-code/low-code платформа для создания 2D и 3D игр без необходимости писать код.
-                </p>
-              </a>
-            </li>
-            <li class="experience-grid__item" data-exp-extra hidden>
-              <a
-                class="exp-card exp-card--link"
-                href="https://aegees.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-exp-order="4"
-                aria-label="AEGEES — открыть сайт компании"
-              >
-                <div class="exp-card__time-row">
-                  <span class="exp-card__period">Октябрь 2017 — Декабрь 2018</span>
-                  <span class="exp-card__sep" aria-hidden="true">·</span>
-                  <span class="exp-card__duration">1 год 3 месяца</span>
-                </div>
-                <h3 class="exp-card__company">
-                  AEGEES
-                  <span class="exp-card__ext" aria-hidden="true"></span>
-                </h3>
-                <p class="exp-card__desc">
-                  Защищённый мессенджер с end‑to‑end шифрованием и отсутствием хранения сообщений на серверах, сфокусированный на максимальной приватности пользователей.
-                </p>
-              </a>
-            </li>
-            <li class="experience-grid__item" data-exp-extra hidden>
-              <a
-                class="exp-card exp-card--link"
-                href="https://www.orioninnovation.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-exp-order="5"
-                aria-label="Orion Innovation (ex MERA) — открыть сайт компании"
-              >
-                <div class="exp-card__time-row">
-                  <span class="exp-card__period">Июль 2016 — Октябрь 2017</span>
-                  <span class="exp-card__sep" aria-hidden="true">·</span>
-                  <span class="exp-card__duration">1 год 4 месяца</span>
-                </div>
-                <h3 class="exp-card__company">
-                  Orion Innovation (ex MERA)
-                  <span class="exp-card__ext" aria-hidden="true"></span>
-                </h3>
-                <p class="exp-card__desc">
-                  Международная технологическая компания, специализирующаяся на заказной разработке и инженерных решениях для крупных корпоративных клиентов.
-                </p>
-              </a>
-            </li>
-            <li class="experience-grid__item" data-exp-extra hidden>
-              <a
-                class="exp-card exp-card--link"
-                href="https://spaceshipapps.ru/"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-exp-order="6"
-                aria-label="SpaceshipApps — открыть сайт компании"
-              >
-                <div class="exp-card__time-row">
-                  <span class="exp-card__period">Июнь 2015 — Июнь 2016</span>
-                  <span class="exp-card__sep" aria-hidden="true">·</span>
-                  <span class="exp-card__duration">1 год 1 месяц</span>
-                </div>
-                <h3 class="exp-card__company">
-                  SpaceshipApps
-                  <span class="exp-card__ext" aria-hidden="true"></span>
-                </h3>
-                <p class="exp-card__desc">
-                  Студия разработки мобильных и веб‑приложений под ключ для бизнеса и предпринимателей.
-                </p>
-              </a>
-            </li>
-          </ol>
-          <div class="experience__actions">
-            <button
-              type="button"
-              class="btn btn--secondary btn--flat experience__toggle"
-              data-exp-toggle
-              aria-expanded="false"
-              aria-controls="experience-list"
-            >
-              Показать все
-            </button>
-          </div>
-        </div>
-      </section>
-
-<section id="contact" class="section section--surface section--footerish">
-      <div class="section__inner">
-        <h2 class="section__title">Контакты</h2>
-        <ul class="contact-grid">
-          <li><a class="contact-card contact-card--link contact-card--brand-tg" href="https://t.me/mamadaevv" rel="noopener noreferrer"><span class="contact-card__corner" aria-hidden="true"></span><span class="contact-card__icon" aria-hidden="true"><img src="assets/shared/icons/tg.svg" alt="" width="24" height="24" loading="eager" decoding="async" /></span><span class="contact-card__body"><span class="contact-card__name">Telegram</span><span class="contact-card__hint">Отвечу сегодня</span></span></a></li>
-          <li><a class="contact-card contact-card--link contact-card--brand-vk" href="https://vk.com/mamadaevv" rel="noopener noreferrer"><span class="contact-card__corner" aria-hidden="true"></span><span class="contact-card__icon" aria-hidden="true"><img src="assets/shared/icons/vk.svg" alt="" width="24" height="24" loading="eager" decoding="async" /></span><span class="contact-card__body"><span class="contact-card__name">ВКонтакте</span><span class="contact-card__hint">Стабильный коннект</span></span></a></li>
-          <li><a class="contact-card contact-card--link contact-card--brand-ya" href="https://yandex.ru/chat/p/727e71fa-89b5-44a8-90a5-851021631a1c?utm_source=invite" rel="noopener noreferrer"><span class="contact-card__corner" aria-hidden="true"></span><span class="contact-card__icon" aria-hidden="true"><img src="assets/shared/icons/yandex_telemost.svg" alt="" width="24" height="24" loading="eager" decoding="async" /></span><span class="contact-card__body"><span class="contact-card__name">Яндекс</span><span class="contact-card__hint">Да, тут тоже можно</span></span></a></li>
-          <li><button type="button" class="contact-card contact-card--action contact-card--brand-email" data-contact-copy data-email-b64="bmlrQG1hbWFkYWV2di5ydQ==" data-hint-default="Скопировать адрес" aria-label="Скопировать адрес электронной почты в буфер обмена"><span class="contact-card__corner contact-card__corner--copy" aria-hidden="true"></span><span class="contact-card__icon contact-card__icon--accent" aria-hidden="true"></span><span class="contact-card__body"><span class="contact-card__name">Почта</span><span class="contact-card__hint" data-contact-copy-hint>Скопировать адрес</span></span></button></li>
-        </ul>
-      </div>
-    </section>
-
-<section class="section section--surface" aria-hidden="true">
-      <div class="section__inner"></div>
-    </section>
-
-<footer class="footer">
-      <div class="footer__inner">
-        <span class="footer__chunk footer__chunk--date">© 2026<span class="footer__sep" aria-hidden="true"> · </span></span>
-        <span class="footer__chunk footer__chunk--main">Дизайн и разработка сайта — Николай Мамадаев</span>
-        <span class="footer__chunk footer__chunk--meta footer__attr"><span class="footer__sep" aria-hidden="true"> · </span><a href="cases/design-system.html">Design System</a><span class="footer__sep" aria-hidden="true"> · </span><a href="cookie-policy.html">Политика cookie</a><span class="footer__sep" aria-hidden="true"> · </span><a href="old-site/">Старая версия сайта</a></span>
-      </div>
-    </footer>
-
-<aside class="cookie-notice glass-neutral" hidden data-cookie-notice>
-      <p class="cookie-notice__text">
-        Сайт использует cookie для комфортной работы. Подробнее — в
-        <a href="cookie-policy.html" data-cookie-policy-link>политике cookie</a>.
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> ·
+        <span class="lang-ru">Коля Мамадаев</span>
+        <span class="lang-en">Nik Mamadaev</span>
       </p>
-      <button type="button" class="btn btn--secondary btn--flat cookie-notice__accept" data-cookie-accept>
-        <span>Принять</span>
-        <span class="cookie-notice__accept-icon" aria-hidden="true">
-          <img src="assets/shared/icons/сookie.svg" alt="" width="20" height="20" loading="eager" decoding="async" />
-        </span>
-      </button>
-    </aside>
+      <p><a href="/old-site/"><span class="lang-ru">Старая версия сайта</span><span class="lang-en">Previous website version</span></a></p>
+    </div>
+  </footer>
 
-<div id="nav-more-menu-floating" class="nav-more__floating" hidden data-nav-more-menu-floating aria-hidden="true"></div>
-
-
-
-  </body>
+  <script src="script.js"></script>
+</body>
 </html>

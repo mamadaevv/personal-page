@@ -3,8 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="description" content="Демо-страница кейса со всеми разработанными элементами: карточки ссылок и медиа-блоки." />
-    <title>Демо элементов кейса — template</title>
+    <meta
+      name="description"
+      content="Кейс: редизайн веб-панели оркестратора Primo RPA — кураторство дизайна, внедрение Ant Design и Storybook, синхронизация токенов с Figma."
+    />
+    <title>Веб-панель для оркестрации автоматизаций — кейс</title>
     <script>
       (function () {
         var FONT_CSS = {
@@ -75,8 +78,6 @@
     <script type="module" src="../js/main.js"></script>
 
 
-        <link rel="stylesheet" href="../vendor/plyr/plyr.css" />
-
     <style>
       .case-article {
         max-width: 48rem;
@@ -92,10 +93,24 @@
         font-size: 1.05rem;
         font-weight: 600;
         color: var(--text);
+        margin: 1.25rem 0 0.5rem;
       }
       .case-article .section__prose {
         margin-bottom: 0.75rem;
         color: var(--text);
+      }
+      .case-article img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 0.75rem 0 1rem;
+      }
+      .case-article ul {
+        margin: 0.5rem 0 1rem 1.25rem;
+        padding: 0;
+      }
+      .case-article li {
+        margin-bottom: 0.35rem;
       }
       .case-article a:not(.btn) {
         color: var(--accent);
@@ -149,20 +164,20 @@
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">К основному содержимому</a>
-
+    <a class="skip-link" href="#case-main">К содержимому кейса</a>
     <header class="header" data-theme-picker>
       <div class="header__inner">
         <a class="logo" href="../index.html" aria-label="На главную">НМ</a>
         <div class="header__cluster">
-          <nav class="nav" aria-label="Навигация">
-            <a href="../index.html">На главную</a>
+          <nav class="nav" aria-label="Навигация по странице">
+            <a href="#projects">Портфолио</a>
+            <a href="#contact">Контакты</a>
           </nav>
         </div>
       </div>
     </header>
 
-<div class="fab-stack" aria-label="Быстрые действия">
+    <div class="fab-stack" aria-label="Быстрые действия">
       <div class="theme-panel-fab-wrap">
         <button type="button" class="fab fab--secondary glass-neutral" data-theme-panel-btn aria-expanded="false" aria-controls="theme-panel" aria-label="Настройки стиля">
           <span class="theme-panel-fab__icon theme-panel-fab__icon--open-hide" aria-hidden="true"></span>
@@ -219,7 +234,7 @@
           </div>
         </div>
       </div>
-      <a class="fab fab--primary" href="../index.html#contact" aria-label="Связаться">
+      <a class="fab fab--primary" href="#contact" aria-label="Связаться">
         <span class="fab-primary__ico" aria-hidden="true"></span>
       </a>
     </div>
@@ -246,190 +261,152 @@
 </div>
 
 
-<main id="main" class="section section--tight">
+    <main id="case-main" class="section section--tight">
       <div class="section__inner case-article">
-        <p class="hero__eyebrow">Демо · template</p>
-        <h1 class="case-page__h1">Пример кейса: демо элементов</h1>
-        <p class="case-page__sub">Рыба-текст и блоки для быстрой сборки лонгрида</p>
-        <p class="section__prose case-page__code">Медиа для демо лежат в <code>public/assets/</code> (сборка страниц их не копирует). См. <code>public/assets/README.md</code>.</p>
-
-        <h2>Контекст</h2>
-        <p class="section__prose">
-          Этот раздел показывает пример рыбы для вступления. Здесь можно коротко описать продукт, аудиторию и ограничения проекта.
-          Текст нейтральный: цель — быстро набросать структуру и проверить визуальный ритм страницы.
+        <p class="hero__eyebrow">Primo RPA · UX/UI · Web App</p>
+        <h1 class="case-page__h1">Веб-панель для оркестрации автоматизаций</h1>
+        <p class="case-page__sub">
+          Оркестратор Primo RPA: запуск роботов, проекты и контроль процессов в веб-кабинете для админов и разработчиков автоматизаций.
         </p>
 
-        <h2>Задача</h2>
-        <p class="section__prose">
-          Нужно собрать демонстрационный лонгрид с основными UI-элементами: карточками ссылок, медиа-блоками и примерами оформления контента.
-          Дополнительно важно проверить, как блоки ведут себя на узких и широких экранах.
-        </p>
-
-        <h2>Решение</h2>
-        <p class="section__prose">Ниже собраны готовые примеры, которые можно копировать в реальные кейсы.</p>
-
-        <h3>Карточки ссылок</h3>
-        <div class="case-links-grid">
-          <a class="case-link-card" href="https://www.examples.com/" target="_blank" rel="noopener noreferrer">
-            <span class="case-link-card__media" aria-hidden="true">
-              <img src="../assets/template-elements-demo/wallpaper-1.jpg" alt="" loading="lazy" decoding="async" />
-            </span>
-            <span class="case-link-card__body">
-              <span class="case-link-card__title">Источник с превью</span>
-              <span class="case-link-card__meta">Короткая подпись: что пользователь увидит по ссылке</span>
-              <span class="case-link-card__url">www.examples.com</span>
-            </span>
-          </a>
-          <a class="case-link-card case-link-card--favicon" href="https://www.examples.com/docs" target="_blank" rel="noopener noreferrer">
-            <span class="case-link-card__media" aria-hidden="true">
-              <img src="https://www.google.com/s2/favicons?domain=www.examples.com&sz=128" alt="" decoding="async" />
-            </span>
-            <span class="case-link-card__body">
-              <span class="case-link-card__title">Источник с favicon</span>
-              <span class="case-link-card__meta">Вариант для более легких ссылок без скриншота</span>
-              <span class="case-link-card__url">www.examples.com/docs</span>
-            </span>
-          </a>
+        <div class="case-block" id="obzor">
+          <h2>Контекст</h2>
+          <p class="section__prose">
+            В стеке Primo RPA оркестратор отвечает за расписание, очередь и статусы RPA-роботов на инфраструктуре клиента. С ним работают не только из студии разработки, но и из браузера: смотрят проекты, перезапускают задания, разбирают сбои.
+          </p>
+          <p class="section__prose">
+            К тому моменту продукт уже был в эксплуатации, но интерфейс заметно устарел: пользователи сталкивались с неудобствами в навигации, визуальным шумом в таблицах и неочевидными сценариями в некоторых разделах. Задача стояла освежить вид интерфейса, сделать его современным и исправить накопившиеся UX-проблемы.
+          </p>
         </div>
 
-        <h3>Картинка: 50% от оригинала (без превью)</h3>
-        <figure class="case-media case-media--natural">
-          <img src="../assets/template-elements-demo/hello.gif" alt="Демо GIF в натуральном размере" loading="lazy" decoding="async" />
-          <figcaption>Изображение в уменьшенном натуральном размере, по центру.</figcaption>
-        </figure>
+        <div class="case-block" id="rol">
+          <h2>Роль и подход</h2>
+          <p class="section__prose">
+            Моя роль в этом проекте была скорее кураторской — я не делал дизайн самостоятельно, а выстраивал процесс так, чтобы команда дизайна и разработки работала слаженно.
+          </p>
+          <aside class="case-callout" data-callout>
+            <span class="case-callout__emoji case-callout__emoji--pulse" aria-hidden="true">💡</span>
+            <div class="case-callout__content">
+              <p>Я изучил продукт «с нуля»: разобрался с интерфейсом оркестратора, нашёл болевые точки пользователей и сформулировал задачи для обновления.</p>
+            </div>
+          </aside>
+          <p class="section__prose">
+            Параллельно я искал дизайнера, который взял бы на себя основную визуальную работу. Отбор прошла Елизавета — среди более чем 150 заявок она лучше всего подходила под предстоящий фронт работ.
+          </p>
+          <p class="section__prose">
+            В течение трёх месяцев я погружал новую сотрудницу в детали проекта: ставил задачи, давал обратную связь по создаваемым макетам, делился контекстом по пользовательским сценариям. Вместе с командой разработки мы планировали порядок обновления дизайна сервиса — меняли экраны по приоритету, вкладывая изменения в текущие релизы, без «остановить всё и перерисовать».
+          </p>
+        </div>
 
-        <h3>Картинка: по ширине контента (с превью)</h3>
-        <figure class="case-media case-media--content">
-          <img src="../assets/template-elements-demo/wallpaper-1.jpg" alt="Демо изображения по ширине контента" loading="lazy" decoding="async" data-image-viewer />
-          <figcaption>Изображение по ширине контента. Клик открывает viewer.</figcaption>
-        </figure>
+        <div class="case-block" id="tekhnicheskiy-stek">
+          <h2>Технический стек и инструменты</h2>
+          <p class="section__prose">
+            В качестве фреймворка для интерфейса был выбран <a href="https://ant.design/" target="_blank" rel="noopener noreferrer">Ant Design</a> последней версии. Он уже использовался в проекте, и его свежий релиз предлагал <a href="https://ant.design/theme-editor" target="_blank" rel="noopener noreferrer">Theme Editor</a> — возможность настраивать внешний вид компонентов через дизайн-токены без переопределения стилей вручную. Это давало и дизайнерам, и разработчикам единый язык описания интерфейса.
+          </p>
+          <p class="section__prose">
+            Единым источником правды и мостом между дизайном и разработкой стал <a href="https://storybook.js.org/" target="_blank" rel="noopener noreferrer">Storybook</a>. В нём компоненты были не просто задокументированы, а реально работали в изолированной среде — это позволяло дизайнерам видеть реализацию элементов вживую, а разработчикам — быстрее интегрировать компоненты в панель.
+          </p>
+        </div>
 
-        <h3>Картинка: чуть шире контента (с превью)</h3>
-        <figure class="case-media case-media--wide">
-          <img src="../assets/template-elements-demo/wallpaper-1.jpg" alt="Демо изображения шире контента" loading="lazy" decoding="async" data-image-viewer />
-          <figcaption>Изображение немного выходит за пределы контентной колонки.</figcaption>
-        </figure>
+        <div class="case-block" id="dizayn-sistema">
+          <h2>Дизайн-система и синхронизация</h2>
+          <p class="section__prose">
+            Для удобства работы мы синхронизировали токены из Ant Design с токенами в Figma — цвета, отступы, типографика и радиусы скругления были приведены к единым значениям. Работало это так: если в Figma токены обновлялись, их можно было выгрузить в JSON и без проблем сразу загрузить в код — вместо того, чтобы разработчик вручную искал изменения и правил каждый токен индивидуально. Такой подход также позволил смотреть на дизайн более системно.
+          </p>
+          <aside class="case-callout" data-callout>
+            <span class="case-callout__emoji case-callout__emoji--pulse" aria-hidden="true">📌</span>
+            <div class="case-callout__content">
+              <p>Основная задача, которую решал подход такого тесного сотрудничества дизайна и разработки, — максимально точно перенести задуманное в прод и не растерять по пути мелочей.</p>
+            </div>
+          </aside>
+          <p class="section__prose">
+            Компоненты в Figma создавались с нуля — по референсам Ant Design, но без использования готовых библиотек. Отказ от готовых решений был осознанным: нам нужна была полная настройка под наш стиль работы и возможность использовать новые функции Figma, которые не поддерживались в библиотеках из сообщества Figma.
+          </p>
+          <p class="section__prose">
+            Для Storybook мы отобрали и настроили плагины, которые были уместны для наших задач — контроль доступности, просмотр состояний компонентов, переключение тем и локалей. Это сделало Storybook не просто витриной компонентов, а полноценным инструментом дизайн-ревью.
+          </p>
+        </div>
 
-        <h3>Длинный скрин: свёрнутая высота и кнопка внутри превью</h3>
-        <p class="section__prose">
-          Блок <code>data-case-tall-media</code>: ширина задаётся атрибутом <code>data-case-tall-width="wide"</code> (как «широкая» картинка) или <code>content</code> (по колонке). В свёрнутом виде видна верхняя часть кадра, внизу превью — плотный «туман». Кнопка «Развернуть» / «Свернуть» с иконкой-шевроном поверх нижней части кадра, внутри рамки; после раскрытия туман скрывается, после сворачивания страница прокручивается к превью. Высоту превью — на <code>.case-media-tall__clip</code> через <code>--case-tall-max</code> (по умолчанию <code>min(70vh, 32rem)</code>).
-        </p>
-        <figure class="case-media" data-case-tall-media data-case-tall-width="wide">
-          <div class="case-media-tall" data-case-tall-root>
-            <div class="case-media-tall__clip" id="template-demo-tall-clip" data-case-tall-clip>
-              <img
-                src="../assets/template-elements-demo/img-long.webp"
-                alt="Демо: длинный вертикальный скрин интерфейса"
-                width="1200"
-                loading="lazy"
-                decoding="async"
-                data-image-viewer
-              />
-              <div class="case-media-tall__fog" aria-hidden="true"></div>
-            </div>
-            <div class="case-media-tall__actions">
-              <button
-                type="button"
-                class="case-media-tall__btn btn btn--ghost btn--flat"
-                data-case-tall-toggle
-                aria-expanded="false"
-                aria-controls="template-demo-tall-clip"
-              >
-                <span class="case-media-tall__btn-chev" aria-hidden="true"></span>
-                <span data-case-tall-label-more>Развернуть</span>
-                <span data-case-tall-label-less hidden>Свернуть</span>
-              </button>
-            </div>
-          </div>
-          <figcaption>Длинное изображение <code>img-long.webp</code> (исходник PNG рядом в <code>public/assets/template-elements-demo/</code>).</figcaption>
-        </figure>
+        <div class="case-block" id="rabochaya-sreda">
+          <h2>Рабочая среда дизайнера</h2>
+          <p class="section__prose">
+            Мы настроили среду так, чтобы дизайнер мог видеть реализацию компонентов вживую у себя на компьютере, используя локальный Storybook и Git. Это позволяло точнее контролировать, как задуманный дизайн воплощается в коде, и оперативно замечать расхождения на ранних этапах.
+          </p>
+          <p class="section__prose">
+            Обсуждался также шаг ускорить поддержку Storybook тем, чтобы дизайнер сам мог описывать JSX для реализованного компонента — это сокращало путь от макета до документированного компонента в сторибуке.
+          </p>
+          <p class="section__prose">
+            Мы отладили рабочий процесс по передаче иконок в библиотеку. Особенность заключалась в том, чтобы иконки можно было отобразить в Storybook с фильтрацией и сортировкой. При этом дизайнер мог обновлять иконки без привлечения разработчика — просто пушил новые файлы в репозиторий.
+          </p>
+          <p class="section__prose">
+            Увидеть обновлённую иконку сразу в браузере позволяло лучше её оптимизировать и убрать косяки отображения при использовании булевых операций.
+          </p>
+          <p class="section__prose">
+            Для Figma также был разработан подход и правила, которые не только ограничивали дизайнера, но и позволяли гарантированно делать консистентные и рабочие иконки.
+          </p>
+        </div>
 
-        <h3>Галерея: сетка по ширине контента</h3>
-        <p class="section__prose">
-          Колонок на широком экране задаётся на <code>figure</code>: атрибут <code>style="--case-gallery-cols: 3"</code>. Ниже порогов сетка схлопывается до двух и одной колонки. Клик по миниатюре открывает общий viewer кейса.
-        </p>
-        <figure class="case-media case-media-gallery" style="--case-gallery-cols: 3">
-          <div class="case-media-gallery__grid">
-            <div class="case-media-gallery__item">
-              <img src="../assets/template-elements-demo/small-image-1.webp" alt="Демо миниатюра 1" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="../assets/template-elements-demo/small-image-2.webp" alt="Демо миниатюра 2" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="../assets/template-elements-demo/small-image-3.webp" alt="Демо миниатюра 3" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="../assets/template-elements-demo/small-image-4.webp" alt="Демо миниатюра 4" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="../assets/template-elements-demo/small-image-5.webp" alt="Демо миниатюра 5" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="../assets/template-elements-demo/small-image-6.webp" alt="Демо миниатюра 6" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="../assets/template-elements-demo/small-image-7.webp" alt="Демо миниатюра 7" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-          </div>
-          <figcaption>Сетка в колонке статьи; на этом примере три колонки на десктопе.</figcaption>
-        </figure>
+        <div class="case-block" id="ux-uluchsheniya">
+          <h2>UX-улучшения</h2>
+          <p class="section__prose">
+            За время обновления интерфейса Елизавета предложила ещё и ряд улучшений пользовательского опыта. Часть из них была успешно внедрена — например, более понятная группировка элементов в сложных формах и переработанные состояния загрузки. Но в приоритете было не ломать старый UX, к которому привыкли пользователи, поэтому многие идеи сохранились в бэклог для следующей итерации.
+          </p>
+        </div>
 
-        <h3>Галерея: сетка на ширину страницы с боковыми отступами</h3>
-        <p class="section__prose">
-          Класс <code>case-media-gallery--wide</code> — та же логика выхода за колонку, что у одиночного <code>case-media--wide</code>. Здесь две колонки на широком экране (<code>--case-gallery-cols: 2</code>).
-        </p>
-        <figure class="case-media case-media-gallery case-media-gallery--wide" style="--case-gallery-cols: 2">
-          <div class="case-media-gallery__grid">
-            <div class="case-media-gallery__item">
-              <img src="../assets/template-elements-demo/small-image-1.webp" alt="Wide-сетка, кадр 1" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="../assets/template-elements-demo/small-image-2.webp" alt="Wide-сетка, кадр 2" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="../assets/template-elements-demo/small-image-3.webp" alt="Wide-сетка, кадр 3" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="../assets/template-elements-demo/small-image-4.webp" alt="Wide-сетка, кадр 4" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="../assets/template-elements-demo/small-image-5.webp" alt="Wide-сетка, кадр 5" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="../assets/template-elements-demo/small-image-6.webp" alt="Wide-сетка, кадр 6" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="../assets/template-elements-demo/small-image-7.webp" alt="Wide-сетка, кадр 7" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-          </div>
-          <figcaption>Ширина как у wide-картинки; на узком экране wide-обёртка схлопывается в 100% ширины колонки (см. медиазапросы).</figcaption>
-        </figure>
+        <div class="case-block" id="proekty">
+          <h2>Список проектов</h2>
+          <p class="section__prose">
+            Таблица проектов — один из самых частых экранов. На старой версии много колонок, плотная сетка и мелкий текст: статус и имя проекта читаются с трудом, особенно на ноутбуке.
+          </p>
+          <p class="section__prose">В новой версии:</p>
+          <ul>
+            <li>колонки свели к тому, что нужно для ежедневной работы;</li>
+            <li>статусы и действия вынесли в предсказуемые зоны строки;</li>
+            <li>отступы и типографику подтянули под остальную панель на Ant Design.</li>
+          </ul>
 
-        <h3>Callout: важный абзац с эмоджи</h3>
-        <aside class="case-callout" data-callout>
-          <span class="case-callout__emoji case-callout__emoji--pulse" aria-hidden="true">📌</span>
-          <div class="case-callout__content">
-            <p>Это пример акцентного callout-блока. Эмоджи вынесен влево и пульсирует, чтобы визуально усилить важную мысль.</p>
-          </div>
-        </aside>
+          <h3>Было</h3>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/orc-primo-rpa/projects--table-old.webp"
+              alt="Список проектов в оркестраторе — предыдущая версия таблицы"
+              width="1919"
+              height="867"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+          </figure>
 
-        <h3>Видео: карточка с тенью и фиксированными малыми углами</h3>
-        <figure class="case-media" style="margin: 0.85rem 0 1.2rem">
-          <div class="case-video-shell">
-            <video controls preload="metadata" playsinline poster="../assets/template-elements-demo/video-1.webp" data-case-video-player style="display: block; width: 100%; height: auto">
-              <source src="../assets/template-elements-demo/video-1.webm" type="video/webm" />
-              <source src="../assets/template-elements-demo/video-1.mp4" type="video/mp4" />
-              Ваш браузер не поддерживает видео.
-            </video>
-          </div>
-          <figcaption>Пример видео-карточки в стиле кейса.</figcaption>
-        </figure>
+          <h3>Стало</h3>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/orc-primo-rpa/projects--table-new.webp"
+              alt="Список проектов в оркестраторе — обновлённая таблица"
+              width="1366"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+          </figure>
+        </div>
 
-        <h2>Результат</h2>
-        <p class="section__prose">
-          Шаблон готов для копирования в новый кейс: остаётся заменить рыбу на фактический текст, подставить реальные ссылки и медиа проекта.
-        </p>
+        <div class="case-block" id="itog">
+          <h2>Результаты и рефлексия</h2>
+          <p class="section__prose">
+            Экран проектов стал проще сканировать: меньше визуального шума, быстрее находить нужный проект и его состояние. После раскатывания нового дизайна среди нескольких клиентов мы получили положительные отзывы и множество идей для дальнейших улучшений.
+          </p>
+          <p class="section__prose">
+            Я оставил проект, когда Елизавета уже уверенно чувствовала себя в нём и могла самостоятельно вести дизайнерские задачи. Периодически я отвечал на точечные вопросы, но в целом передача прошла гладко.
+          </p>
+          <p class="section__prose">
+            Спустя год с небольшим процессы в команде заметно изменились. По словам ребят, в создании и передаче дизайна теперь активное участие принимают инструменты с нейросетями — такие как Claude Design. То, что мы начинали выстраивать вручную через токены, Storybook и синхронизацию сред, сейчас в какой-то мере автоматизируется.
+          </p>
+          <p class="section__prose">
+            Считаю, что проделанная работа была выполнена достаточно оперативно и качественно — в условиях постоянных изменений на рынке и внутри компании нам удалось не просто обновить интерфейс, но и выстроить устойчивый процесс, который продолжил работать уже без моего участия.
+          </p>
+        </div>
       </div>
     </main>
 
@@ -584,32 +561,7 @@
             <div id="projects-viewport" class="projects-carousel__viewport" data-projects-viewport>
               <div class="projects-carousel__track">
                 <div class="projects-carousel__spacer" aria-hidden="true"></div>
-                <article class="projects-carousel__item">
-                  <a class="portfolio-card" href="orc-automation-panel.html">
-                    <div class="portfolio-card__body">
-                      <h3 class="portfolio-card__title">Веб-панель для оркестрации автоматизаций</h3>
-                      <p class="portfolio-card__summary">
-                        Веб-кабинет оркестратора Primo RPA: проекты, запуск и контроль RPA-роботов. Редизайн ключевых экранов под
-                        продакшен без остановки релизов.
-                      </p>
-                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
-                        <li class="portfolio-card__tag">UX/UI</li>
-                        <li class="portfolio-card__tag">Web App</li>
-                      </ul>
-                    </div>
-                    <div class="portfolio-card__cover" aria-hidden="true">
-                      <img
-                        class="portfolio-card__image"
-                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                        data-defer-src="../assets/orc-primo-rpa/cover.webp"
-                        alt=""
-                        width="400"
-                        height="225"
-                        decoding="async"
-                      />
-                    </div>
-                  </a>
-                </article>
+                
                 <article class="projects-carousel__item">
                   <a class="portfolio-card" href="ai-platform-primo-rpa.html">
                     <div class="portfolio-card__body">
@@ -811,7 +763,7 @@
         </div>
       </section>
 
-<section id="contact" class="section section--surface section--footerish">
+    <section id="contact" class="section section--surface section--footerish">
       <div class="section__inner">
         <h2 class="section__title">Контакты</h2>
         <ul class="contact-grid">
@@ -823,19 +775,19 @@
       </div>
     </section>
 
-<section class="section section--surface" aria-hidden="true">
+    <section class="section section--surface" aria-hidden="true">
       <div class="section__inner"></div>
     </section>
 
-<footer class="footer">
+    <footer class="footer">
       <div class="footer__inner">
         <span class="footer__chunk footer__chunk--date">© 2026<span class="footer__sep" aria-hidden="true"> · </span></span>
         <span class="footer__chunk footer__chunk--main">Дизайн и разработка сайта — Николай Мамадаев</span>
-        <span class="footer__chunk footer__chunk--meta footer__attr"><span class="footer__sep" aria-hidden="true"> · </span><a href="../cases/design-system.html">Design System</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../cookie-policy.html">Политика cookie</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../old-site/">Старая версия сайта</a></span>
+        <span class="footer__chunk footer__chunk--meta footer__attr"><span class="footer__sep" aria-hidden="true"> · </span><a href="../cases/design-system.html">Design System</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../cookie-policy.html">Политика cookie</a></span>
       </div>
     </footer>
 
-<aside class="cookie-notice glass-neutral" hidden data-cookie-notice>
+    <aside class="cookie-notice glass-neutral" hidden data-cookie-notice>
       <p class="cookie-notice__text">
         Сайт использует cookie для комфортной работы. Подробнее — в
         <a href="../cookie-policy.html" data-cookie-policy-link>политике cookie</a>.
@@ -848,11 +800,7 @@
       </button>
     </aside>
 
-<div id="nav-more-menu-floating" class="nav-more__floating" hidden data-nav-more-menu-floating aria-hidden="true"></div>
-
+    <div id="nav-more-menu-floating" class="nav-more__floating" hidden data-nav-more-menu-floating aria-hidden="true"></div>
 
   </body>
 </html>
-
-
-

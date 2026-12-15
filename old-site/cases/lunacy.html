@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
-      content="Кейс: редизайн веб-панели оркестратора Primo RPA — кураторство дизайна, внедрение Ant Design и Storybook, синхронизация токенов с Figma."
+      content="Кейс: работа над интерфейсом Lunacy в Icons8 — сценарии, итерации UI и скриншоты процесса."
     />
-    <title>Веб-панель для оркестрации автоматизаций — кейс</title>
+    <title>Lunacy — кейс</title>
     <script>
       (function () {
         var FONT_CSS = {
@@ -93,19 +93,20 @@
         font-size: 1.05rem;
         font-weight: 600;
         color: var(--text);
-        margin: 1.25rem 0 0.5rem;
       }
       .case-article .section__prose {
         margin-bottom: 0.75rem;
         color: var(--text);
       }
-      .case-article img {
+      .case-article img,
+      .case-article video {
         display: block;
         max-width: 100%;
         height: auto;
         margin: 0.75rem 0 1rem;
       }
-      .case-article ul {
+      .case-article ul,
+      .case-article ol {
         margin: 0.5rem 0 1rem 1.25rem;
         padding: 0;
       }
@@ -114,6 +115,9 @@
       }
       .case-article a:not(.btn) {
         color: var(--accent);
+      }
+      .case-media-gallery__item img {
+        margin: 0;
       }
     </style>
     <script>
@@ -177,7 +181,7 @@
       </div>
     </header>
 
-    <div class="fab-stack" aria-label="Быстрые действия">
+<div class="fab-stack" aria-label="Быстрые действия">
       <div class="theme-panel-fab-wrap">
         <button type="button" class="fab fab--secondary glass-neutral" data-theme-panel-btn aria-expanded="false" aria-controls="theme-panel" aria-label="Настройки стиля">
           <span class="theme-panel-fab__icon theme-panel-fab__icon--open-hide" aria-hidden="true"></span>
@@ -261,152 +265,267 @@
 </div>
 
 
-    <main id="case-main" class="section section--tight">
-      <div class="section__inner case-article">
-        <p class="hero__eyebrow">Primo RPA · UX/UI · Web App</p>
-        <h1 class="case-page__h1">Веб-панель для оркестрации автоматизаций</h1>
-        <p class="case-page__sub">
-          Оркестратор Primo RPA: запуск роботов, проекты и контроль процессов в веб-кабинете для админов и разработчиков автоматизаций.
+<main id="case-main" class="section section--tight">
+      <div class="section__inner case-article" data-case-sequential-images>
+        <p class="hero__eyebrow">Icons8 · desktop</p>
+        <h1 class="case-page__h1">Графический редактор Lunacy</h1>
+        <p class="section__prose">
+          Работа над интерфейсом Lunacy в команде Icons8: user flow, прототипы сложных сценариев, доработка функциональности и
+          визуальной логики. Ниже — фрагменты экранов из процесса (порядок кадров ориентирован на имена файлов).
+        </p>
+        <p class="section__prose">
+          Продукт: <a href="https://icons8.com/lunacy" target="_blank" rel="noopener noreferrer">icons8.com/lunacy</a>
         </p>
 
-        <div class="case-block" id="obzor">
-          <h2>Контекст</h2>
-          <p class="section__prose">
-            В стеке Primo RPA оркестратор отвечает за расписание, очередь и статусы RPA-роботов на инфраструктуре клиента. С ним работают не только из студии разработки, но и из браузера: смотрят проекты, перезапускают задания, разбирают сбои.
-          </p>
-          <p class="section__prose">
-            К тому моменту продукт уже был в эксплуатации, но интерфейс заметно устарел: пользователи сталкивались с неудобствами в навигации, визуальным шумом в таблицах и неочевидными сценариями в некоторых разделах. Задача стояла освежить вид интерфейса, сделать его современным и исправить накопившиеся UX-проблемы.
-          </p>
-        </div>
+        <h2 id="obzor">Обзор</h2>
+        <p class="section__prose">Общий вид приложения — отправная точка для остальных материалов на странице.</p>
+        <figure class="case-media case-media--wide">
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Обзор приложения Lunacy"
+            data-src="../assets/lunacy/Lunacy_app_overview.webp"
+            loading="lazy"
+            decoding="async"
+            data-image-viewer
+          />
+          <figcaption>Обзор окна Lunacy.</figcaption>
+        </figure>
+        <p class="section__prose">Дальше — отдельные сценарии и итерации интерфейса в том порядке, в каком удобнее читать по смыслу и по именам файлов.</p>
 
-        <div class="case-block" id="rol">
-          <h2>Роль и подход</h2>
-          <p class="section__prose">
-            Моя роль в этом проекте была скорее кураторской — я не делал дизайн самостоятельно, а выстраивал процесс так, чтобы команда дизайна и разработки работала слаженно.
-          </p>
-          <aside class="case-callout" data-callout>
-            <span class="case-callout__emoji case-callout__emoji--pulse" aria-hidden="true">💡</span>
-            <div class="case-callout__content">
-              <p>Я изучил продукт «с нуля»: разобрался с интерфейсом оркестратора, нашёл болевые точки пользователей и сформулировал задачи для обновления.</p>
+        <h2 id="blob-holst">Blob: настройки на холсте</h2>
+        <p class="section__prose">Работа с blob в контексте холста — отдельный сценарий до разборов панели по версиям.</p>
+        <figure class="case-media case-media--wide">
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Настройки blob на холсте"
+            data-src="../assets/lunacy/blob_settings_on_canvas.webp"
+            loading="lazy"
+            decoding="async"
+            data-image-viewer
+          />
+          <figcaption><code>blob_settings_on_canvas</code></figcaption>
+        </figure>
+        <p class="section__prose">Панель настроек для тех же задач развивалась серией макетов v1–v9 — они собраны в сетку ниже.</p>
+
+        <h2 id="compare">Компоненты и сравнение</h2>
+        <p class="section__prose">Сравнение компонентов и индикатор обновлений в панели.</p>
+        <figure class="case-media case-media--wide">
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Модальное окно сравнения компонентов"
+            data-src="../assets/lunacy/compare_components_modal_window.webp"
+            loading="lazy"
+            decoding="async"
+            data-image-viewer
+          />
+          <figcaption><code>compare_components_modal_window</code></figcaption>
+        </figure>
+        <figure class="case-media case-media--wide">
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Индикатор обновления компонентов в панели"
+            data-src="../assets/lunacy/components_update_indicator_location_panel.webp"
+            loading="lazy"
+            decoding="async"
+            data-image-viewer
+          />
+          <figcaption><code>components_update_indicator_location_panel</code></figcaption>
+        </figure>
+        <p class="section__prose">Два связанных экрана: поиск расхождений и отображение статуса обновлений рядом с навигацией по панели.</p>
+
+        <h2 id="prototype">Прототип в панели</h2>
+        <p class="section__prose">Создание прототипа на холсте и состояния панели для режима прототипа.</p>
+        <figure class="case-media case-media--wide">
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Модальное окно: создать прототип на холсте"
+            data-src="../assets/lunacy/modal_window_for_prototype_create_on_canvas.webp"
+            loading="lazy"
+            decoding="async"
+            data-image-viewer
+          />
+          <figcaption><code>modal_window_for_prototype_create_on_canvas</code></figcaption>
+        </figure>
+        <figure class="case-media case-media--wide">
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Модальное окно: состояния панели прототипа"
+            data-src="../assets/lunacy/modal_window_for_prototype_panel_states.webp"
+            loading="lazy"
+            decoding="async"
+            data-image-viewer
+          />
+          <figcaption><code>modal_window_for_prototype_panel_states</code></figcaption>
+        </figure>
+        <p class="section__prose">Оба кадра — про увязку прототипа с холстом и с набором состояний панели.</p>
+
+        <h2 id="shadow-pro">Shadow Pro: настройки</h2>
+        <p class="section__prose">Блок Shadow Pro: панель, идеи, модалки с авто-включением и выключением.</p>
+        <figure class="case-media case-media--wide">
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Shadow Pro: панель настроек"
+            data-src="../assets/lunacy/shadow_pro_settings_panel.webp"
+            loading="lazy"
+            decoding="async"
+            data-image-viewer
+          />
+          <figcaption><code>shadow_pro_settings_panel</code></figcaption>
+        </figure>
+        <figure class="case-media case-media--wide">
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Shadow Pro: идеи"
+            data-src="../assets/lunacy/shadow_pro_settings_ideas.webp"
+            loading="lazy"
+            decoding="async"
+            data-image-viewer
+          />
+          <figcaption><code>shadow_pro_settings_ideas</code></figcaption>
+        </figure>
+        <figure class="case-media case-media--wide">
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Shadow Pro: модалка, авто включено"
+            data-src="../assets/lunacy/shadow_pro_settings_modal_auto_on.webp"
+            loading="lazy"
+            decoding="async"
+            data-image-viewer
+          />
+          <figcaption><code>shadow_pro_settings_modal_auto_on</code></figcaption>
+        </figure>
+        <figure class="case-media case-media--wide">
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Shadow Pro: модалка, авто выключено"
+            data-src="../assets/lunacy/shadow_pro_settings_modal_auto-off.webp"
+            loading="lazy"
+            decoding="async"
+            data-image-viewer
+          />
+          <figcaption><code>shadow_pro_settings_modal_auto-off</code></figcaption>
+        </figure>
+        <p class="section__prose">Четыре кадра подряд показывают развитие одного подпроекта: от панели и набросков к уточнению поведения в модалках.</p>
+
+        <h2 id="blob-panel-versions">Панель настроек blob: версии v1–v9</h2>
+        <p class="section__prose">
+          Итерации панели по именам файлов <code>blob_settings_panel_v1</code> … <code>v9</code>. Сетка на ширине текста, три колонки на
+          широком экране; при сужении окна число колонок уменьшается автоматически.
+        </p>
+        <figure class="case-media case-media-gallery" style="--case-gallery-cols: 3">
+          <div class="case-media-gallery__grid">
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v1" data-src="../assets/lunacy/blob_settings_panel_v1.webp" loading="lazy" decoding="async" data-image-viewer />
             </div>
-          </aside>
-          <p class="section__prose">
-            Параллельно я искал дизайнера, который взял бы на себя основную визуальную работу. Отбор прошла Елизавета — среди более чем 150 заявок она лучше всего подходила под предстоящий фронт работ.
-          </p>
-          <p class="section__prose">
-            В течение трёх месяцев я погружал новую сотрудницу в детали проекта: ставил задачи, давал обратную связь по создаваемым макетам, делился контекстом по пользовательским сценариям. Вместе с командой разработки мы планировали порядок обновления дизайна сервиса — меняли экраны по приоритету, вкладывая изменения в текущие релизы, без «остановить всё и перерисовать».
-          </p>
-        </div>
-
-        <div class="case-block" id="tekhnicheskiy-stek">
-          <h2>Технический стек и инструменты</h2>
-          <p class="section__prose">
-            В качестве фреймворка для интерфейса был выбран <a href="https://ant.design/" target="_blank" rel="noopener noreferrer">Ant Design</a> последней версии. Он уже использовался в проекте, и его свежий релиз предлагал <a href="https://ant.design/theme-editor" target="_blank" rel="noopener noreferrer">Theme Editor</a> — возможность настраивать внешний вид компонентов через дизайн-токены без переопределения стилей вручную. Это давало и дизайнерам, и разработчикам единый язык описания интерфейса.
-          </p>
-          <p class="section__prose">
-            Единым источником правды и мостом между дизайном и разработкой стал <a href="https://storybook.js.org/" target="_blank" rel="noopener noreferrer">Storybook</a>. В нём компоненты были не просто задокументированы, а реально работали в изолированной среде — это позволяло дизайнерам видеть реализацию элементов вживую, а разработчикам — быстрее интегрировать компоненты в панель.
-          </p>
-        </div>
-
-        <div class="case-block" id="dizayn-sistema">
-          <h2>Дизайн-система и синхронизация</h2>
-          <p class="section__prose">
-            Для удобства работы мы синхронизировали токены из Ant Design с токенами в Figma — цвета, отступы, типографика и радиусы скругления были приведены к единым значениям. Работало это так: если в Figma токены обновлялись, их можно было выгрузить в JSON и без проблем сразу загрузить в код — вместо того, чтобы разработчик вручную искал изменения и правил каждый токен индивидуально. Такой подход также позволил смотреть на дизайн более системно.
-          </p>
-          <aside class="case-callout" data-callout>
-            <span class="case-callout__emoji case-callout__emoji--pulse" aria-hidden="true">📌</span>
-            <div class="case-callout__content">
-              <p>Основная задача, которую решал подход такого тесного сотрудничества дизайна и разработки, — максимально точно перенести задуманное в прод и не растерять по пути мелочей.</p>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v2" data-src="../assets/lunacy/blob_settings_panel_v2.webp" loading="lazy" decoding="async" data-image-viewer />
             </div>
-          </aside>
-          <p class="section__prose">
-            Компоненты в Figma создавались с нуля — по референсам Ant Design, но без использования готовых библиотек. Отказ от готовых решений был осознанным: нам нужна была полная настройка под наш стиль работы и возможность использовать новые функции Figma, которые не поддерживались в библиотеках из сообщества Figma.
-          </p>
-          <p class="section__prose">
-            Для Storybook мы отобрали и настроили плагины, которые были уместны для наших задач — контроль доступности, просмотр состояний компонентов, переключение тем и локалей. Это сделало Storybook не просто витриной компонентов, а полноценным инструментом дизайн-ревью.
-          </p>
-        </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v3" data-src="../assets/lunacy/blob_settings_panel_v3.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v4" data-src="../assets/lunacy/blob_settings_panel_v4.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v5" data-src="../assets/lunacy/blob_settings_panel_v5.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v6" data-src="../assets/lunacy/blob_settings_panel_v6.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v7" data-src="../assets/lunacy/blob_settings_panel_v7.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v8" data-src="../assets/lunacy/blob_settings_panel_v8.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v9" data-src="../assets/lunacy/blob_settings_panel_v9.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+          </div>
+          <figcaption>Девять версий подряд: читать слева направо, сверху вниз.</figcaption>
+        </figure>
+        <p class="section__prose">Сетка удобна для сравнения шага к шагу; для деталей клик по ячейке открывает полноэкранный просмотр.</p>
 
-        <div class="case-block" id="rabochaya-sreda">
-          <h2>Рабочая среда дизайнера</h2>
-          <p class="section__prose">
-            Мы настроили среду так, чтобы дизайнер мог видеть реализацию компонентов вживую у себя на компьютере, используя локальный Storybook и Git. Это позволяло точнее контролировать, как задуманный дизайн воплощается в коде, и оперативно замечать расхождения на ранних этапах.
-          </p>
-          <p class="section__prose">
-            Обсуждался также шаг ускорить поддержку Storybook тем, чтобы дизайнер сам мог описывать JSX для реализованного компонента — это сокращало путь от макета до документированного компонента в сторибуке.
-          </p>
-          <p class="section__prose">
-            Мы отладили рабочий процесс по передаче иконок в библиотеку. Особенность заключалась в том, чтобы иконки можно было отобразить в Storybook с фильтрацией и сортировкой. При этом дизайнер мог обновлять иконки без привлечения разработчика — просто пушил новые файлы в репозиторий.
-          </p>
-          <p class="section__prose">
-            Увидеть обновлённую иконку сразу в браузере позволяло лучше её оптимизировать и убрать косяки отображения при использовании булевых операций.
-          </p>
-          <p class="section__prose">
-            Для Figma также был разработан подход и правила, которые не только ограничивали дизайнера, но и позволяли гарантированно делать консистентные и рабочие иконки.
-          </p>
-        </div>
+        <h2 id="slider-versions">Слайдер: версии v1–v18 и кадр 14</h2>
+        <p class="section__prose">
+          Порядок по именам: <code>slider_v1</code> … <code>slider_v13</code>, затем <code>slider_14</code> (в ассете без суффикса <code>v</code>),
+          затем <code>slider_v15</code> … <code>slider_v18</code>.
+        </p>
+        <figure class="case-media case-media-gallery" style="--case-gallery-cols: 4">
+          <div class="case-media-gallery__grid">
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v1" data-src="../assets/lunacy/slider_v1.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v2" data-src="../assets/lunacy/slider_v2.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v3" data-src="../assets/lunacy/slider_v3.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v4" data-src="../assets/lunacy/slider_v4.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v5" data-src="../assets/lunacy/slider_v5.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v6" data-src="../assets/lunacy/slider_v6.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v7" data-src="../assets/lunacy/slider_v7.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v8" data-src="../assets/lunacy/slider_v8.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v9" data-src="../assets/lunacy/slider_v9.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v10" data-src="../assets/lunacy/slider_v10.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v11" data-src="../assets/lunacy/slider_v11.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v12" data-src="../assets/lunacy/slider_v12.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v13" data-src="../assets/lunacy/slider_v13.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider 14" data-src="../assets/lunacy/slider_14.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v15" data-src="../assets/lunacy/slider_v15.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v16" data-src="../assets/lunacy/slider_v16.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v17" data-src="../assets/lunacy/slider_v17.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+            <div class="case-media-gallery__item">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v18" data-src="../assets/lunacy/slider_v18.webp" loading="lazy" decoding="async" data-image-viewer />
+            </div>
+          </div>
+          <figcaption>Восемнадцать вариантов слайдера плюс отдельный кадр <code>slider_14</code> между v13 и v15.</figcaption>
+        </figure>
+        <p class="section__prose">Такой ряд полезен при разборе эволюции контрола: от ранних раскладок до финальных состояний.</p>
 
-        <div class="case-block" id="ux-uluchsheniya">
-          <h2>UX-улучшения</h2>
-          <p class="section__prose">
-            За время обновления интерфейса Елизавета предложила ещё и ряд улучшений пользовательского опыта. Часть из них была успешно внедрена — например, более понятная группировка элементов в сложных формах и переработанные состояния загрузки. Но в приоритете было не ломать старый UX, к которому привыкли пользователи, поэтому многие идеи сохранились в бэклог для следующей итерации.
-          </p>
-        </div>
-
-        <div class="case-block" id="proekty">
-          <h2>Список проектов</h2>
-          <p class="section__prose">
-            Таблица проектов — один из самых частых экранов. На старой версии много колонок, плотная сетка и мелкий текст: статус и имя проекта читаются с трудом, особенно на ноутбуке.
-          </p>
-          <p class="section__prose">В новой версии:</p>
-          <ul>
-            <li>колонки свели к тому, что нужно для ежедневной работы;</li>
-            <li>статусы и действия вынесли в предсказуемые зоны строки;</li>
-            <li>отступы и типографику подтянули под остальную панель на Ant Design.</li>
-          </ul>
-
-          <h3>Было</h3>
-          <figure class="case-media case-media--wide">
-            <img
-              src="../assets/orc-primo-rpa/projects--table-old.webp"
-              alt="Список проектов в оркестраторе — предыдущая версия таблицы"
-              width="1919"
-              height="867"
-              loading="lazy"
-              decoding="async"
-              data-image-viewer
-            />
-          </figure>
-
-          <h3>Стало</h3>
-          <figure class="case-media case-media--wide">
-            <img
-              src="../assets/orc-primo-rpa/projects--table-new.webp"
-              alt="Список проектов в оркестраторе — обновлённая таблица"
-              width="1366"
-              height="768"
-              loading="lazy"
-              decoding="async"
-              data-image-viewer
-            />
-          </figure>
-        </div>
-
-        <div class="case-block" id="itog">
-          <h2>Результаты и рефлексия</h2>
-          <p class="section__prose">
-            Экран проектов стал проще сканировать: меньше визуального шума, быстрее находить нужный проект и его состояние. После раскатывания нового дизайна среди нескольких клиентов мы получили положительные отзывы и множество идей для дальнейших улучшений.
-          </p>
-          <p class="section__prose">
-            Я оставил проект, когда Елизавета уже уверенно чувствовала себя в нём и могла самостоятельно вести дизайнерские задачи. Периодически я отвечал на точечные вопросы, но в целом передача прошла гладко.
-          </p>
-          <p class="section__prose">
-            Спустя год с небольшим процессы в команде заметно изменились. По словам ребят, в создании и передаче дизайна теперь активное участие принимают инструменты с нейросетями — такие как Claude Design. То, что мы начинали выстраивать вручную через токены, Storybook и синхронизацию сред, сейчас в какой-то мере автоматизируется.
-          </p>
-          <p class="section__prose">
-            Считаю, что проделанная работа была выполнена достаточно оперативно и качественно — в условиях постоянных изменений на рынке и внутри компании нам удалось не просто обновить интерфейс, но и выстроить устойчивый процесс, который продолжил работать уже без моего участия.
-          </p>
-        </div>
+        <h2 id="sliders-all">Слайдеры: общий кадр</h2>
+        <p class="section__prose">Сводный экран по слайдерам — после ряда по версиям.</p>
+        <figure class="case-media case-media--wide">
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Все слайдеры: общий вид"
+            data-src="../assets/lunacy/sliders_all_set.webp"
+            loading="lazy"
+            decoding="async"
+            data-image-viewer
+          />
+          <figcaption><code>sliders_all_set</code></figcaption>
+        </figure>
+        <p class="section__prose">Завершает блок про слайдеры: контекст, как несколько контролов сосуществуют на одном экране.</p>
       </div>
     </main>
 
@@ -561,7 +680,32 @@
             <div id="projects-viewport" class="projects-carousel__viewport" data-projects-viewport>
               <div class="projects-carousel__track">
                 <div class="projects-carousel__spacer" aria-hidden="true"></div>
-                
+                <article class="projects-carousel__item">
+                  <a class="portfolio-card" href="orc-automation-panel.html">
+                    <div class="portfolio-card__body">
+                      <h3 class="portfolio-card__title">Веб-панель для оркестрации автоматизаций</h3>
+                      <p class="portfolio-card__summary">
+                        Веб-кабинет оркестратора Primo RPA: проекты, запуск и контроль RPA-роботов. Редизайн ключевых экранов под
+                        продакшен без остановки релизов.
+                      </p>
+                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
+                        <li class="portfolio-card__tag">UX/UI</li>
+                        <li class="portfolio-card__tag">Web App</li>
+                      </ul>
+                    </div>
+                    <div class="portfolio-card__cover" aria-hidden="true">
+                      <img
+                        class="portfolio-card__image"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                        data-defer-src="../assets/orc-primo-rpa/cover.webp"
+                        alt=""
+                        width="400"
+                        height="225"
+                        decoding="async"
+                      />
+                    </div>
+                  </a>
+                </article>
                 <article class="projects-carousel__item">
                   <a class="portfolio-card" href="ai-platform-primo-rpa.html">
                     <div class="portfolio-card__body">
@@ -640,32 +784,7 @@
                     </div>
                   </a>
                 </article>
-                <article class="projects-carousel__item">
-                  <a class="portfolio-card" href="lunacy.html">
-                    <div class="portfolio-card__body">
-                      <h3 class="portfolio-card__title">Графический редактор Lunacy</h3>
-                      <p class="portfolio-card__summary">
-                        Работа над интерфейсом Lunacy в команде Icons8: user flow, сложные прототипы, улучшение функциональности и
-                        интерфейсной логики.
-                      </p>
-                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
-                        <li class="portfolio-card__tag">UX/UI</li>
-                        <li class="portfolio-card__tag">Desktop App</li>
-                      </ul>
-                    </div>
-                    <div class="portfolio-card__cover" aria-hidden="true">
-                      <img
-                        class="portfolio-card__image"
-                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                        data-defer-src="../assets/lunacy/cover.webp"
-                        alt=""
-                        width="400"
-                        height="225"
-                        decoding="async"
-                      />
-                    </div>
-                  </a>
-                </article>
+                
                 <article class="projects-carousel__item">
                   <a class="portfolio-card" href="mobile-clinic-app.html">
                     <div class="portfolio-card__body">
@@ -763,7 +882,7 @@
         </div>
       </section>
 
-    <section id="contact" class="section section--surface section--footerish">
+<section id="contact" class="section section--surface section--footerish">
       <div class="section__inner">
         <h2 class="section__title">Контакты</h2>
         <ul class="contact-grid">
@@ -775,19 +894,19 @@
       </div>
     </section>
 
-    <section class="section section--surface" aria-hidden="true">
+<section class="section section--surface" aria-hidden="true">
       <div class="section__inner"></div>
     </section>
 
-    <footer class="footer">
+<footer class="footer">
       <div class="footer__inner">
         <span class="footer__chunk footer__chunk--date">© 2026<span class="footer__sep" aria-hidden="true"> · </span></span>
         <span class="footer__chunk footer__chunk--main">Дизайн и разработка сайта — Николай Мамадаев</span>
-        <span class="footer__chunk footer__chunk--meta footer__attr"><span class="footer__sep" aria-hidden="true"> · </span><a href="../cases/design-system.html">Design System</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../cookie-policy.html">Политика cookie</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../old-site/">Старая версия сайта</a></span>
+        <span class="footer__chunk footer__chunk--meta footer__attr"><span class="footer__sep" aria-hidden="true"> · </span><a href="../cases/design-system.html">Design System</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../cookie-policy.html">Политика cookie</a></span>
       </div>
     </footer>
 
-    <aside class="cookie-notice glass-neutral" hidden data-cookie-notice>
+<aside class="cookie-notice glass-neutral" hidden data-cookie-notice>
       <p class="cookie-notice__text">
         Сайт использует cookie для комфортной работы. Подробнее — в
         <a href="../cookie-policy.html" data-cookie-policy-link>политике cookie</a>.
@@ -800,7 +919,8 @@
       </button>
     </aside>
 
-    <div id="nav-more-menu-floating" class="nav-more__floating" hidden data-nav-more-menu-floating aria-hidden="true"></div>
+<div id="nav-more-menu-floating" class="nav-more__floating" hidden data-nav-more-menu-floating aria-hidden="true"></div>
+
 
   </body>
 </html>

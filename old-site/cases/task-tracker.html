@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
-      content="Кейс: работа над интерфейсом Lunacy в Icons8 — сценарии, итерации UI и скриншоты процесса."
+      content="Интерфейс задач для операционного отдела: вкладки, фильтры, виды отображения, прототипы Figma и сценарии исследований."
     />
-    <title>Lunacy — кейс</title>
+    <title>Таск-трекер для бек-офис системы — кейс</title>
     <script>
       (function () {
         var FONT_CSS = {
@@ -78,6 +78,8 @@
     <script type="module" src="../js/main.js"></script>
 
 
+        <link rel="stylesheet" href="../vendor/plyr/plyr.css" />
+
     <style>
       .case-article {
         max-width: 48rem;
@@ -115,9 +117,6 @@
       }
       .case-article a:not(.btn) {
         color: var(--accent);
-      }
-      .case-media-gallery__item img {
-        margin: 0;
       }
     </style>
     <script>
@@ -266,266 +265,437 @@
 
 
 <main id="case-main" class="section section--tight">
-      <div class="section__inner case-article" data-case-sequential-images>
-        <p class="hero__eyebrow">Icons8 · desktop</p>
-        <h1 class="case-page__h1">Графический редактор Lunacy</h1>
+      <div class="section__inner case-article">
+        <p class="hero__eyebrow">Тестовое задание · back-office</p>
+        <h1 class="case-page__h1">Таск-трекер для внутренней бек-офис системы</h1>
+        <h2 id="zadanie">Задание</h2>
         <p class="section__prose">
-          Работа над интерфейсом Lunacy в команде Icons8: user flow, прототипы сложных сценариев, доработка функциональности и
-          визуальной логики. Ниже — фрагменты экранов из процесса (порядок кадров ориентирован на имена файлов).
+          Реализовать интерфейс для планирования и распределения задач между сотрудниками операционного отдела, работающими в некой бек-офис системе. Существует большое количество разноплановых задач, которые можно сгруппировать: Тип-1, Тип-2, Тип-3, Тип-4, Тип-5, Тип-6, Тип-7. У каждой задачи есть свой, выставляемый автоматически, приоритет. Пользователю доступны только задачи из определенных категорий.
         </p>
+        <p class="section__prose">Нужно реализовать:</p>
+        <ul>
+          <li>
+            Общий экран:
+            <ul>
+              <li>где пользователь может посмотреть все открытые общие задачи и взять какие-то себе.</li>
+              <li>персональный ToDo лист, где отображаются как взятые вручную задачи, так и автоматически назначенные.</li>
+              <li>у взятой задачи есть возможность передать ее другому сотруднику или вернуть в общий список.</li>
+            </ul>
+          </li>
+          <li>Экран, где можно посмотреть, что у кого в работе.</li>
+        </ul>
+
+        <h2 id="vvedenie">Введение</h2>
         <p class="section__prose">
-          Продукт: <a href="https://icons8.com/lunacy" target="_blank" rel="noopener noreferrer">icons8.com/lunacy</a>
+          Так как у меня лично есть обширный опыт работы с таск-трекерами, то я опираюсь на свой опыт и опыт моих коллег с учётом требований задания.
         </p>
 
-        <h2 id="obzor">Обзор</h2>
-        <p class="section__prose">Общий вид приложения — отправная точка для остальных материалов на странице.</p>
+        <h2 id="referensy">Референсы</h2>
         <figure class="case-media case-media--wide">
-          <img
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-            alt="Обзор приложения Lunacy"
-            data-src="../assets/lunacy/Lunacy_app_overview.webp"
-            loading="lazy"
-            decoding="async"
-            data-image-viewer
-          />
-          <figcaption>Обзор окна Lunacy.</figcaption>
+          <img src="../assets/task-tracker/refs.webp" alt="Референсы" width="1200" height="800" loading="lazy" decoding="async" data-image-viewer />
         </figure>
-        <p class="section__prose">Дальше — отдельные сценарии и итерации интерфейса в том порядке, в каком удобнее читать по смыслу и по именам файлов.</p>
+        <ul>
+          <li>Таск-трекеры (Trello, Monday, YouTrack и др.)</li>
+          <li>Сервисы для визуальной работы с базами данных (Notion, Airtable и др.)</li>
+        </ul>
 
-        <h2 id="blob-holst">Blob: настройки на холсте</h2>
-        <p class="section__prose">Работа с blob в контексте холста — отдельный сценарий до разборов панели по версиям.</p>
-        <figure class="case-media case-media--wide">
-          <img
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-            alt="Настройки blob на холсте"
-            data-src="../assets/lunacy/blob_settings_on_canvas.webp"
-            loading="lazy"
-            decoding="async"
-            data-image-viewer
-          />
-          <figcaption><code>blob_settings_on_canvas</code></figcaption>
-        </figure>
-        <p class="section__prose">Панель настроек для тех же задач развивалась серией макетов v1–v9 — они собраны в сетку ниже.</p>
+        <h2 id="reshenie">Решение</h2>
 
-        <h2 id="compare">Компоненты и сравнение</h2>
-        <p class="section__prose">Сравнение компонентов и индикатор обновлений в панели.</p>
-        <figure class="case-media case-media--wide">
-          <img
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-            alt="Модальное окно сравнения компонентов"
-            data-src="../assets/lunacy/compare_components_modal_window.webp"
-            loading="lazy"
-            decoding="async"
-            data-image-viewer
-          />
-          <figcaption><code>compare_components_modal_window</code></figcaption>
-        </figure>
-        <figure class="case-media case-media--wide">
-          <img
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-            alt="Индикатор обновления компонентов в панели"
-            data-src="../assets/lunacy/components_update_indicator_location_panel.webp"
-            loading="lazy"
-            decoding="async"
-            data-image-viewer
-          />
-          <figcaption><code>components_update_indicator_location_panel</code></figcaption>
-        </figure>
-        <p class="section__prose">Два связанных экрана: поиск расхождений и отображение статуса обновлений рядом с навигацией по панели.</p>
-
-        <h2 id="prototype">Прототип в панели</h2>
-        <p class="section__prose">Создание прототипа на холсте и состояния панели для режима прототипа.</p>
-        <figure class="case-media case-media--wide">
-          <img
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-            alt="Модальное окно: создать прототип на холсте"
-            data-src="../assets/lunacy/modal_window_for_prototype_create_on_canvas.webp"
-            loading="lazy"
-            decoding="async"
-            data-image-viewer
-          />
-          <figcaption><code>modal_window_for_prototype_create_on_canvas</code></figcaption>
-        </figure>
-        <figure class="case-media case-media--wide">
-          <img
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-            alt="Модальное окно: состояния панели прототипа"
-            data-src="../assets/lunacy/modal_window_for_prototype_panel_states.webp"
-            loading="lazy"
-            decoding="async"
-            data-image-viewer
-          />
-          <figcaption><code>modal_window_for_prototype_panel_states</code></figcaption>
-        </figure>
-        <p class="section__prose">Оба кадра — про увязку прототипа с холстом и с набором состояний панели.</p>
-
-        <h2 id="shadow-pro">Shadow Pro: настройки</h2>
-        <p class="section__prose">Блок Shadow Pro: панель, идеи, модалки с авто-включением и выключением.</p>
-        <figure class="case-media case-media--wide">
-          <img
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-            alt="Shadow Pro: панель настроек"
-            data-src="../assets/lunacy/shadow_pro_settings_panel.webp"
-            loading="lazy"
-            decoding="async"
-            data-image-viewer
-          />
-          <figcaption><code>shadow_pro_settings_panel</code></figcaption>
-        </figure>
-        <figure class="case-media case-media--wide">
-          <img
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-            alt="Shadow Pro: идеи"
-            data-src="../assets/lunacy/shadow_pro_settings_ideas.webp"
-            loading="lazy"
-            decoding="async"
-            data-image-viewer
-          />
-          <figcaption><code>shadow_pro_settings_ideas</code></figcaption>
-        </figure>
-        <figure class="case-media case-media--wide">
-          <img
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-            alt="Shadow Pro: модалка, авто включено"
-            data-src="../assets/lunacy/shadow_pro_settings_modal_auto_on.webp"
-            loading="lazy"
-            decoding="async"
-            data-image-viewer
-          />
-          <figcaption><code>shadow_pro_settings_modal_auto_on</code></figcaption>
-        </figure>
-        <figure class="case-media case-media--wide">
-          <img
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-            alt="Shadow Pro: модалка, авто выключено"
-            data-src="../assets/lunacy/shadow_pro_settings_modal_auto-off.webp"
-            loading="lazy"
-            decoding="async"
-            data-image-viewer
-          />
-          <figcaption><code>shadow_pro_settings_modal_auto-off</code></figcaption>
-        </figure>
-        <p class="section__prose">Четыре кадра подряд показывают развитие одного подпроекта: от панели и набросков к уточнению поведения в модалках.</p>
-
-        <h2 id="blob-panel-versions">Панель настроек blob: версии v1–v9</h2>
-        <p class="section__prose">
-          Итерации панели по именам файлов <code>blob_settings_panel_v1</code> … <code>v9</code>. Сетка на ширине текста, три колонки на
-          широком экране; при сужении окна число колонок уменьшается автоматически.
-        </p>
-        <figure class="case-media case-media-gallery" style="--case-gallery-cols: 3">
-          <div class="case-media-gallery__grid">
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v1" data-src="../assets/lunacy/blob_settings_panel_v1.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v2" data-src="../assets/lunacy/blob_settings_panel_v2.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v3" data-src="../assets/lunacy/blob_settings_panel_v3.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v4" data-src="../assets/lunacy/blob_settings_panel_v4.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v5" data-src="../assets/lunacy/blob_settings_panel_v5.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v6" data-src="../assets/lunacy/blob_settings_panel_v6.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v7" data-src="../assets/lunacy/blob_settings_panel_v7.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v8" data-src="../assets/lunacy/blob_settings_panel_v8.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="blob panel v9" data-src="../assets/lunacy/blob_settings_panel_v9.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
+        <h3 id="skrinkast">Скринкаст</h3>
+        <figure class="case-media" style="margin: 0.85rem 0 1.2rem">
+          <div class="case-video-shell">
+            <video controls preload="metadata" playsinline poster="../assets/task-tracker/full_preview.webp" data-case-video-player style="display: block; width: 100%; height: auto; margin: 0">
+              <source src="../assets/task-tracker/full_preview.webm" type="video/webm" />
+              <source src="../assets/task-tracker/full_preview.mp4" type="video/mp4" />
+              Ваш браузер не поддерживает видео.
+            </video>
           </div>
-          <figcaption>Девять версий подряд: читать слева направо, сверху вниз.</figcaption>
         </figure>
-        <p class="section__prose">Сетка удобна для сравнения шага к шагу; для деталей клик по ячейке открывает полноэкранный просмотр.</p>
-
-        <h2 id="slider-versions">Слайдер: версии v1–v18 и кадр 14</h2>
-        <p class="section__prose">
-          Порядок по именам: <code>slider_v1</code> … <code>slider_v13</code>, затем <code>slider_14</code> (в ассете без суффикса <code>v</code>),
-          затем <code>slider_v15</code> … <code>slider_v18</code>.
-        </p>
-        <figure class="case-media case-media-gallery" style="--case-gallery-cols: 4">
-          <div class="case-media-gallery__grid">
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v1" data-src="../assets/lunacy/slider_v1.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v2" data-src="../assets/lunacy/slider_v2.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v3" data-src="../assets/lunacy/slider_v3.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v4" data-src="../assets/lunacy/slider_v4.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v5" data-src="../assets/lunacy/slider_v5.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v6" data-src="../assets/lunacy/slider_v6.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v7" data-src="../assets/lunacy/slider_v7.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v8" data-src="../assets/lunacy/slider_v8.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v9" data-src="../assets/lunacy/slider_v9.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v10" data-src="../assets/lunacy/slider_v10.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v11" data-src="../assets/lunacy/slider_v11.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v12" data-src="../assets/lunacy/slider_v12.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v13" data-src="../assets/lunacy/slider_v13.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider 14" data-src="../assets/lunacy/slider_14.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v15" data-src="../assets/lunacy/slider_v15.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v16" data-src="../assets/lunacy/slider_v16.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v17" data-src="../assets/lunacy/slider_v17.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
-            <div class="case-media-gallery__item">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="slider v18" data-src="../assets/lunacy/slider_v18.webp" loading="lazy" decoding="async" data-image-viewer />
-            </div>
+        <div class="case-links-grid">
+          <a
+            class="case-link-card"
+            href="https://www.figma.com/proto/aFvwvTZuksD0JTo6yFXyUz/STENN-(Factoring)?page-id=0%3A1&amp;node-id=20%3A1291&amp;viewport=-5744%2C876%2C1.35&amp;scaling=contain&amp;starting-point-node-id=20%3A1291"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="case-link-card__media">
+              <img src="../assets/task-tracker/tab_all-tasks.webp" alt="Превью прототипа Figma" width="1200" height="800" loading="lazy" decoding="async" />
+            </span>
+            <span class="case-link-card__body">
+              <span class="case-link-card__title">Прототип Figma</span>
+              <span class="case-link-card__meta">Интерактивный сценарий по задачам и представлениям</span>
+              <span class="case-link-card__url">figma.com/proto/.../STENN-(Factoring)</span>
+            </span>
+          </a>
+        </div>
+        <aside class="case-callout" data-callout>
+          <span class="case-callout__emoji case-callout__emoji--pulse" aria-hidden="true">📌</span>
+          <div class="case-callout__content">
+            <p>Предполагается, что сотрудник не может создавать задачи, но может их просматривать и частично редактировать, поэтому администратор или менеджер настраивает, какие задачи будут доступны сотруднику.</p>
           </div>
-          <figcaption>Восемнадцать вариантов слайдера плюс отдельный кадр <code>slider_14</code> между v13 и v15.</figcaption>
-        </figure>
-        <p class="section__prose">Такой ряд полезен при разборе эволюции контрола: от ранних раскладок до финальных состояний.</p>
+        </aside>
 
-        <h2 id="sliders-all">Слайдеры: общий кадр</h2>
-        <p class="section__prose">Сводный экран по слайдерам — после ряда по версиям.</p>
+        <h3 id="tabs">Вкладки (Tabs)</h3>
+        <p class="section__prose">На вкладке <strong>All tasks</strong> сотрудник может ознакомиться со всеми доступными задачами.</p>
         <figure class="case-media case-media--wide">
-          <img
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-            alt="Все слайдеры: общий вид"
-            data-src="../assets/lunacy/sliders_all_set.webp"
-            loading="lazy"
-            decoding="async"
-            data-image-viewer
-          />
-          <figcaption><code>sliders_all_set</code></figcaption>
+          <img src="../assets/task-tracker/tab_all-tasks.webp" alt="Untitled" width="1200" height="800" loading="lazy" decoding="async" data-image-viewer />
         </figure>
-        <p class="section__prose">Завершает блок про слайдеры: контекст, как несколько контролов сосуществуют на одном экране.</p>
+        <p class="section__prose">
+          На вкладке <strong>My tasks</strong> отображаются только те задачи, что закреплены за текущим сотрудником. Группировка идёт по статусам задач (статус в карточке задачи скрыт).
+        </p>
+        <figure class="case-media case-media--wide">
+          <img src="../assets/task-tracker/tab_my-tasks.webp" alt="Untitled" width="1200" height="800" loading="lazy" decoding="async" data-image-viewer />
+        </figure>
+        <p class="section__prose">На вкладке <strong>Task by assign</strong> отображены все задачи c разбивкой по исполнителю.</p>
+        <figure class="case-media case-media--wide">
+          <img src="../assets/task-tracker/tab_tasks-by-assign.webp" alt="Untitled" width="1200" height="800" loading="lazy" decoding="async" data-image-viewer />
+        </figure>
+        <p class="section__prose">В правой части имеются опции для текущей вкладки.</p>
+        <figure class="case-media case-media--natural">
+          <img src="../assets/task-tracker/actions_for_page.webp" alt="Untitled" width="1200" height="800" loading="lazy" decoding="async" />
+        </figure>
+        <p class="section__prose">
+          Все изменения сохраняются после ухода с вкладки и после закрытия всей страницы <strong>Tasks</strong>. Эти настройки индивидуальны и каждый сотрудник может настроить страницу как ему удобно.
+        </p>
+        <ul>
+          <li>Group - позволяет создать дополнительную группировку по свойству таски (категория, приоритет, исполнитель, статус, дата создания, дата изменения).</li>
+          <li>View - позволяет изменить отображение текущих задач на другой вид: доска, список, таблица.</li>
+          <li>Filter - позволяет скрывать задачи по свойствам.</li>
+          <li>
+            Sort - позволяет определять порядок отображения задач по свойствам. Если включена сортировка по статусу High, Medium, Low то можно выбрать либо по алфавиту, либо в обратном порядке, а также можно создать свой порядок. С датами и цифрами работает принцип по возрастанию/убыванию.
+          </li>
+          <li>
+            Search on page - позволяет отобразить только те задачи, в названии или описании которых есть поисковое слово или фраза. (Можно улучшить функционал поиска, добавив поисковые операторы, если исследования докажут эту необходимость)
+          </li>
+        </ul>
+        <p class="section__prose">
+          На странице работает постепенная подгрузка задач. По мере скрола вниз, будут подгружаться новые задачи. Кол-во задач указывается в заголовках, это может быть полезно, чтобы оценить как далеко надо скролить, чтобы все посмотреть. Задач может быть очень много и тогда возможно имеет смысл добавить ещё и переход по страницам.
+        </p>
+
+        <h3 id="views">Варианты отображения (Views)</h3>
+        <p class="section__prose">
+          Разные виды отображения одних и тех же задач могут быть полезны для разных контекстов использования страницы <strong>Tasks</strong> и также в угоду личным предпочтениям сотрудника, что повышает его эффективность. Сотрудник, которого не раздражает интерфейс работает продуктивнее и приносит больше пользы.
+        </p>
+        <figure class="case-media case-media--natural">
+          <img src="../assets/task-tracker/dropdown_menu_for_views.webp" alt="Untitled" width="1200" height="800" loading="lazy" decoding="async" />
+        </figure>
+        <aside class="case-callout" data-callout>
+          <span class="case-callout__emoji case-callout__emoji--pulse" aria-hidden="true">💡</span>
+          <div class="case-callout__content">
+            <p>После смены вида также меняется иконка у опции <strong>View</strong>.</p>
+          </div>
+        </aside>
+        <p class="section__prose">
+          Вид <strong>Board</strong> позволяет удобнее работать с функцией Drag&amp;Drop (см. ниже). Также визуально легче определить кол-во задач в категории, подразумеваю что это может быть полезно. В случае использования группировки задач по статусам выполнения, перемещение карточек слева направо создаёт естественное горизонтальное течение задач из точки А в точку Б.
+        </p>
+        <figure class="case-media case-media--wide">
+          <img src="../assets/task-tracker/view_board.webp" alt="Untitled" width="1200" height="800" loading="lazy" decoding="async" data-image-viewer />
+        </figure>
+        <p class="section__prose">
+          Вид <strong>List</strong> позволяет увидеть больше информации на меньшей площади экрана. При этом этот вид визуально и функционально легче табличного вида, а значит меньше когнитивной нагрузки на пользователя. Также здесь все заголовки задач начинаются в крайнем левом положении, поэтому становится легко <em>пробежаться глазами</em> по списку.
+        </p>
+        <figure class="case-media case-media--wide">
+          <img src="../assets/task-tracker/view_list.webp" alt="Untitled" width="1200" height="800" loading="lazy" decoding="async" data-image-viewer />
+        </figure>
+        <p class="section__prose">
+          Вид <strong>Table</strong> позволяет сразу же работать со всеми полями задачи, без раскрытия её в модальном окне или отдельной странице. Таблица подразумевает пользовательскую настройку ширины и порядка столбцов, что может быть удобно в некоторых кейсах использования.
+        </p>
+        <figure class="case-media case-media--wide">
+          <img src="../assets/task-tracker/view_table.webp" alt="Untitled" width="1200" height="800" loading="lazy" decoding="async" data-image-viewer />
+        </figure>
+        <aside class="case-callout" data-callout>
+          <span class="case-callout__emoji case-callout__emoji--pulse" aria-hidden="true">💡</span>
+          <div class="case-callout__content">
+            <p>Секции можно сворачивать, чтобы уместить на экране только нужный объём контента. (Может даже имеет смысл сохранять положение свёрнуто/развёрнуто после переключения вида, вкладки и перезагрузки страницы.)</p>
+          </div>
+        </aside>
+        <figure class="case-media" style="margin: 0.85rem 0 1.2rem">
+          <div class="case-video-shell">
+            <video controls preload="metadata" playsinline poster="../assets/task-tracker/expand-collapse_group.webp" data-case-video-player style="display: block; width: 100%; height: auto; margin: 0">
+              <source src="../assets/task-tracker/expand-collapse_group.webm" type="video/webm" />
+              <source src="../assets/task-tracker/expand-collapse_group.mp4" type="video/mp4" />
+              Ваш браузер не поддерживает видео.
+            </video>
+          </div>
+        </figure>
+        <div class="case-links-grid">
+          <a
+            class="case-link-card"
+            href="https://www.figma.com/proto/aFvwvTZuksD0JTo6yFXyUz/STENN-(Task-Tracker)?page-id=0%3A1&amp;node-id=39%3A700&amp;viewport=-1875%2C-125%2C0.55&amp;scaling=min-zoom&amp;starting-point-node-id=20%3A1291&amp;hide-ui=1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="case-link-card__media">
+              <img src="../assets/task-tracker/view_board.webp" alt="Превью прототипа вида Board" width="1200" height="800" loading="lazy" decoding="async" />
+            </span>
+            <span class="case-link-card__body">
+              <span class="case-link-card__title">Прототип в Figma</span>
+              <span class="case-link-card__meta">Варианты отображения: Board, List, Table</span>
+              <span class="case-link-card__url">figma.com/proto/.../STENN-(Task-Tracker)</span>
+            </span>
+          </a>
+        </div>
+
+        <h3 id="drag">Drag&amp;Drop</h3>
+        <p class="section__prose">
+          Во всех видах можно перетаскивать элементы (карточки/элементы списка/строки и столбцы таблицы). Это способствует более продуктивной работе и выглядит естественным для пользователя. Например, если требуется раскидать задачи между сотрудниками (для админа или менеджера), поменять статус для нескольких задач разом или в короткий отрезок времени.
+        </p>
+        <p class="section__prose"><strong>Board view</strong></p>
+        <figure class="case-media" style="margin: 0.85rem 0 1.2rem">
+          <div class="case-video-shell">
+            <video controls preload="metadata" playsinline poster="../assets/task-tracker/drag-drop-item_board-view.webp" data-case-video-player style="display: block; width: 100%; height: auto; margin: 0">
+              <source src="../assets/task-tracker/drag-drop-item_board-view.webm" type="video/webm" />
+              <source src="../assets/task-tracker/drag-drop-item_board-view.mp4" type="video/mp4" />
+              Ваш браузер не поддерживает видео.
+            </video>
+          </div>
+        </figure>
+        <div class="case-links-grid">
+          <a
+            class="case-link-card"
+            href="https://www.figma.com/proto/aFvwvTZuksD0JTo6yFXyUz/STENN-Task-Tracker?node-id=108%3A970&amp;viewport=2248%2C341%2C0.33&amp;scaling=contain&amp;starting-point-node-id=108%3A1968&amp;show-proto-sidebar=1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="case-link-card__media" aria-hidden="true">
+              <img src="../assets/task-tracker/view_board.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" />
+            </span>
+            <span class="case-link-card__body">
+              <span class="case-link-card__title">Прототип в Figma</span>
+              <span class="case-link-card__meta">Drag&amp;Drop, Board view</span>
+              <span class="case-link-card__url">figma.com/proto/.../STENN-Task-Tracker</span>
+            </span>
+          </a>
+        </div>
+        <p class="section__prose"><strong>List view</strong></p>
+        <figure class="case-media" style="margin: 0.85rem 0 1.2rem">
+          <div class="case-video-shell">
+            <video controls preload="metadata" playsinline poster="../assets/task-tracker/drag-drop-item_list-view.webp" data-case-video-player style="display: block; width: 100%; height: auto; margin: 0">
+              <source src="../assets/task-tracker/drag-drop-item_list-view.webm" type="video/webm" />
+              <source src="../assets/task-tracker/drag-drop-item_list-view.mp4" type="video/mp4" />
+              Ваш браузер не поддерживает видео.
+            </video>
+          </div>
+        </figure>
+        <div class="case-links-grid">
+          <a
+            class="case-link-card"
+            href="https://www.figma.com/proto/aFvwvTZuksD0JTo6yFXyUz/STENN-Task-Tracker?node-id=108%3A970&amp;viewport=2248%2C341%2C0.33&amp;scaling=contain&amp;starting-point-node-id=108%3A2607&amp;show-proto-sidebar=1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="case-link-card__media" aria-hidden="true">
+              <img src="../assets/task-tracker/view_list.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" />
+            </span>
+            <span class="case-link-card__body">
+              <span class="case-link-card__title">Прототип в Figma</span>
+              <span class="case-link-card__meta">Drag&amp;Drop, List view</span>
+              <span class="case-link-card__url">figma.com/proto/.../STENN-Task-Tracker</span>
+            </span>
+          </a>
+        </div>
+        <p class="section__prose"><strong>Продвинутый интерактивный прототип в ProtoPie</strong></p>
+        <p class="section__prose">
+          Схематичное представление того как работает Drag&amp;Drop. Такой прототип помогает дизайнеру лучше понять какие нюансы нужно учесть в юзерфлоу, а также и при подготовке спецификации для разработчика. Также попробовав данный прототип можно прийти к тому, что функционал должен работать совсем иначе и переделать его сразу. Это экономит общее время разработки.
+        </p>
+        <figure class="case-media" style="margin: 0.85rem 0 1.2rem">
+          <div class="case-video-shell">
+            <video controls preload="metadata" playsinline poster="../assets/task-tracker/drag-drop-action_example.webp" data-case-video-player style="display: block; width: 100%; height: auto; margin: 0">
+              <source src="../assets/task-tracker/drag-drop-action_example.webm" type="video/webm" />
+              <source src="../assets/task-tracker/drag-drop-action_example.mp4" type="video/mp4" />
+              Ваш браузер не поддерживает видео.
+            </video>
+          </div>
+        </figure>
+        <div class="case-links-grid">
+          <a
+            class="case-link-card case-link-card--favicon"
+            href="https://cloud.protopie.io/p/e7a45bd3f2?touchHint=false&amp;ui=false&amp;scaleToFit=false&amp;cursorType=arrow&amp;mockup=false&amp;bgColor=%23F5F5F5&amp;playSpeed=1&amp;playerAppPopup=true"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="case-link-card__media" aria-hidden="true">
+              <img src="https://www.google.com/s2/favicons?domain=cloud.protopie.io&amp;sz=128" alt="" width="24" height="24" decoding="async" />
+            </span>
+            <span class="case-link-card__body">
+              <span class="case-link-card__title">Прототип | drag_drop | ProtoPie Cloud</span>
+              <span class="case-link-card__meta">Интерактив в облаке ProtoPie</span>
+              <span class="case-link-card__url">cloud.protopie.io/...</span>
+            </span>
+          </a>
+        </div>
+        <p class="section__prose">
+          В прототипе можно перемещать только голубую карточку и не все положения работают корректно. Можно посмотреть запись, которая доступна на той же странице прототипа.
+        </p>
+
+        <h2 id="stil">Стиль</h2>
+        <p class="section__prose">
+          Визуальный стиль может быть любым, не меняя самого <em>каркаса.</em> Например, чуть более красочным и с более выразительными шрифтами.
+        </p>
+        <p class="section__prose">Светлая цветная тема</p>
+        <figure class="case-media case-media--wide">
+          <img src="../assets/task-tracker/light_theme_color.webp" alt="Светлая цветная тема" width="1200" height="800" loading="lazy" decoding="async" data-image-viewer />
+        </figure>
+        <div class="case-links-grid">
+          <a
+            class="case-link-card case-link-card--favicon"
+            href="https://www.figma.com/file/aFvwvTZuksD0JTo6yFXyUz/STENN-(Task-Tracker)?node-id=174%3A5703"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="case-link-card__media" aria-hidden="true">
+              <img src="https://www.google.com/s2/favicons?domain=www.figma.com&amp;sz=128" alt="" width="24" height="24" decoding="async" />
+            </span>
+            <span class="case-link-card__body">
+              <span class="case-link-card__title">Фрэйм в Figma</span>
+              <span class="case-link-card__meta">Светлая цветная тема</span>
+              <span class="case-link-card__url">figma.com/file/.../STENN-(Task-Tracker)</span>
+            </span>
+          </a>
+        </div>
+        <p class="section__prose">Нейтральная тёмная тема</p>
+        <figure class="case-media case-media--wide">
+          <img src="../assets/task-tracker/dark_theme.webp" alt="Нейтральная тёмная тема" width="1200" height="800" loading="lazy" decoding="async" data-image-viewer />
+        </figure>
+        <div class="case-links-grid">
+          <a
+            class="case-link-card case-link-card--favicon"
+            href="https://www.figma.com/proto/aFvwvTZuksD0JTo6yFXyUz/STENN--Task-Tracker-?node-id=135-5400&amp;t=BzGQOTE0ty7u2E50-1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="case-link-card__media" aria-hidden="true">
+              <img src="https://www.google.com/s2/favicons?domain=www.figma.com&amp;sz=128" alt="" width="24" height="24" decoding="async" />
+            </span>
+            <span class="case-link-card__body">
+              <span class="case-link-card__title">Фрэйм в Figma</span>
+              <span class="case-link-card__meta">Нейтральная тёмная тема</span>
+              <span class="case-link-card__url">figma.com/proto/.../STENN--Task-Tracker-</span>
+            </span>
+          </a>
+        </div>
+
+        <h2 id="issledovaniya">Исследования</h2>
+        <p class="section__prose">
+          На этапе прототипов Figma можно провести интервью с несколькими сотрудниками, например 5 человек. Предварительно в прототип нужно добавить реальные задачи из текущей системы, порядка 20 должно хватить. Далее можно созвониться по видеосвязи с шэрингом экрана респондента или встретиться лично и задать несколько заданий и вопросов. Во время сессии респондент может тыкать в прототип, но если что-то не сработает интервьюер может зафиксировать попытку и объяснить, что этот функционал пока не работает, а также поинтересоваться что респондент ожидает увидеть дальше.
+        </p>
+        <h3 id="zadania">Задания</h3>
+        <ol>
+          <li>Найти свои актуальные задачи со страницы <strong>Tasks</strong> вкладки <strong>All tasks</strong></li>
+          <li>Назначить себе задачи, чтобы взять в работу</li>
+          <li>Найти задачу про что-то конкретное (интервьюер приводит пример), которую он уже выполнил ранее</li>
+          <li>Показать задачи, которые относятся только к определённой категории и должны быть сделаны до конца недели</li>
+          <li>Попросить поменять приоритет у нескольких задач одновременно</li>
+          <li>Оценить визуальную привлекательность интерфейса по шкале от 1 до 10</li>
+          <li>Оценить общее впечатление от предложенного концепта по шкале от 1 до 10</li>
+          <li>Предложить ещё функции, которые были бы полезны</li>
+        </ol>
+        <h3 id="analitika">Аналитика</h3>
+        <p class="section__prose">Для оценки актуальности реализованного функционала необходимо собирать следующие показатели.</p>
+        <ul>
+          <li>
+            Кол-во просмотров страницы <strong>Tasks</strong> <code>page_views_tasks</code> с возможностью разбиения
+            <ul>
+              <li>
+                по вкладкам
+                <ul>
+                  <li>All tasks <code>all_tasks_tab</code></li>
+                  <li>My tasks <code>my_tasks_tab</code></li>
+                  <li>Tasks by assign <code>tasks_by_assign</code></li>
+                </ul>
+              </li>
+              <li>
+                по ролям
+                <ul>
+                  <li>Admin <code>admin</code></li>
+                  <li>Manager <code>manager</code></li>
+                  <li>User <code>user</code></li>
+                </ul>
+              </li>
+              <li>
+                по попыткам поиска
+                <ul>
+                  <li>Search Used <code>search used</code></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>
+            Кол-во включённых пользовательских настроек <strong>Custom Settings</strong> <code>custom_settings</code> с возможностью разбиения
+            <ul>
+              <li>
+                по вкладкам
+                <ul>
+                  <li>All tasks <code>all_tasks_tab</code></li>
+                  <li>My tasks <code>my_tasks_tab</code></li>
+                  <li>Tasks by assign <code>tasks_by_assign</code></li>
+                </ul>
+              </li>
+              <li>
+                по ролям
+                <ul>
+                  <li>Admin <code>admin</code></li>
+                  <li>Manager <code>manager</code></li>
+                  <li>User <code>user</code></li>
+                </ul>
+              </li>
+              <li>
+                по типам
+                <ul>
+                  <li>Group <code>group</code></li>
+                  <li>Filter <code>filter</code></li>
+                  <li>Sort <code>sort</code></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>
+            Кол-во включенных видов <strong>View Used</strong> <code>view_used</code> с возможностью разбиения
+            <ul>
+              <li>
+                по вкладкам
+                <ul>
+                  <li>All tasks <code>all_tasks_tab</code></li>
+                  <li>My tasks <code>my_tasks_tab</code></li>
+                  <li>Tasks by assign <code>tasks_by_assign</code></li>
+                </ul>
+              </li>
+              <li>
+                по ролям
+                <ul>
+                  <li>Admin <code>admin</code></li>
+                  <li>Manager <code>manager</code></li>
+                  <li>User <code>user</code></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <p class="section__prose">
+          Далее в течение полугода (может и раньше, в зависимости от активности пользователей) можно будет увидеть результат и провести исследование (в виде интервью) по функциям, которые используются реже всего и тем на которые есть жалобы, чтобы получить качественные данные и составить полную картину происходящего.
+        </p>
+
+        <h2 id="dop">Дополнительные детали</h2>
+        <p class="section__prose">
+          При создании мокапов в Figma были использованы: возможности автолэаутов; интерактивные компоненты, плагины (<a href="https://www.figma.com/community/plugin/735098390272716381/Iconify">Iconify</a>, <a href="https://www.figma.com/community/plugin/917796239623005893/Fitter">Fitter</a>, <a href="https://www.figma.com/community/plugin/1021879782774011952">Protofly</a>, <a href="https://www.figma.com/community/plugin/889676455045507628/Shadow-Maker">Shadow Maker</a>, <a href="https://www.figma.com/community/plugin/986289377230504703">Dark Side</a> и др.), файл Community (<a href="https://www.figma.com/community/file/831142089959745518">+40 Types of Cursor</a>). Слои названы и организованы для более удобной работы где-то на 60%. Используется сетка 8pt + есть размеры 2pt, 4pt. Имеются цветовые стили для светлой и тёмной темы. Присутствует адаптивность под изменяющиеся размеры окна (мобильной версии нет).
+        </p>
+        <div class="case-links-grid">
+          <a
+            class="case-link-card case-link-card--favicon"
+            href="https://www.figma.com/file/aFvwvTZuksD0JTo6yFXyUz/STENN-(Task-Tracker)"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="case-link-card__media" aria-hidden="true">
+              <img src="https://www.google.com/s2/favicons?domain=www.figma.com&amp;sz=128" alt="" width="24" height="24" decoding="async" />
+            </span>
+            <span class="case-link-card__body">
+              <span class="case-link-card__title">Исходный файл в Figma</span>
+              <span class="case-link-card__meta">Проект STENN (Task-Tracker)</span>
+              <span class="case-link-card__url">figma.com/file/.../STENN-(Task-Tracker)</span>
+            </span>
+          </a>
+        </div>
       </div>
     </main>
 
@@ -732,32 +902,7 @@
                     </div>
                   </a>
                 </article>
-                <article class="projects-carousel__item">
-                  <a class="portfolio-card" href="task-tracker.html">
-                    <div class="portfolio-card__body">
-                      <h3 class="portfolio-card__title">Таск-трекер для бек-офис системы</h3>
-                      <p class="portfolio-card__summary">
-                        Интерфейс для планирования и распределения задач в операционном отделе: общий пул, личный ToDo, обзор по
-                        исполнителям; вкладки, фильтры, виды доска / список / таблица, Drag&amp;Drop.
-                      </p>
-                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
-                        <li class="portfolio-card__tag">Product Design</li>
-                        <li class="portfolio-card__tag">Web App</li>
-                      </ul>
-                    </div>
-                    <div class="portfolio-card__cover" aria-hidden="true">
-                      <img
-                        class="portfolio-card__image"
-                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                        data-defer-src="../assets/task-tracker/cover.webp"
-                        alt=""
-                        width="400"
-                        height="225"
-                        decoding="async"
-                      />
-                    </div>
-                  </a>
-                </article>
+                
                 <article class="projects-carousel__item">
                   <a class="portfolio-card" href="manu-game-maker.html">
                     <div class="portfolio-card__body">
@@ -784,7 +929,32 @@
                     </div>
                   </a>
                 </article>
-                
+                <article class="projects-carousel__item">
+                  <a class="portfolio-card" href="lunacy.html">
+                    <div class="portfolio-card__body">
+                      <h3 class="portfolio-card__title">Графический редактор Lunacy</h3>
+                      <p class="portfolio-card__summary">
+                        Работа над интерфейсом Lunacy в команде Icons8: user flow, сложные прототипы, улучшение функциональности и
+                        интерфейсной логики.
+                      </p>
+                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
+                        <li class="portfolio-card__tag">UX/UI</li>
+                        <li class="portfolio-card__tag">Desktop App</li>
+                      </ul>
+                    </div>
+                    <div class="portfolio-card__cover" aria-hidden="true">
+                      <img
+                        class="portfolio-card__image"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                        data-defer-src="../assets/lunacy/cover.webp"
+                        alt=""
+                        width="400"
+                        height="225"
+                        decoding="async"
+                      />
+                    </div>
+                  </a>
+                </article>
                 <article class="projects-carousel__item">
                   <a class="portfolio-card" href="mobile-clinic-app.html">
                     <div class="portfolio-card__body">
@@ -902,7 +1072,7 @@
       <div class="footer__inner">
         <span class="footer__chunk footer__chunk--date">© 2026<span class="footer__sep" aria-hidden="true"> · </span></span>
         <span class="footer__chunk footer__chunk--main">Дизайн и разработка сайта — Николай Мамадаев</span>
-        <span class="footer__chunk footer__chunk--meta footer__attr"><span class="footer__sep" aria-hidden="true"> · </span><a href="../cases/design-system.html">Design System</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../cookie-policy.html">Политика cookie</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../old-site/">Старая версия сайта</a></span>
+        <span class="footer__chunk footer__chunk--meta footer__attr"><span class="footer__sep" aria-hidden="true"> · </span><a href="../cases/design-system.html">Design System</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../cookie-policy.html">Политика cookie</a></span>
       </div>
     </footer>
 
@@ -924,3 +1094,6 @@
 
   </body>
 </html>
+
+
+

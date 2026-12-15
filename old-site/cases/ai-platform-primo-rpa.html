@@ -7,7 +7,7 @@
       name="description"
       content="Кейс: интерфейс AI Server в Primo RPA — OCR на корпоративных документах, дообучение моделей, skills, UX/UI."
     />
-    <title>AI Server в Primo RPA — кейс (черновик 2)</title>
+    <title>AI Server в Primo RPA — кейс</title>
     <script>
       (function () {
         var FONT_CSS = {
@@ -286,69 +286,359 @@
         <div class="case-block" id="obzor">
           <h2>Обзор</h2>
           <p class="section__prose">
-            Внутри компании появился сервис, который заметно улучшил работу с моделями для распознавания текста на документах: загрузка датасета из документов компании, разметка полей, обучение модели и дальнейшее использование модели в других продуктах. Такой подход давал более высокое качество распознавания и соответствовал требованиям безопасности — данные оставались внутри контура компании. Уже в ходе работы в продукте появился функционал дообучения (fine-tuning) базовых нейросетей под задачи компании и работы со скилами: суммаризация, извлечение, генерация и другие сценарии.
+            Продукт AI Server разворачивается на внутренних серверах клиентов. Он позволяет использовать нейросети во внутреннем контуре компании и настраивается через веб-интерфейс.
           </p>
           <p class="section__prose">
-            В проект меня пригласили как UX/UI дизайнера: интерфейс до этого собирали разработчики своими силами. В результате работы у сервиса снизился порог входа — продуктом могли пользоваться существенно больше людей без специальной подготовки в области ИИ и OCR.
+            Меня пригласили на проект как UX/UI-дизайнера. Продукт был в активной стадии тестирования; по обратной связи от клиентов стало ясно, что настройка слишком сложна: с ней справляются только эксперты и команда внедрения Primo RPA. Сложная настройка снижала привлекательность продукта и тормозила масштабирование.
+          </p>
+          <p class="section__prose">
+            Передо мной стояла задача упростить настройку и снизить порог входа, разгрузить техподдержку и отдел внедрения — чтобы клиенты могли самостоятельно настраивать сервис под свои задачи.
           </p>
           <aside class="case-callout" data-callout>
             <span class="case-callout__emoji case-callout__emoji--pulse" aria-hidden="true">✅</span>
             <div class="case-callout__content">
               <p>
-                Главный эффект для бизнеса — не «красивая картинка», а возможность масштабировать решение: меньше зависимости от узкого круга экспертов и отдела внедрения на каждом шаге.
+                Бизнес ставил цель — упростить настройку AI Server и сделать продукт доступнее для клиента. От меня ждали интерфейса, в котором настройку можно пройти без постоянной помощи поддержки и внедрения.
               </p>
             </div>
           </aside>
+          <p class="section__prose">
+            Ниже — погружение в продукт, примеры выполненных задач и паттерны интерфейса.
+          </p>
         </div>
 
-        <div class="case-block" id="bylo-stalo">
-          <h2>Было и стало</h2>
+        <div class="case-block" id="pogruzhenie">
+          <h2>Погружение</h2>
           <p class="section__prose">
-            Сервис был собран на <a href="https://ant.design/components/overview" target="_blank" rel="noopener noreferrer">Ant Design</a> под React с визуальной темой <a href="https://templates.iqonic.design/hope-ui/html/dist/" target="_blank" rel="noopener noreferrer">Hope UI</a> для Bootstrap. У компании уже было несколько веб-продуктов с задачей унифицировать и освежить интерфейс, поэтому в разработке опирались на компоненты этих систем.
-          </p>
-          <aside class="case-callout" data-callout>
-            <span class="case-callout__emoji" aria-hidden="true">⚠️</span>
-            <div class="case-callout__content">
-              <p>
-                Ключевая боль — настройка проекта: много шагов и мелких задач, три типа проектов с разными сценариями настройки. От создания проекта до реального использования уходило много времени, часто требовалась помощь отдела внедрения. Запутанная навигация и дублирование функционала снижали продуктивность и не давали выйти на широкую аудиторию.
-              </p>
-            </div>
-          </aside>
-          <p class="section__prose">
-            Я погрузился в продукт и вместе с командой детально разобрал весь функционал.
+            Работу начал со знакомства с командой: кто за продукт, кто за внедрение, как всё устроено сейчас. Пообщался с экспертами по настройке, разделил ключевые и вспомогательные сценарии, собрал визуализацию поведения пользователя. Плотно работал с разработкой и искал, где интерфейс можно упростить и ускорить настройку.
           </p>
           <aside class="case-callout" data-callout>
             <span class="case-callout__emoji case-callout__emoji--pulse" aria-hidden="true">✨</span>
             <div class="case-callout__content">
               <p>
-                <strong>Мой опыт в ИИ</strong> и в веб-платформах со схожей логикой сильно ускорил работу: проще было синхронизироваться с разработкой и не теряться в терминологии домена.
+                Мой опыт в ИИ и в похожих веб-платформах помог быстрее разобраться в домене и говорить с разработкой на одном языке.
               </p>
             </div>
           </aside>
           <p class="section__prose">
-            По текущим сценариям собрал юзерфлоу: они показали команде, где в интерфейсе и в маршрутах пользователя возникает путаница. На этой основе переработали сами процессы настройки: часть функций автоматизировали и спрятали, чтобы снизить риск ошибок и убрать лишнюю рутину.
+            Продукт уже использовали клиенты, поэтому нельзя было остановить разработку и пересобрать интерфейс целиком. Пришлось решать, в каком порядке и какие части трогать в редизайне. Самые крупные изменения встраивал в текущий план разработки, без отрыва от релизов.
           </p>
           <p class="section__prose">
-            Новый подход изменил и восприятие продукта, и процесс настройки. Интерфейс ведёт по этапам настройки, при этом не ломает привычные сценарии: полностью линейный визард здесь невозможен — пользователю всё равно нужно возвращаться назад и уточнять параметры ради качества результата.
+            Прорабатывать изменения в интерфейсе нужно было с учётом используемого фреймворка. На тот момент это был
+            <a href="https://ant.design/components/overview" target="_blank" rel="noopener noreferrer">Ant Design</a> под React со стилизацией под
+            <a href="https://templates.iqonic.design/hope-ui/html/dist/" target="_blank" rel="noopener noreferrer">Hope UI</a>.
           </p>
-          <h3>Вопросы к команде по текущему состоянию</h3>
-          <p class="section__prose">Ответы помогут зафиксировать эффект от внедрения в цифрах и фактах.</p>
-          <ul>
-            <li>Сократилось ли количество обращений в поддержку.</li>
-            <li>Получается ли у пользователей самостоятельно пройти настройку проекта от начала до конца.</li>
-            <li>Позволяет ли новый интерфейс заводить новые типы проектов, опираясь на уже заложенные паттерны.</li>
-          </ul>
+          <p class="section__prose">
+            Новые компоненты приходилось придумывать только в крайних случаях, в приоритете было переиспользовать уже существующую библиотеку. По итоговым экранам это видно: интерфейс в основном собран из готовых блоков, а не с нуля.
+          </p>
         </div>
 
-        <div class="case-block" id="patterns">
-          <h2>Паттерны интерфейса</h2>
+        <div class="case-block" id="zadachi">
+          <h2>Выполненные задачи</h2>
           <p class="section__prose">
-            Ниже — ключевые зоны продукта: как они поддерживают сценарии обучения и работы с моделью и чем отличаются от прежнего подхода.
+            Фрагменты интерфейса, которые я переработал или собрал почти с нуля. Ниже — отдельные задачи из проекта, которые хотелось показать в портфолио, а не обзор всего продукта.
           </p>
 
-          <h3>Сопоставление полей (маппинг)</h3>
+          <h3>Главная навигация сервиса</h3>
           <p class="section__prose">
-            Маппинг связывает поля документа с целевой структурой данных. Важно было сделать связь наглядной и обратимой, чтобы пользователь не терял контекст при правках.
+            В сервисе стояла привычная для админок схема: слева боковое меню, справа контент. На скриншоте видно, что такая структура страницы неэффективно использовала доступное рабочее пространство на экране. Если открыть проект, слева окажется навигация по разделам проекта — вперемешку с главной, и это путает пользователя. Эту ситуацию нужно было исправить.
+          </p>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/main.webp"
+              alt="Предыдущая главная навигация сервиса AI Server"
+              width="2520"
+              height="1680"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Предыдущая навигация</figcaption>
+          </figure>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/main-new.webp"
+              alt="Обновлённая главная навигация сервиса AI Server"
+              width="1920"
+              height="1080"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Обновлённая навигация</figcaption>
+          </figure>
+          <p class="section__prose">
+            Обновлённая навигация стала компактной и всё так же привычна большинству пользователей. Для контентной части пространства стало значительно больше. Как будет видно дальше, у проектов внутри появится отдельная навигация, которая не будет перекрывать главную. При этом улучшилась эстетическая составляющая дизайна сервиса.
+          </p>
+          <h3>Навигация внутри конкретного проекта</h3>
+          <p class="section__prose">
+            У пользователя остаётся доступ и к навигации внутри проекта, и к главной навигации сервиса. Разные типы проекта содержат разное количество пунктов, и такое решение позволяет удачно их разместить.
+          </p>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/nav-project-nlp.webp"
+              alt="Навигация внутри NLP-проекта и главная навигация сервиса"
+              width="1920"
+              height="302"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>NLP-проект</figcaption>
+          </figure>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/nav-project-ocr.webp"
+              alt="Навигация внутри OCR-проекта и главная навигация сервиса"
+              width="1920"
+              height="302"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>OCR-проект</figcaption>
+          </figure>
+          <p class="section__prose">
+            Отдельно отмечу идею с формой пунктов навигации. По виду она мягко подсказывает, что настройку удобнее проходить по шагам, но разделы по-прежнему работают как обычные табы: можно переключаться в любом порядке.
+          </p>
+          <figure class="case-media">
+            <img
+              src="../assets/ai-platform-primo-rpa/nav-secondary-detail_view.webp"
+              alt="Вторичная навигация проекта со стрелочной формой пунктов"
+              width="924"
+              height="101"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Форма пунктов навигации</figcaption>
+          </figure>
+          <h3>Редактор разметки датасета</h3>
+          <p class="section__prose">
+            На этом экране проводят больше всего времени. Разметка полей на сотнях изображений — монотонная работа, но от неё зависит, насколько качественными будут данные для обучения модели. Прежний редактор сильно выбивался из общего стиля сервиса: выглядел перегруженно и местами сбивал с толку, особенно в работе с полями.
+          </p>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/dataset-editor-old.webp"
+              alt="Редактор датасета — предыдущая версия для сравнения"
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Предыдущая версия редактора датасета</figcaption>
+          </figure>
+          <p class="section__prose">
+            Я разобрал редактор на микросценарии, выстроил их по приоритету и связке между собой. С командой обсудили, как сделать поведение пользователя плавнее и понятнее. В новой структуре страницы заложил место под новый функционал и те же паттерны, что в остальном сервисе. Дизайн редактора привёл к общей стилистике.
+          </p>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/dataset-editor.webp"
+              alt="Редактор датасета — текущая версия интерфейса"
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Обновлённая версия редактора датасета</figcaption>
+          </figure>
+          <p class="section__prose">
+            На схематическом наброске видно, что страница стала симметричной: почти всё пространство уходит на размечаемое изображение. Действия сгруппированы по панелям — нужную функцию проще найти.
+          </p>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/dataset_editor-wireframe-default_mode.webp"
+              alt="Вайрфрейм редактора датасета — режим по умолчанию"
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Каркас: режим по умолчанию</figcaption>
+          </figure>
+          <p class="section__prose">
+            Добавил режим «Во весь экран». Продвинутые пользователи обычно прячут лишние панели и работают с разметкой через горячие клавиши и нижнюю панель. Боковые панели можно свернуть, когда нужно больше места под изображение — на небольших мониторах это особенно имеет значение.
+          </p>
+          <figure class="case-media case-media-gallery case-media-gallery--wide" style="--case-gallery-cols: 2">
+            <div class="case-media-gallery__grid">
+              <div class="case-media-gallery__item">
+                <img
+                  src="../assets/ai-platform-primo-rpa/full-screen-mode-with-panels.webp"
+                  alt="Полноэкранный режим с боковыми панелями"
+                  loading="lazy"
+                  decoding="async"
+                  data-image-viewer
+                />
+              </div>
+              <div class="case-media-gallery__item">
+                <img
+                  src="../assets/ai-platform-primo-rpa/full-screen-mode-zen.webp"
+                  alt="Полноэкранный режим без отвлекающих панелей"
+                  loading="lazy"
+                  decoding="async"
+                  data-image-viewer
+                />
+              </div>
+            </div>
+            <figcaption>Вид редактора в режиме «Во весь экран»</figcaption>
+          </figure>
+          <figure class="case-media case-media-gallery case-media-gallery--wide" style="--case-gallery-cols: 2">
+            <div class="case-media-gallery__grid">
+              <div class="case-media-gallery__item">
+                <img
+                  src="../assets/ai-platform-primo-rpa/dataset_editor-wireframe-zen_mode-both_panels.webp"
+                  alt="Вайрфрейм zen mode — обе панели"
+                  loading="lazy"
+                  decoding="async"
+                  data-image-viewer
+                />
+              </div>
+              <div class="case-media-gallery__item">
+                <img
+                  src="../assets/ai-platform-primo-rpa/dataset_editor-wireframe-zen_mode.webp"
+                  alt="Вайрфрейм zen mode"
+                  loading="lazy"
+                  decoding="async"
+                  data-image-viewer
+                />
+              </div>
+              <div class="case-media-gallery__item">
+                <img
+                  src="../assets/ai-platform-primo-rpa/dataset_editor-wireframe-zen_mode-left_panel.webp"
+                  alt="Вайрфрейм zen mode — левая панель"
+                  loading="lazy"
+                  decoding="async"
+                  data-image-viewer
+                />
+              </div>
+              <div class="case-media-gallery__item">
+                <img
+                  src="../assets/ai-platform-primo-rpa/dataset_editor-wireframe-zen_mode-right_panel.webp"
+                  alt="Вайрфрейм zen mode — правая панель"
+                  loading="lazy"
+                  decoding="async"
+                  data-image-viewer
+                />
+              </div>
+            </div>
+            <figcaption>Варианты рабочего вида в режиме «На весь экран»</figcaption>
+          </figure>
+          <p class="section__prose">
+            Нижняя панель позволяет переключаться между изображениями и выполнять быстрые действия.
+          </p>
+          <figure class="case-media case-media--content">
+            <img
+              src="../assets/ai-platform-primo-rpa/dataset_editor-main_toolbar.webp"
+              alt="Главная панель инструментов редактора датасета"
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Нижняя панель инструментов</figcaption>
+          </figure>
+
+          <h3>Карточки настройки обучения модели</h3>
+          <p class="section__prose">
+            После разметки датасета модель можно дообучить (fine-tuning). Мы с командой, как обычно, разобрали все действия пользователя для этой задачи. Сделали несколько вариантов компоновки этой страницы; самым удачным оказался вариант с лентой из карточек.
+          </p>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/in_project-learn-overview.webp"
+              alt="Обзор карточек настройки обучения в проекте"
+              width="1920"
+              height="740"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Вид раздела обучения моделей</figcaption>
+          </figure>
+          <p class="section__prose">
+            В начале ленты у пользователя карточка с настройкой обучения: через неё видно результат разметки активного датасета, задают параметры и запускают fine-tuning.
+          </p>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/in_project-learn-card-new.webp"
+              alt="Карточка настройки обучения"
+              width="1306"
+              height="1104"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Карточка настройки обучения</figcaption>
+          </figure>
+          <p class="section__prose">
+            В карточке отдельный блок с оценкой качества разметки датасета и блок с параметрами перед запуском обучения.
+          </p>
+          <aside class="case-callout" data-callout>
+            <span class="case-callout__emoji case-callout__emoji--pulse" aria-hidden="true">⭐</span>
+            <div class="case-callout__content">
+              <p>
+                Матрица оценки качества датасета получилась и наглядной, и компактной.
+              </p>
+            </div>
+          </aside>
+          <p class="section__prose">
+            Под каждый запущенный процесс ниже появится отдельная карточка. Можно завести несколько процессов с разными параметрами и потом сравнить, какая конфигурация сработала лучше.
+          </p>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/in_project-learn-card-learning_process.webp"
+              alt="Карточка процесса обучения модели"
+              width="1306"
+              height="1066"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Карточка процесса обучения</figcaption>
+          </figure>
+          <p class="section__prose">
+            Внутри карточки информация и действия разнесены по логическим блокам. Мы рассматривали разные варианты компоновки и в итоге зафиксировали схему, которая оказалась удобнее остальных.
+          </p>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/in_project-learn-card-learning_process_wireframe.webp"
+              alt="Вайрфрейм карточки процесса обучения"
+              width="1306"
+              height="1066"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Вайрфрейм карточки процесса обучения</figcaption>
+          </figure>
+          <p class="section__prose">
+            Карточки могут быть свёрнуты. Для удобства в шапку вынесены название и статус.
+          </p>
+          <figure class="case-media case-media--content">
+            <img
+              src="../assets/ai-platform-primo-rpa/in_project-learn-card-сollapsed.webp"
+              alt="Свёрнутая карточка настройки обучения"
+              width="1306"
+              height="102"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Свёрнутая карточка</figcaption>
+          </figure>
+          <p class="section__prose">
+            После проработки этих карточек появились паттерны, которые потом использовались в других разделах продукта. Так проще держать интерфейс в едином стиле.
+          </p>
+
+          <h3>Настройка параметров полей</h3>
+          <p class="section__prose">
+            На одной из страниц раздела проекта нужно было дать возможность настроить уникальные параметры полей для датасета. Редактору требовалась большая область под изображение (скан документа), могло быть десятки полей, у каждого — свои зависимые параметры и типы.
+          </p>
+          <p class="section__prose">
+            На видео — работа прототипа готового решения.
           </p>
           <figure class="case-media" style="margin: 0.85rem 0 1.2rem">
             <div class="case-video-shell">
@@ -367,141 +657,16 @@
             </div>
             <figcaption>Сопоставление полей в интерфейсе</figcaption>
           </figure>
-
-          <h3>Датасет, обучение и контроль качества</h3>
           <p class="section__prose">
-            Редактор датасета, запуск обучения и экраны качества образуют один ментальный путь: подготовка данных → обучение → проверка результата.
-          </p>
-          <aside class="case-callout" data-callout>
-            <span class="case-callout__emoji" aria-hidden="true">➡️</span>
-            <div class="case-callout__content">
-              <p>
-                Рядом вынесены кадры «до / после» редактора датасета — по ним видно, как упростили визуальную иерархию и опорные действия на экране.
-              </p>
-            </div>
-          </aside>
-          <figure class="case-media case-media--wide">
-            <img
-              src="../assets/ai-platform-primo-rpa/dataset-editor.webp"
-              alt="Редактор датасета — текущая версия интерфейса"
-              width="1200"
-              height="675"
-              loading="lazy"
-              decoding="async"
-              data-image-viewer
-            />
-            <figcaption>Редактор датасета — текущая версия</figcaption>
-          </figure>
-          <figure class="case-media case-media--wide">
-            <img
-              src="../assets/ai-platform-primo-rpa/dataset-editor-old.webp"
-              alt="Редактор датасета — предыдущая версия для сравнения"
-              width="1200"
-              height="675"
-              loading="lazy"
-              decoding="async"
-              data-image-viewer
-            />
-            <figcaption>Предыдущая версия редактора</figcaption>
-          </figure>
-          <figure class="case-media case-media--wide">
-            <img
-              src="../assets/ai-platform-primo-rpa/dataset-lerning.webp"
-              alt="Экран обучения модели по датасету"
-              width="1200"
-              height="675"
-              loading="lazy"
-              decoding="async"
-              data-image-viewer
-            />
-            <figcaption>Обучение по датасету</figcaption>
-          </figure>
-          <figure class="case-media case-media--wide">
-            <img
-              src="../assets/ai-platform-primo-rpa/dataset-quality.webp"
-              alt="Контроль качества модели после обучения"
-              width="1200"
-              height="675"
-              loading="lazy"
-              decoding="async"
-              data-image-viewer
-            />
-            <figcaption>Качество и проверка результата</figcaption>
-          </figure>
-
-          <h3>Inference в проекте</h3>
-          <p class="section__prose">
-            Отдельный фокус — запуск и контроль модели внутри проекта: пользователь должен понимать состояние прогона и не терять связь с остальными настройками.
-          </p>
-          <figure class="case-media case-media--wide">
-            <img
-              src="../assets/ai-platform-primo-rpa/in-project-inference.webp"
-              alt="Интерфейс inference модели внутри проекта"
-              width="1200"
-              height="675"
-              loading="lazy"
-              decoding="async"
-              data-image-viewer
-            />
-            <figcaption>Inference в проекте</figcaption>
-          </figure>
-          <figure class="case-media" data-case-tall-media data-case-tall-width="wide">
-            <div class="case-media-tall" data-case-tall-root>
-              <div class="case-media-tall__clip" id="ai-case-tall-inference-full" data-case-tall-clip>
-                <img
-                  src="../assets/ai-platform-primo-rpa/in-project-inference-full.webp"
-                  alt="Inference в проекте — полный экран интерфейса"
-                  width="1200"
-                  loading="lazy"
-                  decoding="async"
-                  data-image-viewer
-                />
-                <div class="case-media-tall__fog" aria-hidden="true"></div>
-              </div>
-              <div class="case-media-tall__actions">
-                <button
-                  type="button"
-                  class="case-media-tall__btn btn btn--ghost btn--flat"
-                  data-case-tall-toggle
-                  aria-expanded="false"
-                  aria-controls="ai-case-tall-inference-full"
-                >
-                  <span class="case-media-tall__btn-chev" aria-hidden="true"></span>
-                  <span data-case-tall-label-more>Развернуть</span>
-                  <span data-case-tall-label-less hidden>Свернуть</span>
-                </button>
-              </div>
-            </div>
-            <figcaption>Полный вертикальный кадр экрана inference</figcaption>
-          </figure>
-          <figure class="case-media case-media--wide">
-            <img
-              src="../assets/ai-platform-primo-rpa/in-project-inference-old.webp"
-              alt="Предыдущая версия экрана inference в проекте"
-              width="1200"
-              height="675"
-              loading="lazy"
-              decoding="async"
-              data-image-viewer
-            />
-            <figcaption>Предыдущая версия inference</figcaption>
-          </figure>
-
-          <aside class="case-callout" data-callout>
-            <span class="case-callout__emoji case-callout__emoji--pulse" aria-hidden="true">⭐</span>
-            <div class="case-callout__content">
-              <p>
-                Полноэкранный режим и отдельное окно импорта закрывают задачи вне основного контекста проекта: можно сфокусироваться на процессе или, наоборот, держать под рукой панели — ниже три варианта компоновки.
-              </p>
-            </div>
-          </aside>
-
-          <h3>Полноэкранный режим и импорт</h3>
-          <p class="section__prose">
-            Речь не о «длинных задачах», а о процессах в отдельном контексте: одни до завершения блокируют работу с проектом, другие идут параллельно в отдельном окне, и при этом можно продолжать настраивать параметры проекта. Функционал вынесли в отдельное окно, потому что точек входа в такие задачи было несколько, а обычной модалки было недостаточно — нужно было пройти отдельный процесс в стороне и затем вернуться к настройкам проекта. Такой подход сократил объём разработки и тестирования.
+            Интерфейс получился компактным и лаконичным. Механика не считывается с первого взгляда, но после короткого обучения пользователю в нём комфортно.
           </p>
           <p class="section__prose">
-            Ниже — три варианта полноэкранного холста: импорт в отдельном окне, режим с панелями и минималистичный «zen».
+            Редактор для меня оказался интересной и сложной задачей: было много черновиков и вариантов поведения. В финале остался вариант, который закрывал все требования, которые мы с командой сформулировали.
+          </p>
+
+          <h3>Модальные окна на отдельном экране</h3>
+          <p class="section__prose">
+            В сервисе часть задач нужно выполнять параллельно с остальной работой. Для таких сценариев сделали так: модальное окно открывается на отдельной странице.
           </p>
           <figure class="case-media case-media--wide">
             <img
@@ -513,65 +678,64 @@
               decoding="async"
               data-image-viewer
             />
-            <figcaption>Импорт в модальном окне</figcaption>
+            <figcaption>Импорт датасета в модальном окне</figcaption>
           </figure>
-          <figure class="case-media case-media--wide">
-            <img
-              src="../assets/ai-platform-primo-rpa/full-screen-mode-with-panels.webp"
-              alt="Полноэкранный режим с боковыми панелями"
-              width="1200"
-              height="675"
-              loading="lazy"
-              decoding="async"
-              data-image-viewer
-            />
-            <figcaption>Полноэкранный режим с панелями</figcaption>
-          </figure>
-          <figure class="case-media case-media--wide">
-            <img
-              src="../assets/ai-platform-primo-rpa/full-screen-mode-zen.webp"
-              alt="Полноэкранный режим без отвлекающих панелей"
-              width="1200"
-              height="675"
-              loading="lazy"
-              decoding="async"
-              data-image-viewer
-            />
-            <figcaption>Минимальный режим без лишнего chrome</figcaption>
-          </figure>
-
-          <h3>Дальнейшее развитие</h3>
           <p class="section__prose">
-            В дорожной карте оставались отдельные крупные куски: сценарии вокруг LLM (списки, статусы, действия), пошаговый мастер обучения с прогрессом и отменой, а также полноценный контур OCR с разметкой регионов и превью качества на странице. Они не входили в минимальный набор для первого промышленного релиза интерфейса, но заложенные паттерны должны их принять без ломки навигации.
+            На странице проекта отображается заглушка: процесс идёт, рядом кнопка перехода к нему.
           </p>
-        </div>
-
-        <div class="case-block" id="process">
-          <h2>Процесс и передача</h2>
+          <figure class="case-media case-media--content">
+            <img
+              src="../assets/ai-platform-primo-rpa/fullscreen_modal-in_project-import_dataset.webp"
+              alt="Импорт датасета внутри проекта"
+              width="1920"
+              height="740"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Импорт датасета внутри проекта</figcaption>
+          </figure>
           <p class="section__prose">
-            Работа шла через регулярные синхронизации с разработкой: макеты, спецификации и поэтапный handoff во фронт. После моего выхода из проекта команда искала следующего дизайнера и выстраивала онбординг по уже оформленным артефактам и правилам компоновки.
+            Такие заглушки есть в нескольких разделах проекта — в зависимости от того, можно ли с ним работать, пока задача активна.
           </p>
           <aside class="case-callout" data-callout>
-            <span class="case-callout__emoji" aria-hidden="true">💡</span>
+            <span class="case-callout__emoji case-callout__emoji--pulse" aria-hidden="true">💡</span>
             <div class="case-callout__content">
               <p>
-                Для следующего дизайнера важнее всего опереться на юзерфлоу и решения по настройке проектов — там сосредоточена основная сложность домена.
+                Пользователь может открыть окно с процессом в соседней вкладке и следить за прогрессом. В другой вкладке или окне продолжает работу с проектом в доступных разделах.
               </p>
             </div>
           </aside>
-          <h3>Вопросы следующему дизайнеру</h3>
-          <ul>
-            <li>Что оказалось неочевидным в первые две недели в проекте.</li>
-            <li>Какие артефакты и правила передачи пригодились больше всего.</li>
-            <li>Что пришлось пересобрать и по какой причине.</li>
-            <li>Как в трёх предложениях описать текущее состояние UX.</li>
-          </ul>
+          <p class="section__prose">
+            Такой вариант оказался технически проще, чем точечно блокировать кнопки на отдельных страницах.
+          </p>
+
+        </div>
+
+        <div class="case-block" id="process">
+          <h2>Передача в разработку</h2>
+          <p class="section__prose">
+            Раз в неделю команда собиралась на обсуждение дизайна. Созвоны были длительными, но продуктивными. На неделю формировали список задач для дизайна, приоритеты и сроки подстраивали под планы релизов.
+          </p>
+          <p class="section__prose">
+            Я делал дизайн в Figma, в разработку передавал ссылки на готовые юзерфлоу. Отдельную дизайн-систему или UI-kit не заводили: в продукте уже был готовый фреймворк.
+          </p>
+          <p class="section__prose">
+            Время от времени созванивался с верстальщиком тет-а-тет, если нужно уточнить детали по макетам или объяснить поведение интерфейса. После вёрстки давал фидбэк на правки, чтобы результат не отличался от задуманного поведения и вида интерфейса.
+          </p>
+        </div>
+
+        <div class="case-block" id="smena-dizaynera">
+          <h2>Смена дизайнера</h2>
+          <p class="section__prose">
+            Проект вёл параллельно с другими, нагрузку приходилось распределять. В компанию наняли нового дизайнера — моя задача была ввести её в курс дела и курировать результат по задачам. После адаптации работа над проектом полностью перешла под её ответственность.
+          </p>
         </div>
 
         <div class="case-block" id="zaklyuchenie">
           <h2>Итог</h2>
           <p class="section__prose">
-            Интерфейс AI Server в Primo RPA перевели от «инженерного интерфейса разработчиков» к продукту с понятной логикой настройки и сопровождения пользователя. Упор на юзерфлоу и автоматизацию рутины снял часть нагрузки с внедрения и открыл дорогу к более широкому использованию внутри компании и у клиентов.
+            Интерфейс Primo RPA AI Server стал выглядеть консистентно. С ним могут работать пользователи, которые ещё не эксперты в области ИИ. Для будущих изменений в интерфейсе заложена возможность наращивать функционал без больших переделок.
           </p>
         </div>
       </div>
@@ -754,32 +918,7 @@
                     </div>
                   </a>
                 </article>
-                <article class="projects-carousel__item">
-                  <a class="portfolio-card" href="ai-platform-primo-rpa.html">
-                    <div class="portfolio-card__body">
-                      <h3 class="portfolio-card__title">Платформа для работы с AI</h3>
-                      <p class="portfolio-card__summary">
-                        Интерфейс для обучения и использования AI‑моделей в бизнес‑процессах: работа с данными, сценариями
-                        автоматизации и Smart OCR.
-                      </p>
-                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
-                        <li class="portfolio-card__tag">UX/UI</li>
-                        <li class="portfolio-card__tag">Web App</li>
-                      </ul>
-                    </div>
-                    <div class="portfolio-card__cover" aria-hidden="true">
-                      <img
-                        class="portfolio-card__image"
-                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                        data-defer-src="../assets/ai-platform-primo-rpa/cover.webp"
-                        alt=""
-                        width="400"
-                        height="225"
-                        decoding="async"
-                      />
-                    </div>
-                  </a>
-                </article>
+                
                 <article class="projects-carousel__item">
                   <a class="portfolio-card" href="task-tracker.html">
                     <div class="portfolio-card__body">
@@ -975,7 +1114,7 @@
       <div class="footer__inner">
         <span class="footer__chunk footer__chunk--date">© 2026<span class="footer__sep" aria-hidden="true"> · </span></span>
         <span class="footer__chunk footer__chunk--main">Дизайн и разработка сайта — Николай Мамадаев</span>
-        <span class="footer__chunk footer__chunk--meta footer__attr"><span class="footer__sep" aria-hidden="true"> · </span><a href="../cases/design-system.html">Design System</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../cookie-policy.html">Политика cookie</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../old-site/">Старая версия сайта</a></span>
+        <span class="footer__chunk footer__chunk--meta footer__attr"><span class="footer__sep" aria-hidden="true"> · </span><a href="../cases/design-system.html">Design System</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../cookie-policy.html">Политика cookie</a></span>
       </div>
     </footer>
 

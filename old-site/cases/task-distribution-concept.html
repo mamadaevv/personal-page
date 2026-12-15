@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
-      content="Кейс: плагин колоночного вида для Obsidian — дизайн и UX плагина для заметок."
+      content="Кейс: концепт сервиса распределения задач — прозрачность процессов и командная работа."
     />
-    <title>Колоночный вид для Obsidian — кейс</title>
+    <title>Концепт сервиса распределения задач — кейс</title>
     <script>
       (function () {
         var FONT_CSS = {
@@ -78,8 +78,6 @@
     <script type="module" src="../js/main.js"></script>
 
 
-        <link rel="stylesheet" href="../vendor/plyr/plyr.css" />
-
     <style>
       .case-article {
         max-width: 48rem;
@@ -89,11 +87,6 @@
         margin: 2rem 0 0.75rem;
         font-size: clamp(1.15rem, 2vw, 1.35rem);
         font-weight: 700;
-        color: var(--text);
-      }
-      .case-article h3 {
-        font-size: 1.05rem;
-        font-weight: 600;
         color: var(--text);
       }
       .case-article .section__prose {
@@ -251,57 +244,30 @@
 
 <main id="case-main" class="section section--tight">
       <div class="section__inner case-article">
-        <p class="hero__eyebrow">Obsidian · Plugin</p>
-        <h1 class="case-page__h1">Колоночный вид — плагин для Obsidian</h1>
-        <p class="case-page__sub">Дизайн и разработка интерфейса для многоколоночной работы с заметками</p>
-
-        <p class="section__prose">
-          <!-- Здесь будет введение -->
+        <p class="hero__eyebrow">UX/UI · Analytics</p>
+        <h1 class="case-page__h1">Концепт сервиса распределения задач</h1>
+        <p class="case-page__sub">
+          Продуктовый концепт: постановка, распределение и отслеживание задач с акцентом на прозрачность процессов и удобство командной работы.
         </p>
-
-        <h2 id="context">Контекст</h2>
         <p class="section__prose">
-          <!-- Контекст проекта -->
+          Задача концепта — показать, как команда видит поток работ без «чёрных ящиков»: кто что взял, где узкие места и какие статусы критичны для следующего шага.
         </p>
-
-        <h2 id="task">Задача</h2>
         <p class="section__prose">
-          <!-- Описание задачи -->
+          Детальный кейс появится здесь позже; страница уже связана с карточкой в портфолио на сайте.
         </p>
-
-        <h2 id="solution">Решение</h2>
-        <p class="section__prose">
-          <!-- Что было сделано -->
-        </p>
-
-        <h3>Фильтр использования</h3>
-        <figure class="case-media">
-          <div class="case-video-shell">
-            <video controls preload="metadata" playsinline poster="../assets/obsidian-plugin-columns-view/filter use.webp" data-case-video-player style="display: block; width: 100%; height: auto">
-              <source src="../assets/obsidian-plugin-columns-view/filter use.webm" type="video/webm" />
-              <source src="../assets/obsidian-plugin-columns-view/filter use.mp4" type="video/mp4" />
-              Ваш браузер не поддерживает видео.
-            </video>
-          </div>
-          <figcaption>Фильтрация заметок в колоночном виде.</figcaption>
+        <h2>Обложка</h2>
+        <figure class="case-media case-media--wide">
+          <img
+            src="../assets/task-distribution-concept/cover.webp"
+            alt="Концепт сервиса распределения задач — обложка кейса"
+            width="1200"
+            height="675"
+            loading="lazy"
+            decoding="async"
+            data-image-viewer
+          />
+          <figcaption>Текущее превью для карточки портфолио</figcaption>
         </figure>
-
-        <h3>Конфигурация отображения</h3>
-        <figure class="case-media">
-          <div class="case-video-shell">
-            <video controls preload="metadata" playsinline poster="../assets/obsidian-plugin-columns-view/view configure.webp" data-case-video-player style="display: block; width: 100%; height: auto">
-              <source src="../assets/obsidian-plugin-columns-view/view configure.webm" type="video/webm" />
-              <source src="../assets/obsidian-plugin-columns-view/view configure.mp4" type="video/mp4" />
-              Ваш браузер не поддерживает видео.
-            </video>
-          </div>
-          <figcaption>Настройка колонок и отображения.</figcaption>
-        </figure>
-
-        <h2 id="result">Результат</h2>
-        <p class="section__prose">
-          <!-- Итоги -->
-        </p>
       </div>
     </main>
 
@@ -612,24 +578,25 @@
                     </div>
                   </a>
                 </article>
+                
                 <article class="projects-carousel__item">
-                  <a class="portfolio-card" href="task-distribution-concept.html">
+                  <a class="portfolio-card" href="obsidian-plugin-columns-view.html">
                     <div class="portfolio-card__body">
-                      <h3 class="portfolio-card__title">Концепт сервиса распределения задач</h3>
+                      <h3 class="portfolio-card__title">Колоночный вид — плагин для Obsidian</h3>
                       <p class="portfolio-card__summary">
-                        Продуктовый концепт сервиса для постановки, распределения и отслеживания задач, с акцентом на прозрачность
-                        процессов и удобство командной работы.
+                        Интерфейс для многоколоночной работы с заметками: удобная навигация, фильтрация и настройка
+                        колончатого отображения прямо в редакторе Obsidian.
                       </p>
                       <ul class="portfolio-card__tags" aria-label="Ключевые теги">
                         <li class="portfolio-card__tag">UX/UI</li>
-                        <li class="portfolio-card__tag">Analytics</li>
+                        <li class="portfolio-card__tag">Plugin</li>
                       </ul>
                     </div>
                     <div class="portfolio-card__cover" aria-hidden="true">
                       <img
                         class="portfolio-card__image"
                         src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                        data-defer-src="../assets/task-distribution-concept/cover.webp"
+                        data-defer-src="../assets/obsidian-plugin-columns-view/filter use.webp"
                         alt=""
                         width="400"
                         height="225"
@@ -638,7 +605,6 @@
                     </div>
                   </a>
                 </article>
-                
                 <div class="projects-carousel__spacer" aria-hidden="true"></div>
               </div>
             </div>
@@ -678,7 +644,7 @@
       <div class="footer__inner">
         <span class="footer__chunk footer__chunk--date">© 2026<span class="footer__sep" aria-hidden="true"> · </span></span>
         <span class="footer__chunk footer__chunk--main">Дизайн и разработка сайта — Николай Мамадаев</span>
-        <span class="footer__chunk footer__chunk--meta footer__attr"><span class="footer__sep" aria-hidden="true"> · </span><a href="../cases/design-system.html">Design System</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../cookie-policy.html">Политика cookie</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../old-site/">Старая версия сайта</a></span>
+        <span class="footer__chunk footer__chunk--meta footer__attr"><span class="footer__sep" aria-hidden="true"> · </span><a href="../cases/design-system.html">Design System</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../cookie-policy.html">Политика cookie</a></span>
       </div>
     </footer>
 

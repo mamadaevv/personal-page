@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
-      content="Кейс: редизайн и развитие интерфейса игрового движка MANU — визуальная система и сложные пользовательские сценарии."
+      content="Кейс: интерфейс AI Server в Primo RPA — OCR на корпоративных документах, дообучение моделей, skills, UX/UI."
     />
-    <title>Игровой движок MANU — кейс</title>
+    <title>AI Server в Primo RPA — кейс (черновик 2)</title>
     <script>
       (function () {
         var FONT_CSS = {
@@ -78,6 +78,8 @@
     <script type="module" src="../js/main.js"></script>
 
 
+        <link rel="stylesheet" href="../vendor/plyr/plyr.css" />
+
     <style>
       .case-article {
         max-width: 48rem;
@@ -89,12 +91,42 @@
         font-weight: 700;
         color: var(--text);
       }
+      .case-article h3 {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--text);
+      }
       .case-article .section__prose {
         margin-bottom: 0.75rem;
         color: var(--text);
       }
+      .case-article img,
+      .case-article video {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 0.75rem 0 1rem;
+      }
+      .case-article ul,
+      .case-article ol {
+        margin: 0.5rem 0 1rem 1.25rem;
+        padding: 0;
+      }
+      .case-article li {
+        margin-bottom: 0.35rem;
+      }
       .case-article a:not(.btn) {
         color: var(--accent);
+      }
+      .case-block {
+        margin-top: 3rem;
+        padding-top: 2.5rem;
+        border-top: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+      }
+      .case-block:first-of-type {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
       }
     </style>
     <script>
@@ -244,30 +276,304 @@
 
 <main id="case-main" class="section section--tight">
       <div class="section__inner case-article">
-        <p class="hero__eyebrow">Product Design · Desktop App</p>
-        <h1 class="case-page__h1">Игровой движок MANU</h1>
+        <p class="hero__eyebrow">Product Design · AI</p>
+        <h1 class="case-page__h1">Разработка интерфейса для&nbsp;Primo&nbsp;RPA&nbsp;AI&nbsp;Server</h1>
         <p class="case-page__sub">
-          Редизайн и развитие интерфейса: новая концепция работы, обновлённая визуальная система и сотни проработанных пользовательских сценариев.
+          Платформа интеллектуальной обработки документов<br />
+          и оркестрации ИИ-агентов
         </p>
-        <p class="section__prose">
-          Работа велась вокруг десктопного редактора и связанных панелей: нужно было удержать целостность визуального языка при росте функциональности и не потерять опытные сценарии силовых пользователей.
-        </p>
-        <p class="section__prose">
-          Развёрнутый лонгрид кейса появится на этой странице позже; ниже — обложка для навигации из портфолио.
-        </p>
-        <h2>Обложка</h2>
-        <figure class="case-media case-media--wide">
-          <img
-            src="../assets/manu-game-maker/cover.webp"
-            alt="Интерфейс игрового движка MANU — обложка кейса"
-            width="1200"
-            height="675"
-            loading="lazy"
-            decoding="async"
-            data-image-viewer
-          />
-          <figcaption>Текущее превью для карточки портфолио</figcaption>
-        </figure>
+
+        <div class="case-block" id="obzor">
+          <h2>Обзор</h2>
+          <p class="section__prose">
+            Внутри компании появился сервис, который заметно улучшил работу с моделями для распознавания текста на документах: загрузка датасета из документов компании, разметка полей, обучение модели и дальнейшее использование модели в других продуктах. Такой подход давал более высокое качество распознавания и соответствовал требованиям безопасности — данные оставались внутри контура компании. Уже в ходе работы в продукте появился функционал дообучения (fine-tuning) базовых нейросетей под задачи компании и работы со скилами: суммаризация, извлечение, генерация и другие сценарии.
+          </p>
+          <p class="section__prose">
+            В проект меня пригласили как UX/UI дизайнера: интерфейс до этого собирали разработчики своими силами. В результате работы у сервиса снизился порог входа — продуктом могли пользоваться существенно больше людей без специальной подготовки в области ИИ и OCR.
+          </p>
+          <aside class="case-callout" data-callout>
+            <span class="case-callout__emoji case-callout__emoji--pulse" aria-hidden="true">✅</span>
+            <div class="case-callout__content">
+              <p>
+                Главный эффект для бизнеса — не «красивая картинка», а возможность масштабировать решение: меньше зависимости от узкого круга экспертов и отдела внедрения на каждом шаге.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="case-block" id="bylo-stalo">
+          <h2>Было и стало</h2>
+          <p class="section__prose">
+            Сервис был собран на <a href="https://ant.design/components/overview" target="_blank" rel="noopener noreferrer">Ant Design</a> под React с визуальной темой <a href="https://templates.iqonic.design/hope-ui/html/dist/" target="_blank" rel="noopener noreferrer">Hope UI</a> для Bootstrap. У компании уже было несколько веб-продуктов с задачей унифицировать и освежить интерфейс, поэтому в разработке опирались на компоненты этих систем.
+          </p>
+          <aside class="case-callout" data-callout>
+            <span class="case-callout__emoji" aria-hidden="true">⚠️</span>
+            <div class="case-callout__content">
+              <p>
+                Ключевая боль — настройка проекта: много шагов и мелких задач, три типа проектов с разными сценариями настройки. От создания проекта до реального использования уходило много времени, часто требовалась помощь отдела внедрения. Запутанная навигация и дублирование функционала снижали продуктивность и не давали выйти на широкую аудиторию.
+              </p>
+            </div>
+          </aside>
+          <p class="section__prose">
+            Я погрузился в продукт и вместе с командой детально разобрал весь функционал.
+          </p>
+          <aside class="case-callout" data-callout>
+            <span class="case-callout__emoji case-callout__emoji--pulse" aria-hidden="true">✨</span>
+            <div class="case-callout__content">
+              <p>
+                <strong>Мой опыт в ИИ</strong> и в веб-платформах со схожей логикой сильно ускорил работу: проще было синхронизироваться с разработкой и не теряться в терминологии домена.
+              </p>
+            </div>
+          </aside>
+          <p class="section__prose">
+            По текущим сценариям собрал юзерфлоу: они показали команде, где в интерфейсе и в маршрутах пользователя возникает путаница. На этой основе переработали сами процессы настройки: часть функций автоматизировали и спрятали, чтобы снизить риск ошибок и убрать лишнюю рутину.
+          </p>
+          <p class="section__prose">
+            Новый подход изменил и восприятие продукта, и процесс настройки. Интерфейс ведёт по этапам настройки, при этом не ломает привычные сценарии: полностью линейный визард здесь невозможен — пользователю всё равно нужно возвращаться назад и уточнять параметры ради качества результата.
+          </p>
+          <h3>Вопросы к команде по текущему состоянию</h3>
+          <p class="section__prose">Ответы помогут зафиксировать эффект от внедрения в цифрах и фактах.</p>
+          <ul>
+            <li>Сократилось ли количество обращений в поддержку.</li>
+            <li>Получается ли у пользователей самостоятельно пройти настройку проекта от начала до конца.</li>
+            <li>Позволяет ли новый интерфейс заводить новые типы проектов, опираясь на уже заложенные паттерны.</li>
+          </ul>
+        </div>
+
+        <div class="case-block" id="patterns">
+          <h2>Паттерны интерфейса</h2>
+          <p class="section__prose">
+            Ниже — ключевые зоны продукта: как они поддерживают сценарии обучения и работы с моделью и чем отличаются от прежнего подхода.
+          </p>
+
+          <h3>Сопоставление полей (маппинг)</h3>
+          <p class="section__prose">
+            Маппинг связывает поля документа с целевой структурой данных. Важно было сделать связь наглядной и обратимой, чтобы пользователь не терял контекст при правках.
+          </p>
+          <figure class="case-media" style="margin: 0.85rem 0 1.2rem">
+            <div class="case-video-shell">
+              <video
+                controls
+                preload="metadata"
+                playsinline
+                poster="../assets/ai-platform-primo-rpa/fields-maping.webp"
+                data-case-video-player
+                style="display: block; width: 100%; height: auto; margin: 0"
+              >
+                <source src="../assets/ai-platform-primo-rpa/fields-maping.webm" type="video/webm" />
+                <source src="../assets/ai-platform-primo-rpa/fields-maping.mp4" type="video/mp4" />
+                Ваш браузер не поддерживает видео.
+              </video>
+            </div>
+            <figcaption>Сопоставление полей в интерфейсе</figcaption>
+          </figure>
+
+          <h3>Датасет, обучение и контроль качества</h3>
+          <p class="section__prose">
+            Редактор датасета, запуск обучения и экраны качества образуют один ментальный путь: подготовка данных → обучение → проверка результата.
+          </p>
+          <aside class="case-callout" data-callout>
+            <span class="case-callout__emoji" aria-hidden="true">➡️</span>
+            <div class="case-callout__content">
+              <p>
+                Рядом вынесены кадры «до / после» редактора датасета — по ним видно, как упростили визуальную иерархию и опорные действия на экране.
+              </p>
+            </div>
+          </aside>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/dataset-editor.webp"
+              alt="Редактор датасета — текущая версия интерфейса"
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Редактор датасета — текущая версия</figcaption>
+          </figure>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/dataset-editor-old.webp"
+              alt="Редактор датасета — предыдущая версия для сравнения"
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Предыдущая версия редактора</figcaption>
+          </figure>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/dataset-lerning.webp"
+              alt="Экран обучения модели по датасету"
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Обучение по датасету</figcaption>
+          </figure>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/dataset-quality.webp"
+              alt="Контроль качества модели после обучения"
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Качество и проверка результата</figcaption>
+          </figure>
+
+          <h3>Inference в проекте</h3>
+          <p class="section__prose">
+            Отдельный фокус — запуск и контроль модели внутри проекта: пользователь должен понимать состояние прогона и не терять связь с остальными настройками.
+          </p>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/in-project-inference.webp"
+              alt="Интерфейс inference модели внутри проекта"
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Inference в проекте</figcaption>
+          </figure>
+          <figure class="case-media" data-case-tall-media data-case-tall-width="wide">
+            <div class="case-media-tall" data-case-tall-root>
+              <div class="case-media-tall__clip" id="ai-case-tall-inference-full" data-case-tall-clip>
+                <img
+                  src="../assets/ai-platform-primo-rpa/in-project-inference-full.webp"
+                  alt="Inference в проекте — полный экран интерфейса"
+                  width="1200"
+                  loading="lazy"
+                  decoding="async"
+                  data-image-viewer
+                />
+                <div class="case-media-tall__fog" aria-hidden="true"></div>
+              </div>
+              <div class="case-media-tall__actions">
+                <button
+                  type="button"
+                  class="case-media-tall__btn btn btn--ghost btn--flat"
+                  data-case-tall-toggle
+                  aria-expanded="false"
+                  aria-controls="ai-case-tall-inference-full"
+                >
+                  <span class="case-media-tall__btn-chev" aria-hidden="true"></span>
+                  <span data-case-tall-label-more>Развернуть</span>
+                  <span data-case-tall-label-less hidden>Свернуть</span>
+                </button>
+              </div>
+            </div>
+            <figcaption>Полный вертикальный кадр экрана inference</figcaption>
+          </figure>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/in-project-inference-old.webp"
+              alt="Предыдущая версия экрана inference в проекте"
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Предыдущая версия inference</figcaption>
+          </figure>
+
+          <aside class="case-callout" data-callout>
+            <span class="case-callout__emoji case-callout__emoji--pulse" aria-hidden="true">⭐</span>
+            <div class="case-callout__content">
+              <p>
+                Полноэкранный режим и отдельное окно импорта закрывают задачи вне основного контекста проекта: можно сфокусироваться на процессе или, наоборот, держать под рукой панели — ниже три варианта компоновки.
+              </p>
+            </div>
+          </aside>
+
+          <h3>Полноэкранный режим и импорт</h3>
+          <p class="section__prose">
+            Речь не о «длинных задачах», а о процессах в отдельном контексте: одни до завершения блокируют работу с проектом, другие идут параллельно в отдельном окне, и при этом можно продолжать настраивать параметры проекта. Функционал вынесли в отдельное окно, потому что точек входа в такие задачи было несколько, а обычной модалки было недостаточно — нужно было пройти отдельный процесс в стороне и затем вернуться к настройкам проекта. Такой подход сократил объём разработки и тестирования.
+          </p>
+          <p class="section__prose">
+            Ниже — три варианта полноэкранного холста: импорт в отдельном окне, режим с панелями и минималистичный «zen».
+          </p>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/fullscreen_modal-import_dataset.webp"
+              alt="Модальное окно импорта датасета на отдельном экране"
+              width="1440"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Импорт в модальном окне</figcaption>
+          </figure>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/full-screen-mode-with-panels.webp"
+              alt="Полноэкранный режим с боковыми панелями"
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Полноэкранный режим с панелями</figcaption>
+          </figure>
+          <figure class="case-media case-media--wide">
+            <img
+              src="../assets/ai-platform-primo-rpa/full-screen-mode-zen.webp"
+              alt="Полноэкранный режим без отвлекающих панелей"
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              data-image-viewer
+            />
+            <figcaption>Минимальный режим без лишнего chrome</figcaption>
+          </figure>
+
+          <h3>Дальнейшее развитие</h3>
+          <p class="section__prose">
+            В дорожной карте оставались отдельные крупные куски: сценарии вокруг LLM (списки, статусы, действия), пошаговый мастер обучения с прогрессом и отменой, а также полноценный контур OCR с разметкой регионов и превью качества на странице. Они не входили в минимальный набор для первого промышленного релиза интерфейса, но заложенные паттерны должны их принять без ломки навигации.
+          </p>
+        </div>
+
+        <div class="case-block" id="process">
+          <h2>Процесс и передача</h2>
+          <p class="section__prose">
+            Работа шла через регулярные синхронизации с разработкой: макеты, спецификации и поэтапный handoff во фронт. После моего выхода из проекта команда искала следующего дизайнера и выстраивала онбординг по уже оформленным артефактам и правилам компоновки.
+          </p>
+          <aside class="case-callout" data-callout>
+            <span class="case-callout__emoji" aria-hidden="true">💡</span>
+            <div class="case-callout__content">
+              <p>
+                Для следующего дизайнера важнее всего опереться на юзерфлоу и решения по настройке проектов — там сосредоточена основная сложность домена.
+              </p>
+            </div>
+          </aside>
+          <h3>Вопросы следующему дизайнеру</h3>
+          <ul>
+            <li>Что оказалось неочевидным в первые две недели в проекте.</li>
+            <li>Какие артефакты и правила передачи пригодились больше всего.</li>
+            <li>Что пришлось пересобрать и по какой причине.</li>
+            <li>Как в трёх предложениях описать текущее состояние UX.</li>
+          </ul>
+        </div>
+
+        <div class="case-block" id="zaklyuchenie">
+          <h2>Итог</h2>
+          <p class="section__prose">
+            Интерфейс AI Server в Primo RPA перевели от «инженерного интерфейса разработчиков» к продукту с понятной логикой настройки и сопровождения пользователя. Упор на юзерфлоу и автоматизацию рутины снял часть нагрузки с внедрения и открыл дорогу к более широкому использованию внутри компании и у клиентов.
+          </p>
+        </div>
       </div>
     </main>
 
@@ -500,7 +806,32 @@
                     </div>
                   </a>
                 </article>
-                
+                <article class="projects-carousel__item">
+                  <a class="portfolio-card" href="manu-game-maker.html">
+                    <div class="portfolio-card__body">
+                      <h3 class="portfolio-card__title">Игровой движок MANU</h3>
+                      <p class="portfolio-card__summary">
+                        Редизайн и развитие интерфейса игрового движка: новая концепция работы, обновлённая визуальная система и
+                        проработка сотен сложных пользовательских сценариев.
+                      </p>
+                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
+                        <li class="portfolio-card__tag">Product Design</li>
+                        <li class="portfolio-card__tag">Desktop App</li>
+                      </ul>
+                    </div>
+                    <div class="portfolio-card__cover" aria-hidden="true">
+                      <img
+                        class="portfolio-card__image"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                        data-defer-src="../assets/manu-game-maker/cover.webp"
+                        alt=""
+                        width="400"
+                        height="225"
+                        decoding="async"
+                      />
+                    </div>
+                  </a>
+                </article>
                 <article class="projects-carousel__item">
                   <a class="portfolio-card" href="lunacy.html">
                     <div class="portfolio-card__body">
@@ -644,7 +975,7 @@
       <div class="footer__inner">
         <span class="footer__chunk footer__chunk--date">© 2026<span class="footer__sep" aria-hidden="true"> · </span></span>
         <span class="footer__chunk footer__chunk--main">Дизайн и разработка сайта — Николай Мамадаев</span>
-        <span class="footer__chunk footer__chunk--meta footer__attr"><span class="footer__sep" aria-hidden="true"> · </span><a href="../cases/design-system.html">Design System</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../cookie-policy.html">Политика cookie</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../old-site/">Старая версия сайта</a></span>
+        <span class="footer__chunk footer__chunk--meta footer__attr"><span class="footer__sep" aria-hidden="true"> · </span><a href="../cases/design-system.html">Design System</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../cookie-policy.html">Политика cookie</a></span>
       </div>
     </footer>
 

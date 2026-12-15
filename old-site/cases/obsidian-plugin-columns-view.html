@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
-      content="Кейс: мобильное приложение для сети клиник — запись к врачам, медицинские услуги, навигация и быстрые действия."
+      content="Кейс: плагин колоночного вида для Obsidian — дизайн и UX плагина для заметок."
     />
-    <title>Мобильное приложение для сети клиник — кейс</title>
+    <title>Колоночный вид для Obsidian — кейс</title>
     <script>
       (function () {
         var FONT_CSS = {
@@ -78,6 +78,8 @@
     <script type="module" src="../js/main.js"></script>
 
 
+        <link rel="stylesheet" href="../vendor/plyr/plyr.css" />
+
     <style>
       .case-article {
         max-width: 48rem;
@@ -87,6 +89,11 @@
         margin: 2rem 0 0.75rem;
         font-size: clamp(1.15rem, 2vw, 1.35rem);
         font-weight: 700;
+        color: var(--text);
+      }
+      .case-article h3 {
+        font-size: 1.05rem;
+        font-weight: 600;
         color: var(--text);
       }
       .case-article .section__prose {
@@ -244,30 +251,57 @@
 
 <main id="case-main" class="section section--tight">
       <div class="section__inner case-article">
-        <p class="hero__eyebrow">UX/UI · Mobile App</p>
-        <h1 class="case-page__h1">Мобильное приложение для сети клиник</h1>
-        <p class="case-page__sub">
-          Запись к врачам и работа с медицинскими услугами: простой путь пользователя, понятная навигация и быстрый доступ к действиям.
-        </p>
+        <p class="hero__eyebrow">Obsidian · Plugin</p>
+        <h1 class="case-page__h1">Колоночный вид — плагин для Obsidian</h1>
+        <p class="case-page__sub">Дизайн и разработка интерфейса для многоколоночной работы с заметками</p>
+
         <p class="section__prose">
-          Фокус проекта — снять тревожность и лишние шаги у пациента: ясные статусы записи, предсказуемые формы и опора на привычные паттерны мобильных приложений.
+          <!-- Здесь будет введение -->
         </p>
+
+        <h2 id="context">Контекст</h2>
         <p class="section__prose">
-          Полный разбор кейса будет опубликован здесь; пока страница служит точкой входа из блока портфолио на главной.
+          <!-- Контекст проекта -->
         </p>
-        <h2>Обложка</h2>
-        <figure class="case-media case-media--wide">
-          <img
-            src="../assets/mobile-clinic-app/cover.webp"
-            alt="Мобильное приложение для сети клиник — обложка кейса"
-            width="1200"
-            height="675"
-            loading="lazy"
-            decoding="async"
-            data-image-viewer
-          />
-          <figcaption>Текущее превью для карточки портфолио</figcaption>
+
+        <h2 id="task">Задача</h2>
+        <p class="section__prose">
+          <!-- Описание задачи -->
+        </p>
+
+        <h2 id="solution">Решение</h2>
+        <p class="section__prose">
+          <!-- Что было сделано -->
+        </p>
+
+        <h3>Фильтр использования</h3>
+        <figure class="case-media">
+          <div class="case-video-shell">
+            <video controls preload="metadata" playsinline poster="../assets/obsidian-plugin-columns-view/filter use.webp" data-case-video-player style="display: block; width: 100%; height: auto">
+              <source src="../assets/obsidian-plugin-columns-view/filter use.webm" type="video/webm" />
+              <source src="../assets/obsidian-plugin-columns-view/filter use.mp4" type="video/mp4" />
+              Ваш браузер не поддерживает видео.
+            </video>
+          </div>
+          <figcaption>Фильтрация заметок в колоночном виде.</figcaption>
         </figure>
+
+        <h3>Конфигурация отображения</h3>
+        <figure class="case-media">
+          <div class="case-video-shell">
+            <video controls preload="metadata" playsinline poster="../assets/obsidian-plugin-columns-view/view configure.webp" data-case-video-player style="display: block; width: 100%; height: auto">
+              <source src="../assets/obsidian-plugin-columns-view/view configure.webm" type="video/webm" />
+              <source src="../assets/obsidian-plugin-columns-view/view configure.mp4" type="video/mp4" />
+              Ваш браузер не поддерживает видео.
+            </video>
+          </div>
+          <figcaption>Настройка колонок и отображения.</figcaption>
+        </figure>
+
+        <h2 id="result">Результат</h2>
+        <p class="section__prose">
+          <!-- Итоги -->
+        </p>
       </div>
     </main>
 
@@ -552,7 +586,32 @@
                     </div>
                   </a>
                 </article>
-                
+                <article class="projects-carousel__item">
+                  <a class="portfolio-card" href="mobile-clinic-app.html">
+                    <div class="portfolio-card__body">
+                      <h3 class="portfolio-card__title">Мобильное приложение для сети клиник</h3>
+                      <p class="portfolio-card__summary">
+                        Дизайн мобильного приложения для записи к врачам и работы с медицинскими услугами. Фокус на простом
+                        пользовательском пути, понятной навигации и быстром доступе к нужным действиям.
+                      </p>
+                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
+                        <li class="portfolio-card__tag">UX/UI</li>
+                        <li class="portfolio-card__tag">Mobile App</li>
+                      </ul>
+                    </div>
+                    <div class="portfolio-card__cover" aria-hidden="true">
+                      <img
+                        class="portfolio-card__image"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                        data-defer-src="../assets/mobile-clinic-app/cover.webp"
+                        alt=""
+                        width="400"
+                        height="225"
+                        decoding="async"
+                      />
+                    </div>
+                  </a>
+                </article>
                 <article class="projects-carousel__item">
                   <a class="portfolio-card" href="task-distribution-concept.html">
                     <div class="portfolio-card__body">
@@ -579,32 +638,7 @@
                     </div>
                   </a>
                 </article>
-                <article class="projects-carousel__item">
-                  <a class="portfolio-card" href="obsidian-plugin-columns-view.html">
-                    <div class="portfolio-card__body">
-                      <h3 class="portfolio-card__title">Колоночный вид — плагин для Obsidian</h3>
-                      <p class="portfolio-card__summary">
-                        Интерфейс для многоколоночной работы с заметками: удобная навигация, фильтрация и настройка
-                        колончатого отображения прямо в редакторе Obsidian.
-                      </p>
-                      <ul class="portfolio-card__tags" aria-label="Ключевые теги">
-                        <li class="portfolio-card__tag">UX/UI</li>
-                        <li class="portfolio-card__tag">Plugin</li>
-                      </ul>
-                    </div>
-                    <div class="portfolio-card__cover" aria-hidden="true">
-                      <img
-                        class="portfolio-card__image"
-                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                        data-defer-src="../assets/obsidian-plugin-columns-view/filter use.webp"
-                        alt=""
-                        width="400"
-                        height="225"
-                        decoding="async"
-                      />
-                    </div>
-                  </a>
-                </article>
+                
                 <div class="projects-carousel__spacer" aria-hidden="true"></div>
               </div>
             </div>
@@ -644,7 +678,7 @@
       <div class="footer__inner">
         <span class="footer__chunk footer__chunk--date">© 2026<span class="footer__sep" aria-hidden="true"> · </span></span>
         <span class="footer__chunk footer__chunk--main">Дизайн и разработка сайта — Николай Мамадаев</span>
-        <span class="footer__chunk footer__chunk--meta footer__attr"><span class="footer__sep" aria-hidden="true"> · </span><a href="../cases/design-system.html">Design System</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../cookie-policy.html">Политика cookie</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../old-site/">Старая версия сайта</a></span>
+        <span class="footer__chunk footer__chunk--meta footer__attr"><span class="footer__sep" aria-hidden="true"> · </span><a href="../cases/design-system.html">Design System</a><span class="footer__sep" aria-hidden="true"> · </span><a href="../cookie-policy.html">Политика cookie</a></span>
       </div>
     </footer>
 
