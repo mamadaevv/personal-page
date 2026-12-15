@@ -29,6 +29,17 @@
         window.history.replaceState({}, '', url.toString());
       }
     } catch (e) {}
+    updateArchiveLink(lang);
+  }
+
+  function updateArchiveLink(lang) {
+    var link = document.querySelector('a[href^="/old-site/"]');
+    if (!link) return;
+    try {
+      var url = new URL(link.href, window.location.href);
+      url.searchParams.set('lang', lang);
+      link.href = url.pathname + url.search + url.hash;
+    } catch (e) {}
   }
 
   function toggleLang() {

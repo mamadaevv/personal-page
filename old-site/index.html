@@ -103,9 +103,14 @@
             </button>
             <div id="nav-more-menu-dock" class="nav-more__dock" hidden data-nav-more-menu></div>
           </div>
+          <button class="legacy-lang-toggle" type="button" data-legacy-lang-toggle aria-label="Switch language to English">EN</button>
         </div>
       </div>
     </header>
+    <style>
+      .legacy-lang-toggle { flex: 0 0 auto; border: 0; padding: 0.15rem 0.25rem; background: transparent; color: var(--text-muted); font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+      .legacy-lang-toggle:hover, .legacy-lang-toggle:focus-visible { color: var(--text); }
+    </style>
 
 <div class="fab-stack" aria-label="Быстрые действия">
       <div class="theme-panel-fab-wrap">
@@ -1240,6 +1245,7 @@
 
 <div id="nav-more-menu-floating" class="nav-more__floating" hidden data-nav-more-menu-floating aria-hidden="true"></div>
 
+<script src="legacy-language.js" defer></script>
 
 
   </body>
