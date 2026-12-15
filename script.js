@@ -56,12 +56,12 @@
     Array.prototype.forEach.call(links, function (link) {
       try {
         var url = new URL(link.href, window.location.href);
-        url.searchParams.set('lang', lang);
+        var targetLang = link.getAttribute('data-language') || lang;
+        url.searchParams.set('lang', targetLang);
         link.href = url.pathname + url.search + url.hash;
       } catch (e) {}
     });
   }
-
   function toggleLang() {
     var current = document.body.getAttribute('data-lang') || DEFAULT_LANG;
     applyLang(current === 'ru' ? 'en' : 'ru');
