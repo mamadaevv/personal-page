@@ -100,6 +100,7 @@
     'Яндекс': 'Yandex', 'Да, тут тоже можно': 'You can reach me here too', 'Почта': 'Email', 'Скопировать адрес': 'Copy email address',
     'Дизайн и разработка сайта — Николай Мамадаев': 'Designed and built by Nikolay Mamadaev',
     'Политика cookie': 'Cookie policy', 'Старая версия сайта': 'Previous version of the site',
+    'Новая версия сайта': 'New version of the site',
     'Сайт использует cookie для комфортной работы. Подробнее — в': 'This site uses cookies to work smoothly. Read more in the',
     'политике cookie': 'cookie policy', 'Принять': 'Accept'
   };
@@ -162,6 +163,14 @@
     document.querySelectorAll('a[href*="/old-site/"]').forEach(function (link) {
       try { var url = new URL(link.href); url.searchParams.set('lang', language); link.href = url.href; } catch (e) {}
     });
+    var newSiteLink = document.querySelector('[data-new-site-link]');
+    if (newSiteLink) {
+      try {
+        var newSiteUrl = new URL(newSiteLink.href, window.location.href);
+        newSiteUrl.searchParams.set('lang', language);
+        newSiteLink.href = newSiteUrl.pathname + newSiteUrl.search + newSiteUrl.hash;
+      } catch (e) {}
+    }
   }
 
   function applyLanguage(language) {
