@@ -541,6 +541,7 @@ footer p { margin: 0; }
 .experience-item { display: grid; grid-template-columns: minmax(180px, .7fr) 2fr; gap: 32px; padding: 24px 0; border-top: 1px solid var(--border); }
 .experience-item:last-child { border-bottom: 1px solid var(--border); }
 .experience-date { color: var(--muted); font-size: 13px; padding-top: 3px; }
+.experience-company { color: var(--text); font-size: 15px; font-weight: 600; padding-top: 2px; }
 .experience-item h3 { margin: 0 0 8px; font-size: 18px; }
 .experience-role { color: var(--muted); font-size: 14px; font-weight: 400; }
 .experience-item p, .other-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
@@ -548,6 +549,7 @@ footer p { margin: 0; }
 .other-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .other-card { padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
 .other-card h3 { margin: 0 0 8px; font-size: 16px; line-height: 1.35; }
+.other-card-link { display: inline-block; margin-top: 12px; color: var(--accent); font-size: 13px; font-weight: 600; }
 @media (max-width: 820px) {
   .topbar-nav { display: none; }
   .featured-grid { grid-template-columns: 1fr; }
