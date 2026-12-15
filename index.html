@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nik Mamadaev — Personal Page</title>
-  <meta name="description" content="AI Product Engineer (ex UX/UI designer). Russia." />
+  <title id="pageTitle" data-title-ru="Коля Мамадаев — AI Product Engineer" data-title-en="Nik Mamadaev — AI Product Engineer">Nik Mamadaev — AI Product Engineer</title>
+  <meta id="pageDescription" name="description" content="AI Product Engineer with 10+ years in UX/UI and product design. Selected work, experience, and contact." data-description-en="AI Product Engineer with 10+ years in UX/UI and product design. Selected work, experience, and contact." data-description-ru="AI Product Engineer с опытом более 10 лет в UX/UI и продуктовом дизайне. Избранные проекты, опыт и контакты." />
   <meta name="color-scheme" content="light dark" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,6 +15,11 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top">NM</a>
+      <nav class="topbar-nav" aria-label="Page navigation">
+        <a href="#projects"><span class="lang-ru">Проекты</span><span class="lang-en">Work</span></a>
+        <a href="#experience"><span class="lang-ru">Опыт</span><span class="lang-en">Experience</span></a>
+        <a href="#contact"><span class="lang-ru">Контакты</span><span class="lang-en">Contact</span></a>
+      </nav>
       <div class="topbar-actions">
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">
           <span class="theme-icon theme-auto">AUTO</span>
@@ -42,34 +47,32 @@
             <span class="lang-en">Nik<br /><span class="accent-word">Mamadaev</span></span>
           </h1>
           <p class="hero-lead">
-            <span class="lang-ru">Делаю интерфейсы для продуктов: от первых гипотез до зрелых систем. Сочетаю продуктовое мышление, UX/UI и AI-инструменты.</span>
-            <span class="lang-en">I design product interfaces — from early hypotheses to mature systems. Combining product thinking, UX/UI and AI tooling.</span>
+            <span class="lang-ru">Более 10 лет в UX/UI и продуктовом дизайне. Соединяю продуктовый подход, проектирование интерфейсов и опыт работы с AI-инструментами.</span>
+            <span class="lang-en">I have 10+ years of experience in UX/UI and product design. I combine product thinking, interface design, and experience with AI tools.</span>
           </p>
           <ul class="hero-tags">
-            <li>UX/UI</li>
-            <li>10+ <span class="lang-ru">лет опыта</span><span class="lang-en">years exp</span></li>
-            <li><span class="lang-ru">Продуктовое мышление</span><span class="lang-en">Product thinking</span></li>
-            <li><span class="lang-ru">Дизайн-системы</span><span class="lang-en">Design systems</span></li>
-            <li>AI <span class="lang-ru">инструменты</span><span class="lang-en">tooling</span></li>
+            <li><span class="lang-ru">10+ лет в UX/UI</span><span class="lang-en">10+ years in UX/UI</span></li>
+            <li><span class="lang-ru">Продуктовый дизайн</span><span class="lang-en">Product design</span></li>
+            <li><span class="lang-ru">AI-продукты</span><span class="lang-en">AI products</span></li>
           </ul>
           <div class="hero-actions">
-            <a class="btn btn--primary" href="#contact">
-              <span class="lang-ru">Написать мне</span>
-              <span class="lang-en">Get in touch</span>
-            </a>
-            <a class="btn" href="#projects">
-              <span class="lang-ru">Портфолио</span>
-              <span class="lang-en">Portfolio</span>
+            <a class="btn btn--primary" href="#projects">
+              <span class="lang-ru">Смотреть проекты</span>
+              <span class="lang-en">Selected work</span>
             </a>
             <a class="btn" href="Mamadaev_Nik__CV__Product_Designer_UX-UI.pdf" download>
               <span class="lang-ru">Скачать резюме</span>
               <span class="lang-en">Download CV</span>
             </a>
+            <a class="btn btn--quiet" href="#contact">
+              <span class="lang-ru">Связаться</span>
+              <span class="lang-en">Get in touch</span>
+            </a>
           </div>
         </div>
         <div class="hero-visual">
           <div class="portrait">
-            <img src="avatar.png" alt="Nik Mamadaev" width="320" height="400" loading="eager" decoding="async" />
+            <img src="avatar.png" alt="Portrait of Nik Mamadaev" data-alt-ru="Портрет Коли Мамадаева" data-alt-en="Portrait of Nik Mamadaev" width="320" height="400" loading="eager" decoding="async" />
             <span class="portrait-caption">
               <span class="lang-ru">Коля · 2026</span>
               <span class="lang-en">Nik · 2026</span>
@@ -85,184 +88,139 @@
       <section class="section" id="about">
         <div class="section-head">
           <span class="section-num">01</span>
-          <h2 class="section-title">
-            <span class="lang-ru">Обо мне</span>
-            <span class="lang-en">About</span>
-          </h2>
+          <h2 class="section-title"><span class="lang-ru">Профиль</span><span class="lang-en">Profile</span></h2>
         </div>
         <div class="about-grid">
           <div class="about-text">
             <p>
-              <span class="lang-ru">AI Product Engineer с бэкграундом UX/UI-дизайна. 10+ лет строю цифровые продукты: от исследований и гипотез до интерфейсов и их реализации. Сочетаю продуктовое мышление, дизайн-системы и AI-инструменты — от прототипа до продакшена.</span>
-              <span class="lang-en">AI Product Engineer with a UX/UI design background. 10+ years building digital products — from research and hypotheses to interfaces and their implementation. Combining product thinking, design systems and AI tooling — from prototype to production.</span>
+              <span class="lang-ru">AI Product Engineer с бэкграундом UX/UI-дизайна. Более 10 лет проектирую цифровые продукты: исследую пользовательские сценарии, создаю интерфейсы и развиваю дизайн-системы для web, desktop и mobile. Соединяю продуктовый подход с практикой UX/UI и AI-инструментами.</span>
+              <span class="lang-en">AI Product Engineer with a UX/UI design background. I have 10+ years of experience designing digital products: researching user flows, designing interfaces, and developing design systems for web, desktop, and mobile. I combine product thinking with UX/UI practice and AI tools.</span>
             </p>
           </div>
           <dl class="about-side">
             <dt><span class="lang-ru">Роль</span><span class="lang-en">Role</span></dt>
             <dd>AI Product Engineer</dd>
+            <dt><span class="lang-ru">Опыт</span><span class="lang-en">Experience</span></dt>
+            <dd><span class="lang-ru">10+ лет в UX/UI и продуктовом дизайне</span><span class="lang-en">10+ years in UX/UI and product design</span></dd>
             <dt><span class="lang-ru">Фокус</span><span class="lang-en">Focus</span></dt>
-            <dd><span class="lang-ru">AI-продукты и интерфейсы</span><span class="lang-en">AI products &amp; interfaces</span></dd>
+            <dd><span class="lang-ru">Интерфейсы, продуктовые сценарии, AI-продукты</span><span class="lang-en">Interfaces, product flows, AI products</span></dd>
           </dl>
-        </div>
-      </section>
-
-      <section class="section" id="stack">
-        <div class="section-head">
-          <span class="section-num">02</span>
-          <h2 class="section-title">
-            <span class="lang-ru">Стек</span>
-            <span class="lang-en">Stack</span>
-          </h2>
-        </div>
-        <div class="stack-grid">
-          <div class="stack-col">
-            <h3><span class="lang-ru">Фронтенд</span><span class="lang-en">Frontend</span></h3>
-            <ul>
-              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li>
-            </ul>
-          </div>
-          <div class="stack-col">
-            <h3><span class="lang-ru">Дизайн</span><span class="lang-en">Design</span></h3>
-            <ul>
-              <li>Figma</li><li>Lunacy</li><li>UX/UI</li>
-            </ul>
-          </div>
-          <div class="stack-col">
-            <h3>AI / <span class="lang-ru">Продукт</span><span class="lang-en">Product</span></h3>
-            <ul>
-              <li>AI Product</li><li>Prompting</li><li>RPA</li>
-            </ul>
-          </div>
         </div>
       </section>
 
       <section class="section" id="projects">
         <div class="section-head">
-          <span class="section-num">03</span>
-          <h2 class="section-title">
-            <span class="lang-ru">Проекты и опыт</span>
-            <span class="lang-en">Projects &amp; Experience</span>
-          </h2>
+          <span class="section-num">02</span>
+          <h2 class="section-title"><span class="lang-ru">Избранные кейсы</span><span class="lang-en">Selected work</span></h2>
         </div>
-        <div class="projects-grid">
-          <article class="project-card">
-            <div class="project-card-head">
-              <span class="project-idx">01</span>
-              <h3 class="project-name">Card Columns</h3>
-            </div>
-            <p class="project-desc">
-              <span class="lang-ru">Колоночная верстка карточек: адаптивная сетка и аккуратная типографика.</span>
-              <span class="lang-en">Column-based card layout: responsive grid and clean typography.</span>
+        <div class="featured-grid">
+          <a class="work-card" href="/old-site/cases/ai-platform-primo-rpa.html">
+            <span class="work-kicker">PRIMO RPA · AI · WEB</span>
+            <h3>AI Server</h3>
+            <p>
+              <span class="lang-ru">Разбирал сценарии настройки и переработал навигацию веб-продукта для работы с AI-моделями внутри инфраструктуры клиента. Решения встраивал в текущий план разработки, без остановки релизов.</span>
+              <span class="lang-en">Worked through setup flows and redesigned navigation for a web product that runs AI models within a client’s own infrastructure. The changes were integrated into the ongoing development plan without stopping releases.</span>
             </p>
-            <ul class="project-stack">
-              <li>HTML</li><li>CSS</li><li>JavaScript</li>
-            </ul>
-          </article>
-          <article class="project-card">
-            <div class="project-card-head">
-              <span class="project-idx">02</span>
-              <h3 class="project-name">Personal Page</h3>
-            </div>
-            <p class="project-desc">
-              <span class="lang-ru">Этот сайт: двуязычная визитка AI Product Engineer на GitHub Pages.</span>
-              <span class="lang-en">This site: bilingual AI Product Engineer landing on GitHub Pages.</span>
+            <span class="work-card-link"><span class="lang-ru">Открыть кейс <span aria-hidden="true">↗</span></span><span class="lang-en">Read case <span aria-hidden="true">↗</span></span></span>
+          </a>
+          <a class="work-card" href="/old-site/cases/orc-automation-panel.html">
+            <span class="work-kicker">PRIMO RPA · UX/UI · WEB</span>
+            <h3><span class="lang-ru">Оркестратор Primo RPA</span><span class="lang-en">Primo RPA Orchestrator</span></h3>
+            <p>
+              <span class="lang-ru">Курировал редизайн веб-кабинета: помог выявить проблемы навигации и таблиц, сформулировать задачи и встроить изменения в текущие релизы.</span>
+              <span class="lang-en">Curated the web app redesign: helped identify navigation and table issues, define design tasks, and fit changes into ongoing releases.</span>
             </p>
-            <ul class="project-stack">
-              <li>HTML</li><li>CSS</li><li>JavaScript</li>
-            </ul>
-          </article>
-          <article class="project-card">
-            <div class="project-card-head">
-              <span class="project-idx">03</span>
-              <h3 class="project-name">Prime RPA</h3>
-            </div>
-            <p class="project-desc">
-              <span class="lang-ru">Автоматизация бизнес-процессов: RPA-сценарии и интеграции.</span>
-              <span class="lang-en">Business process automation: RPA scenarios and integrations.</span>
+            <span class="work-card-link"><span class="lang-ru">Открыть кейс <span aria-hidden="true">↗</span></span><span class="lang-en">Read case <span aria-hidden="true">↗</span></span></span>
+          </a>
+          <a class="work-card" href="/old-site/cases/lunacy.html">
+            <span class="work-kicker">ICONS8 · UX/UI · DESKTOP</span>
+            <h3>Lunacy</h3>
+            <p>
+              <span class="lang-ru">В команде Icons8 проектировал пользовательские сценарии, создавал сложные прототипы и предлагал улучшения функциональности и логики интерфейса.</span>
+              <span class="lang-en">As part of the Icons8 team, I designed user flows, built complex prototypes, and proposed improvements to product functionality and interface logic.</span>
             </p>
-            <ul class="project-stack">
-              <li>RPA</li><li>AI</li><li>Automation</li>
-            </ul>
-          </article>
-          <article class="project-card">
-            <div class="project-card-head">
-              <span class="project-idx">04</span>
-              <h3 class="project-name">Lunacy</h3>
-            </div>
-            <p class="project-desc">
-              <span class="lang-ru">Работа в Lunacy: UI-макеты и дизайн-системы.</span>
-              <span class="lang-en">Design work in Lunacy: UI layouts and design systems.</span>
-            </p>
-            <ul class="project-stack">
-              <li>Lunacy</li><li>UI</li><li>Design systems</li>
-            </ul>
-          </article>
-          <article class="project-card">
-            <div class="project-card-head">
-              <span class="project-idx">05</span>
-              <h3 class="project-name">MANU</h3>
-            </div>
-            <p class="project-desc">
-              <span class="lang-ru">Продуктовый интерфейс и UX-потоки для digital-сервиса.</span>
-              <span class="lang-en">Product interface and UX flows for a digital service.</span>
-            </p>
-            <ul class="project-stack">
-              <li>UX/UI</li><li>Product</li>
-            </ul>
-          </article>
-          <article class="project-card">
-            <div class="project-card-head">
-              <span class="project-idx">06</span>
-              <h3 class="project-name">AEGEES</h3>
-            </div>
-            <p class="project-desc">
-              <span class="lang-ru">Интерфейс и визуальная система для клиентского продукта.</span>
-              <span class="lang-en">Interface and visual system for a client product.</span>
-            </p>
-            <ul class="project-stack">
-              <li>UX/UI</li><li>Visual</li>
-            </ul>
-          </article>
-          <article class="project-card">
-            <div class="project-card-head">
-              <span class="project-idx">07</span>
-              <h3 class="project-name">Orion Innovation</h3>
-            </div>
-            <p class="project-desc">
-              <span class="lang-ru">Корпоративные интерфейсы и дизайн-система для enterprise.</span>
-              <span class="lang-en">Corporate interfaces and design system for enterprise.</span>
-            </p>
-            <ul class="project-stack">
-              <li>UX/UI</li><li>Enterprise</li>
-            </ul>
-          </article>
-          <article class="project-card">
-            <div class="project-card-head">
-              <span class="project-idx">08</span>
-              <h3 class="project-name">SpaceshipApps</h3>
-            </div>
-            <p class="project-desc">
-              <span class="lang-ru">Мобильные и веб-интерфейсы для приложений.</span>
-              <span class="lang-en">Mobile and web interfaces for apps.</span>
-            </p>
-            <ul class="project-stack">
-              <li>UX/UI</li><li>Mobile</li><li>Web</li>
-            </ul>
-          </article>
+            <span class="work-card-link"><span class="lang-ru">Открыть кейс <span aria-hidden="true">↗</span></span><span class="lang-en">Read case <span aria-hidden="true">↗</span></span></span>
+          </a>
         </div>
       </section>
 
-      <section class="section" id="contact">
+      <section class="section" id="experience">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2 class="section-title"><span class="lang-ru">Опыт</span><span class="lang-en">Experience</span></h2>
+        </div>
+        <div class="experience-list">
+          <article class="experience-item">
+            <div class="experience-date"><span class="lang-ru">Февраль 2023 — ноябрь 2025</span><span class="lang-en">February 2023 — November 2025</span></div>
+            <div>
+              <h3>Primo RPA <span class="experience-role"><span class="lang-ru">· ведущий UI/UX-дизайнер</span><span class="lang-en">· Lead UI/UX Designer</span></span></h3>
+              <p><span class="lang-ru">Работал над UX/UI Studio, Orchestrator, Idea Hub и AI Server: исследования, прототипы, UI-kit и совместная работа с разработкой.</span><span class="lang-en">Worked across UX/UI for Studio, Orchestrator, Idea Hub, and AI Server: research, prototypes, UI kits, and collaboration with engineering.</span></p>
+            </div>
+          </article>
+          <article class="experience-item">
+            <div class="experience-date"><span class="lang-ru">Июль 2022 — январь 2023</span><span class="lang-en">July 2022 — January 2023</span></div>
+            <div>
+              <h3>Icons8 · Lunacy <span class="experience-role"><span class="lang-ru">· UI/UX-дизайнер</span><span class="lang-en">· UI/UX Designer</span></span></h3>
+              <p><span class="lang-ru">Пользовательские сценарии, сложные прототипы и улучшение функциональности и логики интерфейса редактора.</span><span class="lang-en">User flows, complex prototypes, and improvements to the editor’s functionality and interface logic.</span></p>
+            </div>
+          </article>
+          <article class="experience-item">
+            <div class="experience-date"><span class="lang-ru">Январь 2019 — декабрь 2021</span><span class="lang-en">January 2019 — December 2021</span></div>
+            <div>
+              <h3>MANU Video Game Maker <span class="experience-role"><span class="lang-ru">· руководитель продуктовой команды</span><span class="lang-en">· Product Team Lead</span></span></h3>
+              <p><span class="lang-ru">Развивал интерфейс no-code/low-code платформы для создания 2D- и 3D-игр: редизайн, дизайн-система и сотни проработанных пользовательских сценариев.</span><span class="lang-en">Developed the interface of a no-code/low-code platform for creating 2D and 3D games: product redesign, design system, and hundreds of detailed user flows.</span></p>
+            </div>
+          </article>
+        </div>
+        <p class="related-work"><span class="lang-ru">Другие проекты: AEGEES, Orion Innovation, SpaceshipApps.</span><span class="lang-en">Other projects: AEGEES, Orion Innovation, SpaceshipApps.</span></p>
+      </section>
+
+      <section class="section" id="other-projects">
         <div class="section-head">
           <span class="section-num">04</span>
+          <h2 class="section-title"><span class="lang-ru">Другие проекты</span><span class="lang-en">Other projects</span></h2>
+        </div>
+        <div class="other-grid">
+          <article class="other-card"><h3><span class="lang-ru">Мобильное приложение для сети клиник</span><span class="lang-en">Clinic network mobile app</span></h3><p><span class="lang-ru">Запись к врачам и доступ к медицинским услугам с понятной навигацией и быстрым доступом к ключевым действиям.</span><span class="lang-en">A mobile app for booking doctor appointments and accessing healthcare services, with clear navigation and quick access to key actions.</span></p></article>
+          <article class="other-card"><h3><span class="lang-ru">Сервис распределения задач</span><span class="lang-en">Task allocation service</span></h3><p><span class="lang-ru">Продуктовый концепт для постановки, распределения и отслеживания задач с прозрачными статусами.</span><span class="lang-en">A product concept for creating, assigning, and tracking tasks with clear status visibility.</span></p></article>
+          <article class="other-card"><h3><span class="lang-ru">Таск-трекер для бэк-офиса</span><span class="lang-en">Back-office task tracker</span></h3><p><span class="lang-ru">Планирование задач через общий пул, личный список дел и обзор загрузки исполнителей.</span><span class="lang-en">Task planning through a shared queue, personal to-do list, and assignee overview.</span></p></article>
+          <article class="other-card"><h3>AEGEES</h3><p><span class="lang-ru">Интерфейс и визуальная система для клиентского продукта.</span><span class="lang-en">Interface and visual system for a client product.</span></p></article>
+          <article class="other-card"><h3>Orion Innovation</h3><p><span class="lang-ru">Корпоративные интерфейсы и дизайн-система.</span><span class="lang-en">Enterprise interfaces and a design system.</span></p></article>
+          <article class="other-card"><h3>SpaceshipApps</h3><p><span class="lang-ru">Мобильные и веб-интерфейсы для приложений.</span><span class="lang-en">Mobile and web interfaces for apps.</span></p></article>
+        </div>
+      </section>
+
+      <section class="section" id="stack">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <h2 class="section-title"><span class="lang-ru">Навыки</span><span class="lang-en">Skills</span></h2>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-col">
+            <h3><span class="lang-ru">Продукт и UX</span><span class="lang-en">Product &amp; UX</span></h3>
+            <ul><li>UX/UI</li><li><span class="lang-ru">Продуктовый подход</span><span class="lang-en">Product thinking</span></li><li><span class="lang-ru">Исследования и аналитика</span><span class="lang-en">Research &amp; analytics</span></li><li><span class="lang-ru">Пользовательские сценарии</span><span class="lang-en">User flows</span></li></ul>
+          </div>
+          <div class="stack-col">
+            <h3><span class="lang-ru">Системы и развитие команды</span><span class="lang-en">Systems &amp; team development</span></h3>
+            <ul><li><span class="lang-ru">Дизайн-системы</span><span class="lang-en">Design systems</span></li><li><span class="lang-ru">Прототипирование</span><span class="lang-en">Prototyping</span></li><li><span class="lang-ru">Менторство</span><span class="lang-en">Mentoring</span></li><li><span class="lang-ru">Развитие дизайн-команд</span><span class="lang-en">Design team development</span></li></ul>
+          </div>
+          <div class="stack-col">
+            <h3><span class="lang-ru">Инструменты</span><span class="lang-en">Tools</span></h3>
+            <ul><li>Figma · Lunacy</li><li>HTML · CSS · JavaScript · TypeScript</li><li><span class="lang-ru">AI-инструменты · Prompting · RPA</span><span class="lang-en">AI tools · Prompting · RPA</span></li></ul>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="contact">
+        <div class="section-head">
+          <span class="section-num">06</span>
           <h2 class="section-title">
-            <span class="lang-ru">Контакты</span>
-            <span class="lang-en">Contacts</span>
+            <span class="lang-ru">Связаться</span>
+            <span class="lang-en">Get in touch</span>
           </h2>
         </div>
         <p class="section-lead">
-          <span class="lang-ru">Напиши в любой удобный канал — отвечу.</span>
-          <span class="lang-en">Reach out through any channel — I'll reply.</span>
+          <span class="lang-ru">По вопросам о цифровых продуктах и интерфейсах — свяжитесь со мной.</span>
+          <span class="lang-en">For inquiries about digital products and interfaces, get in touch.</span>
         </p>
         <div class="socials">
           <a href="https://t.me/mamadaevv" target="_blank" rel="noopener" aria-label="Telegram">

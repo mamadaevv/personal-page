@@ -29,17 +29,37 @@
         window.history.replaceState({}, '', url.toString());
       }
     } catch (e) {}
+    updateLocalizedMetadata(lang);
     updateArchiveLink(lang);
   }
 
+  function updateLocalizedMetadata(lang) {
+    var title = document.getElementById('pageTitle');
+    if (title) {
+      var titleText = title.getAttribute(lang === 'ru' ? 'data-title-ru' : 'data-title-en');
+      if (titleText) document.title = titleText;
+    }
+    var description = document.getElementById('pageDescription');
+    if (description) {
+      var descriptionText = description.getAttribute(lang === 'ru' ? 'data-description-ru' : 'data-description-en');
+      if (descriptionText) description.setAttribute('content', descriptionText);
+    }
+    var portrait = document.querySelector('.portrait img');
+    if (portrait) {
+      var altText = portrait.getAttribute(lang === 'ru' ? 'data-alt-ru' : 'data-alt-en');
+      if (altText) portrait.setAttribute('alt', altText);
+    }
+  }
+
   function updateArchiveLink(lang) {
-    var link = document.querySelector('a[href^="/old-site/"]');
-    if (!link) return;
-    try {
-      var url = new URL(link.href, window.location.href);
-      url.searchParams.set('lang', lang);
-      link.href = url.pathname + url.search + url.hash;
-    } catch (e) {}
+    var links = document.querySelectorAll('a[href^="/old-site/"]');
+    Array.prototype.forEach.call(links, function (link) {
+      try {
+        var url = new URL(link.href, window.location.href);
+        url.searchParams.set('lang', lang);
+        link.href = url.pathname + url.search + url.hash;
+      } catch (e) {}
+    });
   }
 
   function toggleLang() {
