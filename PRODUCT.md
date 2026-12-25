@@ -16,7 +16,7 @@ web
 
 ## Positioning
 
-AI Product Engineer с бэкграундом UX/UI-дизайна: сочетает продуктовое мышление, UX/UI и AI-инструменты/вайбкодинг. Позиция «мост между дизайном и AI», которую соседний продукт не может правдиво повторить.
+AI Product Engineer с бэкграундом продуктового дизайна, соединяющий исследование задач, проектирование, разработку, AI-интеграции и запуск продуктов. AstraTech объединяет собственные проекты и инженерную практику.
 
 ## Operating Context
 
@@ -27,7 +27,7 @@ AI Product Engineer с бэкграундом UX/UI-дизайна: сочета
 - Двуязычность RU/EN с переключателем и localStorage.
 - Тема: auto / dark / light с циклом и localStorage.
 - Соцсети: Telegram, VK (только RU), GitHub, Email (nik@mamadaevv.site), WhatsApp (только EN).
-- Аватар, стек (frontend/design/AI-product), список проектов и опыта, контакты.
+- Аватар, профиль, AstraTech, избранные проекты, AI-инженерия и автоматизация, другие проекты, компетенции, предыдущий продуктовый опыт, контакты.
 - Без бэкенда, без сборщиков; чистый HTML/CSS/JS.
 - Контент не меняется без согласования.
 
@@ -42,7 +42,9 @@ AI Product Engineer с бэкграундом UX/UI-дизайна: сочета
 ## Evidence on Hand
 
 - avatar.png в корне репозитория.
-- Список проектов/опыта: Card Columns, Personal Page, Prime RPA, Lunacy, MANU, AEGEES, Orion Innovation, SpaceshipApps.
+- Избранные проекты: ITM Studio, Лика, ИИ-админ; другие проекты включают Card Columns, Diary App, Figma AI MVP, Hermes plugin, Telegram-ботов.
+- Предыдущий опыт: Primo RPA, Lunacy, MANU, AEGEES, Orion Innovation, SpaceshipApps.
+- Статусы, детали архитектуры и результаты уточняются в интервью; не добавлять неподтверждённые метрики. История дизайна и старое CV остаются доступны.
 - Стек: HTML, CSS, JS, TS, Figma, Lunacy, UX/UI, AI Product, Prompting, RPA.
 
 ## Product Principles

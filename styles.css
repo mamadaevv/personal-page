@@ -569,3 +569,15 @@ footer p { margin: 0; }
   .experience-item h3 { font-size: 16px; }
   .experience-role { display: block; margin-top: 3px; }
 }
+
+/* Portfolio structure: preserve the existing card and type system. */
+article.work-card:hover { border-color: var(--border); background: var(--card); transform: none; }
+article.work-card p { margin-bottom: 12px; }
+article.work-card .project-stack { margin: 0 0 16px; }
+article.work-card .work-card-link { display: inline-block; }
+article.other-card .work-kicker { display: block; margin-bottom: 8px; }
+article.other-card .project-stack { margin-top: 12px; }
+article.other-card .case-evidence { margin-top: 12px; color: var(--text); font-weight: 600; }
+.previous-work { margin-top: 32px; }
+@media (min-width: 821px) { .stack-grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 521px) { .engineering-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
