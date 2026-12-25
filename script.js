@@ -52,7 +52,7 @@
   }
 
   function updateArchiveLink(lang) {
-    var links = document.querySelectorAll('a[href^="/old-site/"]');
+    var links = document.querySelectorAll('a[href^="/old-site/"], a[href^="/cases/"], a[href^="/#"], a[href^="/?lang="]');
     Array.prototype.forEach.call(links, function (link) {
       try {
         var url = new URL(link.href, window.location.href);
