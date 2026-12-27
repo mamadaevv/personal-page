@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+<rect width="1200" height="750" fill="#e1edf8"/>
+<g font-family="Manrope,Arial,sans-serif">
+<text x="100" y="126" font-size="26" font-weight="700" fill="#235c8c">ILLUSTRATIVE CHAT FLOW</text>
+<rect x="202" y="157" width="898" height="152" rx="28" fill="#fff"/><text x="236" y="195" font-size="23" fill="#52616e">You</text><text x="236" y="239" font-size="36" font-weight="700" fill="#14212d">Take the laundry out of the washing</text><text x="236" y="282" font-size="36" font-weight="700" fill="#14212d">machine in an hour</text>
+<rect x="100" y="332" width="850" height="115" rx="28" fill="#fff"/><text x="132" y="372" font-size="23" fill="#52616e">Confirmation</text><text x="132" y="420" font-size="36" fill="#14212d" font-weight="700">Reminder set for 7 pm</text>
+<rect x="100" y="486" width="1000" height="134" rx="28" fill="#235c8c"/><text x="132" y="527" font-size="23" fill="#e1edf8">Notification at 7 pm</text><text x="132" y="580" font-size="33" fill="#fff" font-weight="700">Take the laundry out of the washing machine</text>
+</g></svg>
